@@ -2,7 +2,7 @@
 
 Guía de comercios del barrio de Once (Balvanera, Buenos Aires) organizada por rubros. Se elige un rubro con los botones de arriba y los negocios aparecen en el mapa. Al tocar uno se ven la dirección, el horario, el teléfono, la web y algunas notas, con un botón para abrirlo en Google Maps.
 
-Rubros por ahora: camping, electrónica, bazar, ferretería, ropa, juguetería, librería, telas y mercería, calzado, cotillón e importados.
+Rubros por ahora: camping, electrónica, bazar, ferretería, ropa, juguetería, librería, telas y mercería, calzado, cotillón, importados y artículos para artesanos.
 
 - Buscador por nombre, calle o producto y filtro por venta mayorista o minorista.
 
