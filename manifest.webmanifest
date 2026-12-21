@@ -1,0 +1,18 @@
+{
+  "name": "Negocios de Once",
+  "short_name": "Once",
+  "description": "Guía de comercios del barrio de Once por rubros, con mapa, fichas y buscador.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffd400",
+  "theme_color": "#ffd400",
+  "categories": ["shopping", "navigation"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

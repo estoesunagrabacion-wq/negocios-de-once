@@ -26,3 +26,14 @@ Para sumar un rubro nuevo alcanza con agregar una línea en `R` y sus negocios e
 ## Datos
 
 Los datos se juntaron en diciembre de 2026 a partir de Google Maps y de búsquedas web. Horarios y teléfonos pueden cambiar: conviene confirmar antes de ir. El mapa usa [Leaflet](https://leafletjs.com) y los mapas de [OpenStreetMap](https://www.openstreetmap.org).
+
+## Instalar en el celular
+
+La versión de GitHub Pages se puede instalar como app:
+
+- **Android (Chrome):** aparece el botón «Instalar app» abajo a la derecha, o en el menú ⋮ → «Instalar aplicación».
+- **iPhone (Safari):** Compartir → «Agregar a inicio».
+
+Una vez abierta, funciona sin conexión (las fichas y el buscador; el mapa muestra las zonas ya vistas).
+
+Leaflet 1.9.4 está incluido en `vendor/leaflet` (licencia BSD-2).

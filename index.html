@@ -7,7 +7,23 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd400">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Once">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Guía de comercios del barrio de Once por rubros: mapa, fichas con WhatsApp, web e Instagram, y buscador.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Negocios de Once">
+<meta property="og:description" content="100 negocios en 11 rubros, con mapa, fichas y buscador.">
+<meta property="og:image" content="https://estoesunagrabacion-wq.github.io/negocios-de-once/icons/og.png">
+<meta property="og:url" content="https://estoesunagrabacion-wq.github.io/negocios-de-once/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#15130f);--paper:light-dark(#fff,#211e18);--ink:light-dark(#111,#f3efe4);--mute:light-dark(#5a554b,#aaa391);--line:light-dark(#111,#e9e2cf);--yel:#ffd400;--red:#e3261c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -117,7 +133,7 @@ footer a{color:var(--yel)}
 </main>
 <footer><div class="wrapw">Datos reunidos en diciembre de 2026 a partir de Google Maps, las webs y redes de cada negocio y directorios comerciales. Horarios, teléfonos y mínimos de compra cambian seguido: confirmá antes de ir. Código en <a href="https://github.com/estoesunagrabacion-wq/negocios-de-once">GitHub</a>.</div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 {
 const R={
@@ -339,6 +355,28 @@ const MAP=(()=>{
 MAP.init(id=>pick(id,'map'));
 render(true);
 }
+</script>
+
+<style>
+#inst{position:fixed;right:16px;bottom:16px;z-index:1000;display:none;align-items:center;gap:8px;background:#e3261c;color:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;font:800 16px Archivo,sans-serif;padding:0 16px;min-height:50px;cursor:pointer}
+#inst:focus-visible{outline:3px solid #111;outline-offset:3px}
+#ios{position:fixed;left:12px;right:12px;bottom:12px;z-index:1001;display:none;background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:14px 46px 14px 16px;font:600 15px/1.45 Archivo,sans-serif}
+#ios b{font-weight:800}#ios button{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;font:800 22px Archivo;cursor:pointer;color:#111}
+@media (display-mode:standalone){#inst,#ios{display:none!important}}
+</style>
+<button id="inst" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Instalar app</button>
+<div id="ios" role="dialog" aria-label="Cómo instalar"><b>Instalá la app en tu iPhone:</b> tocá <b>Compartir</b> (el cuadrado con la flecha) y elegí <b>Agregar a inicio</b>.<button type="button" aria-label="Cerrar">×</button></div>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(()=>{let ev=null;const b=document.getElementById('inst'),ios=document.getElementById('ios');
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!standalone)b.style.display='flex'});
+ b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.style.display='none'};
+ addEventListener('appinstalled',()=>{b.style.display='none'});
+ let seen=false;try{seen=localStorage.getItem('once-ios-hint')}catch(e){}
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&!seen)ios.style.display='block';
+ ios.querySelector('button').onclick=()=>{ios.style.display='none';try{localStorage.setItem('once-ios-hint','1')}catch(e){}};
+})();
 </script>
 </body>
 </html>
