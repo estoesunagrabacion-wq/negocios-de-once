@@ -37,3 +37,12 @@ La versión de GitHub Pages se puede instalar como app:
 Una vez abierta, funciona sin conexión (las fichas y el buscador; el mapa muestra las zonas ya vistas).
 
 Leaflet 1.9.4 está incluido en `vendor/leaflet` (licencia BSD-2).
+
+## Funciones
+
+- **Abierto ahora:** cada ficha dice si el local está abierto (hora de Buenos Aires) y cuándo abre; filtro para ver solo los abiertos. Tiene en cuenta los feriados nacionales.
+- **Mi lista:** con la estrella armás una lista de compras; la app arma el recorrido a pie más corto desde la estación Once (o desde donde estés) y se puede mandar por WhatsApp.
+- **Compartir:** cada negocio tiene su link (`#n=nombre`) y cada lista también (`#lista=a,b,c`).
+- **Etiquetas y filtros:** compra mínima, medios de pago, envíos; filtros «Sin compra mínima», «Hace envíos», «Acepta tarjeta».
+- **Cerca mío:** usa la ubicación del celular para ordenar por cercanía.
+- **Avisar cambios:** cada ficha tiene un link para reportar datos desactualizados (abre un issue en este repositorio).
