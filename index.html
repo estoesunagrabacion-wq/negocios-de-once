@@ -68,6 +68,12 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 #mods span{font-weight:800;font-size:14px;margin-right:4px}
 #mods button{font:800 14px Archivo,sans-serif;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer}
 #mods button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#mods button small{font-weight:800;color:var(--mute);margin-left:4px}#mods button[aria-pressed=true] small{color:inherit}
+.plegend{font:600 13px Archivo,sans-serif;font-style:normal;color:var(--mute);flex-basis:100%}
+@media(max-width:700px){.plegend{flex-basis:auto;white-space:normal;min-width:260px}}
+.price{display:flex;gap:12px;align-items:center;border:3px solid var(--line);padding:8px 12px;margin:10px 0;background:var(--bg)}
+.price b{font:400 30px/1 Anton,sans-serif;color:var(--c)}
+.price span{font-size:14px;font-weight:600}.price i{font-weight:500;color:var(--mute)}
 #flt,#quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media(max-width:700px){#mods,#flt{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}#mods>*,#flt>*{flex:none}#mods span,#flt span{font-size:13px}}
 #flt span{font-weight:800;font-size:14px;margin-right:4px}
@@ -257,7 +263,8 @@ const R={
  calzado:{n:'Calzado',c:'#7c2d12'},
  cotillon:{n:'Cotillón',c:'#9f1239'},
  importados:{n:'Importados',c:'#b45309'},
- artesanos:{n:'Para artesanos',c:'#4d7c0f'}
+ artesanos:{n:'Para artesanos',c:'#4d7c0f'},
+ comer:{n:'Dónde comer',c:'#b91c1c'}
 };
 const M={mayor:'Solo por mayor',ambos:'Por mayor y menor',menor:'Por menor'};
 const B=[
@@ -380,13 +387,39 @@ const B=[
  {r:'artesanos',n:'Mostacilla',pay:["transf", "recargo"],a:'Uriburu 375',lat:-34.6050445,lng:-58.397955,h:'Lun a vie 8:30 a 16:30',t:'11 4953-1226',wa:'',w:'',ig:'',o:[],m:'ambos',x:'Piedras, mostacillas y cuentas con buen surtido; acepta efectivo y transferencia con recargo. Los precios no están a la vista: hay que preguntar. No abre sábados.'},
  {r:'artesanos',n:'Las Perlas',a:'Av. Corrientes 2085',lat:-34.6042179,lng:-58.39654,h:'Lun a vie 9 a 18 · sáb 9:30 a 13:30',t:'11 6959-1332',wa:'',w:'',ig:'',o:[],m:'ambos',x:'Perlas e insumos para bijou y manualidades, moderno y con precios razonables. Recomendado a estudiantes de diseño. Reseñas excelentes por atención y variedad.'},
  {r:'artesanos',n:'Balvanera Artística',a:'Av. H. Yrigoyen 2476',lat:-34.6110515,lng:-58.4013732,h:'Lun a vie 9:30 a 17:30 · sáb 10:30 a 14:30',t:'11 4707-4149',wa:'',w:'',ig:'',o:[],m:'menor',x:'Artística con parafinas, pigmentos e insumos para jabones y velas. Clientes de más de 25 años destacan el asesoramiento.'},
- {r:'artesanos',n:'Feylo Artística y Café',pay:["desc-efectivo"],a:'Av. Corrientes 2076',lat:-34.6046486,lng:-58.3964117,h:'Lun a vie 9:30 a 19 · sáb 9:30 a 14',t:'11 4760-6449',wa:'',w:'',ig:'',o:[],m:'menor',x:'Artística grande hacia el fondo, con café en la entrada. Materiales de arte y manualidades a precios promedio, con promociones (conviene el efectivo). Buena atención.'}
+ {r:'artesanos',n:'Feylo Artística y Café',pay:["desc-efectivo"],a:'Av. Corrientes 2076',lat:-34.6046486,lng:-58.3964117,h:'Lun a vie 9:30 a 19 · sáb 9:30 a 14',t:'11 4760-6449',wa:'',w:'',ig:'',o:[],m:'menor',x:'Artística grande hacia el fondo, con café en la entrada. Materiales de arte y manualidades a precios promedio, con promociones (conviene el efectivo). Buena atención.'},
+ {r:'comer',n:'El Fresno',pr:2,a:'Bartolomé Mitre 2539',lat:-34.60855,lng:-58.402449,h:'Lun a vie 7 a 18',t:'11 4952-6901',wa:'',w:'',ig:'',o:[],m:'menor',x:'Bar de barrio con platos del día muy variados y abundantes, y una carta amplia a precios razonables. Muy elogiado por la atención. Está al lado del Sanatorio La Trinidad. Cierra los fines de semana.'},
+ {r:'comer',n:'Bar Tolomé',pr:2,ref:'Promo de plato con bebida y postre: unos $20.000 (pollo) o $18.000 (merluza), según una reseña.',a:'Bartolomé Mitre 2579',lat:-34.608578,lng:-58.4029189,h:'Lun a vie 6 a 20 · sáb 6 a 17',t:'11 4951-1034',wa:'',w:'',ig:'',o:[],m:'menor',x:'Café y bar de Once con desayunos y almuerzos con promo de plato, bebida y postre. Muchos lo eligen cuando salen de compras por el barrio. Reseñas buenas en general, con alguna queja por platos que no salieron como se pedían.'},
+ {r:'comer',n:'Grill Gildo',pr:2,ref:'Albóndigas con puré, milanesa con papas y dos gaseosas: $38.000 para dos, según una reseña.',a:'Av. Pueyrredón 39',lat:-34.6094981,lng:-58.4058285,h:'Lun a sáb 8 a 19',t:'11 4861-9667',wa:'',w:'',ig:'',o:[],m:'menor',x:'Bar que parece detenido en el tiempo, a metros de la estación. Platos abundantes y caseros: plato del día (por ejemplo, guiso de lentejas), milanesas y albóndigas. La mayoría destaca la atención y las porciones; alguna reseña se queja de la parrilla y del café.'},
+ {r:'comer',n:'Bellagamba',pr:2,a:'Av. Rivadavia 2138',lat:-34.6096767,lng:-58.3967328,h:'Lun a dom 8 a 1',t:'11 4951-5833',wa:'',w:'',ig:'',o:[],m:'menor',x:'Bodegón abierto en 1925, con mesas hechas con máquinas de coser antiguas. Famoso por sus milanesas y por precios bajos para la zona, y no cobra servicio de mesa. Se llena y, cuando está lleno, la atención se demora mucho.'},
+ {r:'comer',n:'El bodegón de la calle Ayacucho',pr:2,pay:['efectivo'],a:'Ayacucho 449',lat:-34.6038568,lng:-58.3953062,h:'Lun a sáb 11 a 22',t:'11 4953-0635',wa:'',w:'',ig:'',o:[],m:'menor',x:'Bodegón sencillo de comida casera, con menú distinto cada día, lleno de gente del barrio. Venden también empanadas para llevar. Según las reseñas, solo efectivo.'},
+ {r:'comer',n:'La Cusqueñita',pr:1,pay:['recargo'],ref:'Menú con sopa, plato del día y vaso de jugo: alrededor de $10.000, según una reseña.',a:'Sarmiento 2856',lat:-34.6066649,lng:-58.4067975,h:'Lun a jue 12 a 21 · vie a sáb 12 a 23',t:'11 3200-8280',wa:'',w:'',ig:'',o:[],m:'menor',x:'Restaurante y pollería peruana con menú económico: sopa de entrada, plato del día y jugo. Pollo broaster y lomo saltado. Platos abundantes. Una reseña avisa que con transferencia cobran 10% más.'},
+ {r:'comer',n:'Rico Chimbote',pr:1,a:'Alberti 66',lat:-34.6105574,lng:-58.4016035,h:'Lun a vie 11:30 a 19:30 · sáb 11 a 19:30',t:'11 3913-0798',wa:'',w:'',ig:'',o:[],m:'menor',x:'Peruano chico con menú del día de sopa, plato y jarra de jugo. Porciones generosas y muy buena atención según la mayoría de las reseñas; alguna queja aislada por la limpieza.'},
+ {r:'comer',n:'La Conga',pr:2,a:'La Rioja 39',lat:-34.6108812,lng:-58.4090904,h:'Lun a mar 11:45 a 23:45 · jue 11:45 a 23:45 · sáb a dom 11:45 a 23:45',t:'',wa:'1161509045',w:'',ig:'',o:[],m:'menor',x:'Clásico peruano de Once, famoso por porciones gigantes: un plato alcanza para dos o tres personas, así que conviene compartir. Ruidoso y siempre lleno; suele haber fila. Cierra miércoles y viernes.'},
+ {r:'comer',n:'Asu Mare Barra Cevichera',pr:3,a:'Av. Pueyrredón 535',lat:-34.6041573,lng:-58.4051967,h:'Lun a dom 12 a 23:30',t:'11 6637-8394',wa:'',w:'',ig:'',o:[],m:'menor',x:'Cevichería peruana con muchas opciones de ceviche y mariscos, y sopas grandes. Ambiente festivo y atención rápida. Es de lo más caro de esta lista, pero las reseñas dicen que el precio vale la pena.'},
+ {r:'comer',n:'Haerez Resto kosher',pr:2,a:'Paso 747',lat:-34.6001849,lng:-58.40322,h:'Lun a jue 10:30 a 16 · vie 10:30 a 15:20',t:'11 2391-7917',wa:'',w:'',ig:'',o:[],m:'menor',x:'Kosher de carne: brisket con salsa, hummus casero, ensaladas y opciones para chicos. Porciones grandes y precios razonables. Solo al mediodía; cerrado sábados y domingos.'},
+ {r:'comer',n:'Mozart Kosher',pr:2,a:'Larrea 715',lat:-34.6007876,lng:-58.4023205,h:'Lun a jue 9 a 19 · vie 9 a 16 · dom 9 a 17:30',t:'11 4962-4567',wa:'',w:'',ig:'',o:[],m:'menor',x:'Cafetería kosher láctea: knishes de papa, bolas de masa rellenas de acelga o espinaca, empanadas, pescados, sándwiches y tortas. Para comer ahí o llevar. Cerrado el sábado.'},
+ {r:'comer',n:'PORT Kosher',pr:2,a:'Tucumán 2612',lat:-34.6019983,lng:-58.4038153,h:'Lun a jue 11:15 a 16 y 18:30 a 23:30 · vie 11:15 a 16 · sáb 21:30 a 1 · dom 18:30 a 23:30',t:'',wa:'',w:'',ig:'',o:[],m:'menor',x:'Kosher moderno con shawarma muy recomendado, porciones abundantes y buenos precios. Funciona como autoservicio y hace delivery. El sábado abre recién a la noche.'},
+ {r:'comer',n:'Yafo Kosher',pr:1,a:'San Luis 2741',lat:-34.5997426,lng:-58.4046567,h:'Lun a jue 11 a 16 y 17 a 22 · vie 10:30 a 15 · dom 11 a 16 y 17 a 22',t:'11 4966-0551',wa:'',w:'',ig:'',o:[],m:'menor',x:'Shawarma, falafel y empanadas kosher. Reseñas muy dispares sobre la comida y la limpieza. Una reseña avisa que no aceptan tarjeta de crédito.'},
+ {r:'comer',n:'YUM',pr:3,a:'Tucumán 3099',lat:-34.6007391,lng:-58.4090286,h:'Lun a jue 8 a 24 · vie 8 a 15:30 · sáb 20 a 2 · dom 8 a 24',t:'11 7176-3977',wa:'',w:'',ig:'',o:[],m:'menor',x:'Kosher lácteo (todo vegetariano o con pescado) con café de especialidad. Su fuerte es la pizza estilo Nueva York; también burritos y sushi. Algo caro para la zona y suele llenarse: conviene reservar. El sábado abre a la noche.'},
+ {r:'comer',n:'Helueni',pr:1,a:'Av. Córdoba 2495',lat:-34.5990512,lng:-58.4023402,h:'Lun a jue 10 a 21 · vie 10 a 18 · dom 10 a 21',t:'11 4963-8523',wa:'',w:'',ig:'',o:[],m:'menor',x:'Comida siria al paso, de las más elogiadas del barrio: lajmayun, kibbe y otras especialidades, y de postre mamul y baklava. Se come de pie. Cerrado el sábado.'},
+ {r:'comer',n:'Comida por peso (Perón 1999)',pr:1,ref:'Dos personas: $16.800, según una reseña.',a:'Perón 1999',lat:-34.6069623,lng:-58.3949316,h:'Lun a sáb 11 a 21',t:'11 3798-0245',wa:'',w:'',ig:'',o:[],m:'menor',x:'Rotisería china por peso: ensaladas, platos de cerdo, pollo y pescado, guisos, tortillas, empanadas y postres. Elegís la cantidad y pagás por lo que servís. Muy buenas reseñas por variedad y precio.'},
+ {r:'comer',n:'Kuan Shi Yin',pr:1,a:'Matheu 33',lat:-34.6101668,lng:-58.4005514,h:'Lun a vie 11:30 a 15:30',t:'',wa:'',w:'',ig:'',o:[],m:'menor',x:'Comida vegetariana china por peso, barata y muy elogiada. Es para llevar: no es un lugar para sentarse a comer. Solo al mediodía y de lunes a viernes.'},
+ {r:'comer',n:'Wok Express Once',pr:2,a:'Av. Rivadavia 2486',lat:-34.6103463,lng:-58.4072422,h:'Lun a sáb 10 a 21',t:'11 4861-7500',wa:'',w:'',ig:'',o:[],m:'menor',x:'Comida china y minutas con mucha variedad y buenos precios. Una reseña cuenta que de 16 a 18 hacen 50% de descuento. Varias reseñas se quejan de los baños.'},
+ {r:'comer',n:'Tiento Balvanera',pr:1,a:'Av. Corrientes 2212',lat:-34.6047271,lng:-58.3984353,h:'Lun a vie 8:15 a 21:30 · sáb 9:15 a 22',t:'11 2858-9736',wa:'',w:'',ig:'',o:[],m:'menor',x:'Empanadas de muchos gustos, tortillas de papa, medialunas y más, por encima del promedio de las casas de empanadas y a buen precio. Atención muy elogiada. Ideal para comer al paso.'},
+ {r:'comer',n:'Salemttino',pr:2,a:'Paso 751',lat:-34.599927,lng:-58.403149,h:'Lun a jue 9:30 a 20 · vie 9:30 a 15:30 · dom 9:30 a 14',t:'11 4962-7992',wa:'',w:'',ig:'',o:[],m:'menor',x:'Sushi fresco, rápido y a buen precio. El local es chico: si van varios, conviene pedir para llevar. Cerrado el sábado.'},
+ {r:'comer',n:'Parrilla Manaos',pr:3,a:'Sarmiento 2827',lat:-34.6064806,lng:-58.4062626,h:'Lun a vie 10 a 21:30 · sáb 10 a 19 · dom 11 a 19',t:'11 4866-1010',wa:'',w:'',ig:'',o:[],m:'menor',x:'Parrilla al paso a una cuadra de la estación: choripán y sándwiches de vacío para seguir comprando, o parrillada en el salón. Reseñas muy dispares sobre la carne y la limpieza. Al lado está Parrilla Manaos Dos (Sarmiento 2817), con mejores comentarios.'},
+ {r:'comer',n:'El Faro del Once',pr:2,a:'Av. Corrientes 2900',lat:-34.6045409,lng:-58.406601,h:'Lun a dom 7 a 24',t:'11 4863-2344',wa:'',w:'',ig:'',o:[],m:'menor',x:'Pizzería y restaurante abierto todos los días hasta la medianoche: pizza, rabas y minutas. Reseñas dispares; una cuenta que en caja le cobraron más que lo que decía el cartel, así que revisá el ticket.'},
+ {r:'comer',n:'La Americana',pr:1,a:'Av. Pueyrredón 333',lat:-34.606286,lng:-58.405647,h:'Lun a dom 7 a 24',t:'11 3202-5215',wa:'',w:'',ig:'',o:[],m:'menor',x:'Pizzería clásica frente a la plaza, para una porción o empanadas al paso. Las reseñas son muy dispares: algunas buenas y otras con quejas serias por la limpieza.'},
+ {r:'comer',n:'Di Gennaro 1947',pr:2,a:'Av. Corrientes 2927',lat:-34.6042023,lng:-58.4069023,h:'Lun a jue 8 a 23:30 · vie 9 a 21 · sáb 8 a 23:30',t:'11 7251-8784',wa:'',w:'',ig:'',o:[],m:'menor',x:'Café y bar amplio, abierto hace poco, con buena relación precio-calidad según las reseñas. Sirve para desayunar, almorzar o hacer una pausa en la compra.'},
+ {r:'comer',n:'Onze Café',pr:1,a:'Uriburu 704',lat:-34.600922,lng:-58.3987291,h:'Lun a vie 8 a 19:30 · sáb 9 a 15',t:'11 6895-2369',wa:'',w:'',ig:'',o:[],m:'menor',x:'Café de especialidad tranquilo, con rolls de canela y budines. Para sentarse un rato lejos del ruido de las galerías.'}
 ];
 
 B.forEach((b,i)=>b.id=i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const RK={
+ comer:'comer comida restaurante restaurantes almuerzo almorzar cena gastronomia',
  camping:'carpas bolsas de dormir mochilas linternas faroles pesca cañas reeles anzuelos señuelos conservadoras aislantes outdoor',
  electronica:'componentes cables cargadores auriculares parlantes pilas baterias celulares fundas accesorios controles remotos repuestos tecnologia',
  bazar:'ollas sartenes vajilla platos vasos tazas cubiertos termos mates cocina reposteria limpieza organizadores regaleria',
@@ -403,6 +436,7 @@ const RK={
 B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig,RK[b.r]||''].join(' ')));
 const $=id=>document.getElementById(id);
 const IC={
+ comer:'<path d="M6 2h1.4v6.2h1V2h1.4v6.2h1V2H12v7.5a2.6 2.6 0 0 1-2 2.5V22H8V12a2.6 2.6 0 0 1-2-2.5Z"/><path d="M18 2c-2.4 1.3-3.6 4-3.6 7.6V14h2v8h2.1V2Z"/>',
  camping:'<path d="M12 3 21 20H3Z"/><path d="M12 3v17" stroke="var(--ic,#000)" stroke-width="1.6" fill="none" opacity=".35"/>',
  electronica:'<path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2Z"/>',
  bazar:'<path d="M4 9h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><rect x="2" y="7" width="20" height="2.4" rx="1"/><rect x="10" y="4" width="4" height="2.4" rx="1"/>',
@@ -431,7 +465,7 @@ const parseHours=h=>{
    if(ds[i]==='a'){let a=DIA[ds[i-1]],b=DIA[ds[i+1]];for(let d=(a+1)%7;d!==b;d=(d+1)%7)days.push(d);days.push(b);i++}
    else if(ds[i]!=='y')days.push(DIA[ds[i]]);
   }
-  const rs=[...m[2].matchAll(/(\d{1,2})(?::(\d{2}))?\s*a\s*(\d{1,2})(?::(\d{2}))?/g)].map(r=>{let a=+r[1]*60+(+r[2]||0),b=+r[3]*60+(+r[4]||0);if(b<=a)b+=12*60;return[a,b]});
+  const rs=[...m[2].matchAll(/(\d{1,2})(?::(\d{2}))?\s*a\s*(\d{1,2})(?::(\d{2}))?/g)].map(r=>{let a=+r[1]*60+(+r[2]||0),b=+r[3]*60+(+r[4]||0);if(b<=a)b+=24*60;return[a,b]});
   if(!rs.length)return;
   ok=true;days.forEach(d=>{out[d]=(out[d]||[]).concat(rs)});
  });
@@ -462,11 +496,13 @@ const REPO='https://github.com/estoesunagrabacion-wq/negocios-de-once';
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 B.forEach(b=>{b.s=slug(b.n);b.hh=parseHours(b.h);b.pay=b.pay||[]});
 const BYS=Object.fromEntries(B.map(b=>[b.s,b]));
+const PRL={1:'$',2:'$$',3:'$$$'},PRT={1:'menos de $15.000 por persona',2:'de $15.000 a $30.000 por persona',3:'más de $30.000 por persona'};
+const sellTxt=b=>b.r==='comer'?`${PRL[b.pr]} · ${PRT[b.pr]}`:M[b.m];
 const PAY={tarjeta:'Acepta tarjeta',mp:'Mercado Pago / QR',transf:'Transferencia','desc-efectivo':'Descuento en efectivo',recargo:'Recargo si no pagás en efectivo',efectivo:'Solo efectivo'};
 const ONCE=[-34.6084,-58.4070]; // estación Once, punto de partida por defecto
 
 const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let rub='todos',mod='todos',q='',sel=null,F={open:0,sm:0,env:0,tar:0},favMode=false,me=null;
+let PR=0,rub='todos',mod='todos',q='',sel=null,F={open:0,sm:0,env:0,tar:0},favMode=false,me=null;
 let favs=ls.get('once-lista',[]).filter(s=>BYS[s]);
 {const s=ls.get('once-filtros',{});if(R[s.rub])rub=s.rub;if(['mayor','menor'].includes(s.mod))mod=s.mod}
 const save=()=>ls.set('once-filtros',{rub,mod});
@@ -478,7 +514,7 @@ const st=b=>status(b,NOW);
 const isOpen=b=>{const k=st(b).k;return k==='open'||k==='soon'};
 const stem=w=>w.length>4&&w.endsWith('es')?w.slice(0,-2):w.length>3&&w.endsWith('s')?w.slice(0,-1):w;
 const okQ=b=>!q||norm(q).split(/[\s,]+/).filter(Boolean).every(w=>b.k.includes(stem(w)));
-const okMod=b=>mod==='todos'||(mod==='mayor'?b.m!=='menor':b.m!=='mayor');
+const okMod=b=>b.r==='comer'&&rub==='comer'&&!q?(!PR||b.pr===PR):(mod==='todos'||(mod==='mayor'?b.m!=='menor':b.m!=='mayor'));
 const okF=b=>(!F.open||isOpen(b))&&(!F.sm||b.sm)&&(!F.env||b.env)&&(!F.tar||b.pay.includes('tarjeta'));
 const base=()=>B.filter(b=>(q||rub==='todos'||b.r===rub)&&okMod(b)&&okQ(b));
 
@@ -513,7 +549,8 @@ function rubros(){
 }
 function mods(){
  const o=[['todos','Todos'],['menor','Venden por menor'],['mayor','Venden por mayor']];
- $('mods').innerHTML='<span>Tipo de venta:</span>'+o.map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===mod}">${n}</button>`).join('');
+ if(rub==='comer'&&!q&&!favMode)$('mods').innerHTML='<span>Precio:</span>'+[[0,'Todos'],[1,'$'],[2,'$$'],[3,'$$$']].map(([k,n])=>`<button data-p="${k}" aria-pressed="${k===PR}"${k?` title="${PRT[k]}"`:''}>${n}${k?` <small>${B.filter(b=>b.r==='comer'&&b.pr===k).length}</small>`:''}</button>`).join('')+'<em class="plegend">$ menos de $15.000 · $$ de $15.000 a $30.000 · $$$ más de $30.000 por persona, plato con bebida. Orientativo: los precios suben seguido.</em>';
+ else $('mods').innerHTML='<span>Tipo de venta:</span>'+o.map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===mod}">${n}</button>`).join('');
  const b0=base(),cnt=f=>b0.filter(f).length;
  const T=[['open','Abierto ahora',isOpen],['sm','Sin compra mínima',b=>b.sm],['env','Hace envíos',b=>b.env],['tar','Acepta tarjeta',b=>b.pay.includes('tarjeta')]];
  $('flt').innerHTML='<span>Filtrar:</span>'+T.map(([k,n,f])=>`<button data-f="${k}" aria-pressed="${!!F[k]}">${k==='open'?'<i class="dot open"></i>':''}${n} <small>${cnt(f)}</small></button>`).join('');
@@ -537,7 +574,7 @@ function list(){
   $('listh').textContent=q?`Resultados para «${q}»`:rub==='todos'?'Todos los rubros':R[rub].n;
   $('listn').textContent=v.length+(v.length===1?' negocio':' negocios')+(me?' · por cercanía':'');
  }
- $('list').innerHTML=v.length?v.map(b=>{const S=st(b);return `<li style="--c:${R[b.r].c}"><button class="it" data-id="${b.id}" aria-current="${sel===b.id}"><i>${ord?`<em>${ord[b.id]}</em>`:ico(b.r,22)}</i><div><b>${esc(b.n)}</b><span class="a">${esc(b.a)}${me?` · <strong>a ${fmtD(dist(me,P(b)))}</strong>`:''}</span><span class="st ${S.k}">${dot(S.k)}${esc(S.t)}</span><span class="m">${esc(M[b.m])}</span>${b.sm?'<span class="tg">Sin mínimo</span>':''}${b.env?'<span class="tg">Envíos</span>':''}</div></button><button class="fav" data-fav="${b.s}" aria-pressed="${isFav(b)}" aria-label="${isFav(b)?'Quitar de':'Agregar a'} mi lista: ${esc(b.n)}">${STAR(isFav(b)?'#ffd400':'none',22)}</button></li>`}).join(''):`<li class="none">${favMode?'':q?`No encontramos «${esc(q)}» en ningún rubro con los filtros elegidos. Probá con otra palabra o sacá algún filtro.`:'No hay negocios con esos filtros. Probá sacar alguno.'}</li>`;
+ $('list').innerHTML=v.length?v.map(b=>{const S=st(b);return `<li style="--c:${R[b.r].c}"><button class="it" data-id="${b.id}" aria-current="${sel===b.id}"><i>${ord?`<em>${ord[b.id]}</em>`:ico(b.r,22)}</i><div><b>${esc(b.n)}</b><span class="a">${esc(b.a)}${me?` · <strong>a ${fmtD(dist(me,P(b)))}</strong>`:''}</span><span class="st ${S.k}">${dot(S.k)}${esc(S.t)}</span><span class="m">${esc(sellTxt(b))}</span>${b.sm?'<span class="tg">Sin mínimo</span>':''}${b.env?'<span class="tg">Envíos</span>':''}</div></button><button class="fav" data-fav="${b.s}" aria-pressed="${isFav(b)}" aria-label="${isFav(b)?'Quitar de':'Agregar a'} mi lista: ${esc(b.n)}">${STAR(isFav(b)?'#ffd400':'none',22)}</button></li>`}).join(''):`<li class="none">${favMode?'':q?`No encontramos «${esc(q)}» en ningún rubro con los filtros elegidos. Probá con otra palabra o sacá algún filtro.`:'No hay negocios con esos filtros. Probá sacar alguno.'}</li>`;
  MAP.draw(v,sel,false,{order:ord,me,start:favMode?(nearMe()?me:ONCE):null});
 }
 const ext=(u,l,c)=>`<a class="${c||''}" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`;
@@ -554,7 +591,7 @@ function card(){
  const tags=[b.min?`<span class="tg ${b.sm?'ok':''}"><b>Compra mínima:</b> ${esc(b.min)}</span>`:'',b.env?'<span class="tg ok">Hace envíos</span>':'',...b.pay.map(p=>`<span class="tg ${p==='recargo'?'warn':''}">${PAY[p]}</span>`)].join('');
  el.innerHTML=`<div class="top"><span class="kind">${ico(b.r,14)} ${esc(R[b.r].n)}</span><h2>${esc(b.n)}</h2><div class="addr">${esc(b.a)}${me?` · a ${fmtD(dist(me,P(b)))} de vos`:''}</div></div>
  <div class="body"><div class="now ${S.k}">${dot(S.k)}${esc(S.t)}</div>${esp?`<div class="note2">${esc(esp)}</div>`:''}
- <span class="sell ${b.m}">${esc(M[b.m])}</span>${tags?`<div class="tags">${tags}</div>`:''}
+ ${b.r==='comer'?`<div class="price"><b>${PRL[b.pr]}</b><span>Precio orientativo: ${PRT[b.pr]}, plato con bebida.${b.ref?`<br><i>${esc(b.ref)}</i>`:''}</span></div>`:`<span class="sell ${b.m}">${esc(M[b.m])}</span>`}${tags?`<div class="tags">${tags}</div>`:''}
  ${b.dud?`<div class="dud"><b>A confirmar:</b> ${esc(b.dud)}</div>`:''}
  <p class="x">${esc(b.x)}</p>
  <dl><dt>Horario</dt><dd>${esc(b.h)}</dd>
@@ -587,8 +624,8 @@ function setHash(){try{if(sel!=null)history.replaceState(null,'','#n='+B[sel].s)
 function toggleFav(s){const i=favs.indexOf(s);if(i>=0)favs.splice(i,1);else favs.push(s);saveFavs();if(favMode&&sel!=null&&!favs.includes(B[sel].s))sel=null;mods();list();card();toast(i>=0?'Quitado de tu lista':'Agregado a tu lista ('+favs.length+')')}
 
 const resetSel=()=>{if(sel!=null&&!vis().some(b=>b.id===sel))sel=null};
-$('rubros').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;rub=t.dataset.r;favMode=false;save();if(q){q='';$('q').value='';$('qx').style.display='none'}resetSel();render(true)});
-$('mods').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;mod=t.dataset.m;favMode=false;save();resetSel();render(true)});
+$('rubros').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;rub=t.dataset.r;PR=0;favMode=false;save();if(q){q='';$('q').value='';$('qx').style.display='none'}resetSel();render(true)});
+$('mods').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.p!=null){PR=+t.dataset.p;favMode=false;resetSel();render(true);return}mod=t.dataset.m;favMode=false;save();resetSel();render(true)});
 $('flt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;F[t.dataset.f]=F[t.dataset.f]?0:1;favMode=false;resetSel();render(true)});
 $('quick').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.id==='bfav'){favMode=!favMode;resetSel();render(true);if(favMode)$('listh').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -603,7 +640,7 @@ $('qx').addEventListener('click',()=>{$('q').value='';q='';$('qx').style.display
 $('list').addEventListener('click',e=>{const f=e.target.closest('.fav');if(f){toggleFav(f.dataset.fav);return}const t=e.target.closest('.it');if(t)pick(+t.dataset.id,'list')});
 $('card').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||sel==null)return;const b=B[sel];
  if(t.id==='cfav')toggleFav(b.s);
- if(t.id==='cshare')share(b.n,`${b.n} — ${b.a} (Once). ${R[b.r].n}, ${M[b.m].toLowerCase()}.`,BASE+'#n='+b.s);
+ if(t.id==='cshare')share(b.n,`${b.n} — ${b.a} (Once). ${R[b.r].n}, ${sellTxt(b).toLowerCase()}.`,BASE+'#n='+b.s);
 });
 $('favbar').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const v=route(favs.map(s=>BYS[s]));
  if(t.id==='fshare')open('https://wa.me/?text='+encodeURIComponent(`Mi recorrido por Once (${v.length} paradas):\n${listText(v)}\n\nMapa: ${listUrl()}`),'_blank','noopener');
@@ -611,7 +648,7 @@ $('favbar').addEventListener('click',e=>{const t=e.target.closest('button');if(!
  if(t.id==='fclear'){if(confirmClear()){favs=[];saveFavs();sel=null;render(true);toast('Lista vaciada')}}
 });
 let clearArm=0;const confirmClear=()=>{if(Date.now()-clearArm<4000)return true;clearArm=Date.now();toast('Tocá «Vaciar lista» otra vez para confirmar.');return false};
-addEventListener('claude:export',e=>e.detail.setRows('#list',B.map(b=>({Rubro:R[b.r].n,Nombre:b.n,'Dirección':b.a,'Venta':M[b.m],Horario:b.h,'Compra mínima':b.min||'',Envíos:b.env?'Sí':'','Pagos':b.pay.map(p=>PAY[p]).join(', '),'Teléfono':b.t,WhatsApp:b.wa,Web:b.w,Instagram:b.ig?'@'+b.ig:'',Notas:b.x}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',B.map(b=>({Rubro:R[b.r].n,Nombre:b.n,'Dirección':b.a,'Venta':b.r==='comer'?'':M[b.m],'Precio':b.r==='comer'?PRL[b.pr]:'',Horario:b.h,'Compra mínima':b.min||'',Envíos:b.env?'Sí':'','Pagos':b.pay.map(p=>PAY[p]).join(', '),'Teléfono':b.t,WhatsApp:b.wa,Web:b.w,Instagram:b.ig?'@'+b.ig:'',Notas:b.x}))));
 
 const BM=(()=>{
  const L0=-58.4097,L1=-58.3955,T0=-34.6006,T1=-34.6120,K=82300,KY=100000;
@@ -732,6 +769,7 @@ const GUIA=[
   'Cajeros: hay de Banco Nación (Corrientes 2156), BBVA (Corrientes 2243) y Galicia (Corrientes 3148, cerca del Abasto).',
   'Preguntá siempre la compra mínima antes de elegir: cada local tiene la suya y a veces cambia según el medio de pago.']],
  ['Comer algo',[
+  'Tocá el rubro «Dónde comer» para ver 25 lugares en el mapa, con precio orientativo ($, $$ o $$$) y si están abiertos ahora.',
   'Comida rápida sobre Pueyrredón: Burger King (Pueyrredón 320) y McDonald\'s (Pueyrredón 230), con baño para clientes.',
   'Cocina judía y kosher, típica del barrio: Mozart Kosher (Larrea 715, knishes y empanadas), Haerez (Paso 747) y Helueni (Córdoba 2495, comida siria). Muchos cierran los viernes a la tarde y los sábados.',
   'Menú barato con sopa incluida: La Cusqueñita (Sarmiento 2856, cocina peruana; cobra recargo con transferencia).',
@@ -780,9 +818,9 @@ function buildPrint(kind,withMap){
   mapsvg=`<svg class="pmap" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${base.replace('id="refs"','')}${line}${pts.map(p=>`<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#fff" stroke="#000" stroke-width="2.4"/><text x="${p.x}" y="${p.y+fs*.36}" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="${fs}" fill="#000">${num.get(p.b.id)}</text></g>`).join('')}</svg>`;
  }
  const grouped=kind==='all'?Object.keys(R).map(k=>[R[k].n,items.filter(b=>b.r===k)]):[[null,items]];
- const row=b=>`<tr><td class="n">${num.get(b.id)}</td><td><b>${esc(b.n)}</b>${kind!=='all'?` <span class="r">(${esc(R[b.r].n)})</span>`:''}<br>${esc(b.a)}</td><td>${esc(b.h)}</td><td>${b.t?esc(b.t):''}${b.wa?`<br>WA ${esc(b.wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3'))}`:''}</td><td>${esc(M[b.m])}${b.min?`<br>Mín.: ${esc(b.min)}`:''}${b.dud?'<br><i>A confirmar</i>':''}</td></tr>`;
+ const row=b=>`<tr><td class="n">${num.get(b.id)}</td><td><b>${esc(b.n)}</b>${kind!=='all'?` <span class="r">(${esc(R[b.r].n)})</span>`:''}<br>${esc(b.a)}</td><td>${esc(b.h)}</td><td>${b.t?esc(b.t):''}${b.wa?`<br>WA ${esc(b.wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3'))}`:''}</td><td>${esc(b.r==='comer'?PRL[b.pr]:M[b.m])}${b.min?`<br>Mín.: ${esc(b.min)}`:''}${b.dud?'<br><i>A confirmar</i>':''}</td></tr>`;
  const L=kind==='fav'||(kind==='cur'&&favMode)?`<p class="pinfo">Recorrido a pie desde la estación Once: ${fmtD(routeLen(items))}, unos ${Math.round(routeLen(items)/75)} minutos sin contar las paradas.</p>`:'';
- $('print').innerHTML=`<header><h1>${esc(title)}</h1><p>${items.length} negocios · impreso el ${new Date().toLocaleDateString('es-AR')} · datos revisados en diciembre de 2026 · confirmá horarios antes de ir</p></header>${L}${mapsvg}${grouped.map(([h,arr])=>arr.length?`${h?`<h2>${esc(h)}</h2>`:''}<table><thead><tr><th>N.º</th><th>Negocio y dirección</th><th>Horario</th><th>Contacto</th><th>Venta</th></tr></thead><tbody>${arr.map(row).join('')}</tbody></table>`:'').join('')}<footer>Negocios de Once · ${BASE}</footer>`;
+ $('print').innerHTML=`<header><h1>${esc(title)}</h1><p>${items.length} negocios · impreso el ${new Date().toLocaleDateString('es-AR')} · datos revisados en diciembre de 2026 · confirmá horarios antes de ir</p></header>${L}${mapsvg}${grouped.map(([h,arr])=>arr.length?`${h?`<h2>${esc(h)}</h2>`:''}<table><thead><tr><th>N.º</th><th>Negocio y dirección</th><th>Horario</th><th>Contacto</th><th>Venta / precio</th></tr></thead><tbody>${arr.map(row).join('')}</tbody></table>`:'').join('')}<footer>Negocios de Once · ${BASE}</footer>`;
 }
 $('extra').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.gid){const id=+t.dataset.gid;favMode=false;q='';$('q').value='';rub='todos';mod='todos';Object.keys(F).forEach(k=>F[k]=false);sel=id;render(true);MAP.focus(B[id]);(innerWidth<960?$('mapbox'):$('card')).scrollIntoView({behavior:'smooth',block:'start'})}
