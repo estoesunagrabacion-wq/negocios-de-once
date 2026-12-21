@@ -264,6 +264,7 @@ const R={
  cotillon:{n:'Cotillón',c:'#9f1239'},
  importados:{n:'Importados',c:'#b45309'},
  artesanos:{n:'Para artesanos',c:'#4d7c0f'},
+ compu:{n:'Computación y videojuegos',c:'#4338ca'},
  comer:{n:'Dónde comer',c:'#b91c1c'}
 };
 const M={mayor:'Solo por mayor',ambos:'Por mayor y menor',menor:'Por menor'};
@@ -412,13 +413,25 @@ const B=[
  {r:'comer',n:'El Faro del Once',pr:2,a:'Av. Corrientes 2900',lat:-34.6045409,lng:-58.406601,h:'Lun a dom 7 a 24',t:'11 4863-2344',wa:'',w:'',ig:'',o:[],m:'menor',x:'Pizzería y restaurante abierto todos los días hasta la medianoche: pizza, rabas y minutas. Reseñas dispares; una cuenta que en caja le cobraron más que lo que decía el cartel, así que revisá el ticket.'},
  {r:'comer',n:'La Americana',pr:1,a:'Av. Pueyrredón 333',lat:-34.606286,lng:-58.405647,h:'Lun a dom 7 a 24',t:'11 3202-5215',wa:'',w:'',ig:'',o:[],m:'menor',x:'Pizzería clásica frente a la plaza, para una porción o empanadas al paso. Las reseñas son muy dispares: algunas buenas y otras con quejas serias por la limpieza.'},
  {r:'comer',n:'Di Gennaro 1947',pr:2,a:'Av. Corrientes 2927',lat:-34.6042023,lng:-58.4069023,h:'Lun a jue 8 a 23:30 · vie 9 a 21 · sáb 8 a 23:30',t:'11 7251-8784',wa:'',w:'',ig:'',o:[],m:'menor',x:'Café y bar amplio, abierto hace poco, con buena relación precio-calidad según las reseñas. Sirve para desayunar, almorzar o hacer una pausa en la compra.'},
- {r:'comer',n:'Onze Café',pr:1,a:'Uriburu 704',lat:-34.600922,lng:-58.3987291,h:'Lun a vie 8 a 19:30 · sáb 9 a 15',t:'11 6895-2369',wa:'',w:'',ig:'',o:[],m:'menor',x:'Café de especialidad tranquilo, con rolls de canela y budines. Para sentarse un rato lejos del ruido de las galerías.'}
+ {r:'comer',n:'Onze Café',pr:1,a:'Uriburu 704',lat:-34.600922,lng:-58.3987291,h:'Lun a vie 8 a 19:30 · sáb 9 a 15',t:'11 6895-2369',wa:'',w:'',ig:'',o:[],m:'menor',x:'Café de especialidad tranquilo, con rolls de canela y budines. Para sentarse un rato lejos del ruido de las galerías.'},
+ {r:'compu',n:'Metajuegos',a:'Pasteur 346, local 6 (Galería Pasteur)',lat:-34.6053239,lng:-58.3992697,h:'Lun a vie 10:30 a 17:30',t:'11 6597-2558',wa:'',w:'',ig:'',o:[],m:'menor',x:'Consolas, juegos y joysticks nuevos, con comprobante de garantía. De lo más elogiado del rubro: en las reseñas destacan el precio, el stock y que entregan en el día. Mandan las promociones por mensaje. Está en la misma galería que Delta Importaciones.'},
+ {r:'compu',n:'Playmania Videojuegos',a:'Av. Pueyrredón 438',lat:-34.6051811,lng:-58.4059025,h:'Lun a vie 10 a 19 · sáb 10 a 18',t:'11 4864-5078',wa:'',w:'',ig:'',o:[],m:'menor',x:'Videojuegos, accesorios, cargadores y parlantes, a dos cuadras de la estación. Reseñas muy dispares sobre la atención; una cuenta que el precio dado por WhatsApp no coincidió con el del local, así que pedilo por escrito y mostralo al llegar.'},
+ {r:'compu',n:'Nippongame (Importadora Francys)',a:'Av. Corrientes 2416',lat:-34.6047871,lng:-58.4011084,h:'Lun a vie 9 a 17',t:'11 4954-4421',wa:'',w:'',ig:'',o:[],m:'menor',x:'Importadora con videojuegos, mouses, luces LED y otros artículos de tecnología; alguien hasta compró ahí una bicicleta eléctrica. En las reseñas elogian mucho los precios, la calidad y la atención. Cierra los fines de semana.'},
+ {r:'compu',n:'Mundo JC',a:'La Rioja 439',lat:-34.6156543,lng:-58.4084137,h:'Lun a vie 10 a 16:30',t:'11 7365-2596',wa:'',w:'',ig:'',o:[],m:'menor',x:'Consolas nuevas, repuestos para consolas y PC, accesorios, audio e iluminación. Destacan el asesoramiento y la posventa; una reseña se queja de un adaptador que no funcionó. Queda al sur de Rivadavia, fuera del centro de Once.'},
+ {r:'compu',n:'Solución Consolas',a:'Av. Corrientes 3169, oficina 91',lat:-34.6038955,lng:-58.4097852,h:'Lun a vie 9 a 19 · sáb 9 a 12:30',t:'11 5060-5580',wa:'',w:'',ig:'',o:[],m:'menor',x:'Service de consolas (PlayStation, Switch y otras): diagnóstico en el momento, mantenimiento y reparación sin pasarse del presupuesto, según las reseñas. También venden accesorios. Es una oficina en un edificio, cerca del Abasto.'},
+ {r:'compu',n:'Tecshop 3D',a:'Pasteur 396',lat:-34.6048844,lng:-58.3995198,h:'Lun a vie 9:30 a 18 · sáb 9:30 a 13',t:'11 2362-2326',wa:'',w:'',ig:'',o:[],m:'menor',x:'Periféricos y almacenamiento: teclados, mouses, discos y novedades que cambian seguido. Buenos precios y buena atención; una reseña cuenta que le cambiaron un teclado sin problemas.'},
+ {r:'compu',n:'Componentes',a:'Pasteur 277, local 26 (planta baja)',lat:-34.6064776,lng:-58.3990501,h:'Lun a vie 9 a 18 · sáb 9 a 13',t:'11 2855-7969',wa:'',w:'',ig:'',o:[],m:'menor',x:'Teclados mecánicos, mouses y mousepads. Muy recomendado por el asesoramiento. Una reseña se queja de que el catálogo de la web no coincide con lo que hay ni con los precios del local.'},
+ {r:'compu',n:'DWG Computación',a:'Uriburu 296',lat:-34.6061755,lng:-58.3980887,h:'Lun a vie 10 a 17',t:'11 4952-7815',wa:'',w:'',ig:'',o:[],m:'menor',x:'Service de notebooks y PC, y accesorios de computación a buen precio. Las reseñas elogian mucho la atención y la honestidad del técnico. Una cuenta que la limpieza de una PC le costó $53.000 porque cobran por hora: pedí presupuesto antes.'},
+ {r:'compu',n:'Compuhard 8K',a:'Paso 41',lat:-34.6093766,lng:-58.4031803,h:'Lun a vie 9 a 18 · sáb 9 a 15',t:'',wa:'1139495875',w:'',ig:'',o:[],m:'menor',x:'Accesorios de computación, como webcams, y reparación de celulares. Prueban los productos en el momento. Pocas reseñas, todas muy buenas.'},
+ {r:'compu',n:'Casa MC',a:'Av. Rivadavia 2729',lat:-34.6098719,lng:-58.40513,h:'Lun a sáb 9:30 a 19 · dom 11 a 16',t:'11 6500-8874',wa:'',w:'',ig:'',o:[],m:'menor',x:'Un poco de todo en tecnología: discos SSD, cámaras, accesorios gamer. Buenos precios según las reseñas. Abre los sábados a la tarde y los domingos, cuando casi todo el rubro está cerrado.'},
+ {r:'compu',n:'Todo Insumo',dud:'Una reseña de junio de 2026 avisó que el local estaba cerrado por refacciones y atendía en Viamonte 971.',a:'Av. Rivadavia 2185',lat:-34.6093643,lng:-58.3973135,h:'Lun a vie 9:30 a 19 · sáb 10 a 14',t:'',wa:'1140567357',w:'',ig:'',o:[],m:'menor',x:'Insumos de impresión y servicio técnico de impresoras, con precios a la vista. La mayoría de las reseñas son buenas; una se queja de que le cobraron $35.000 por conectar una impresora. Pedí presupuesto antes.'}
 ];
 
 B.forEach((b,i)=>b.id=i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const RK={
+ compu:'computacion informatica tecnologia gamer',
  comer:'comer comida restaurante restaurantes almuerzo almorzar cena gastronomia',
  camping:'carpas bolsas de dormir mochilas linternas faroles pesca cañas reeles anzuelos señuelos conservadoras aislantes outdoor',
  electronica:'componentes cables cargadores auriculares parlantes pilas baterias celulares fundas accesorios controles remotos repuestos tecnologia',
@@ -436,6 +449,7 @@ const RK={
 B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig,RK[b.r]||''].join(' ')));
 const $=id=>document.getElementById(id);
 const IC={
+ compu:'<path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 3.6a2.4 2.4 0 0 1-4 1.2L15 16H9l-2.1 1.8a2.4 2.4 0 0 1-4-1.2L2.1 13A5 5 0 0 1 7 7Zm0 3v1.5H5.5V13H7v1.5h1.5V13H10v-1.5H8.5V10Z"/><circle cx="16" cy="11" r="1.1" fill="var(--ic,#000)"/><circle cx="18" cy="13" r="1.1" fill="var(--ic,#000)"/>',
  comer:'<path d="M6 2h1.4v6.2h1V2h1.4v6.2h1V2H12v7.5a2.6 2.6 0 0 1-2 2.5V22H8V12a2.6 2.6 0 0 1-2-2.5Z"/><path d="M18 2c-2.4 1.3-3.6 4-3.6 7.6V14h2v8h2.1V2Z"/>',
  camping:'<path d="M12 3 21 20H3Z"/><path d="M12 3v17" stroke="var(--ic,#000)" stroke-width="1.6" fill="none" opacity=".35"/>',
  electronica:'<path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2Z"/>',
