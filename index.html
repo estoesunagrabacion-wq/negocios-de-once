@@ -277,7 +277,21 @@ const B=[
 B.forEach((b,i)=>b.id=i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig].join(' ')));
+const RK={
+ camping:'carpas bolsas de dormir mochilas linternas faroles pesca cañas reeles anzuelos señuelos conservadoras aislantes outdoor',
+ electronica:'componentes cables cargadores auriculares parlantes pilas baterias celulares fundas accesorios controles remotos repuestos tecnologia',
+ bazar:'ollas sartenes vajilla platos vasos tazas cubiertos termos mates cocina reposteria limpieza organizadores regaleria',
+ ferreteria:'herramientas tornillos bulones taladros pinzas destornilladores llaves electricidad pintura cerrajeria',
+ ropa:'remeras pantalones jeans camperas vestidos lenceria ropa interior medias calzas ropa de chicos',
+ jugueteria:'juguetes muñecas autitos peluches juegos de mesa pelotas didacticos regalos',
+ libreria:'resmas papel cuadernos carpetas lapiceras lapices utiles escolares oficina artistica mochilas',
+ telas:'telas tela metro rollo merceria hilos botones cierres agujas lanas cintas puntillas elasticos costura bordado tapiceria cortinas',
+ calzado:'zapatos zapatillas ojotas sandalias botas botines borcegos calzado',
+ cotillon:'cotillon fiestas cumpleaños globos disfraces piñatas souvenirs decoracion reposteria velas de cumpleaños',
+ importados:'importados mayorista polirrubro regaleria temporada navidad',
+ artesanos:'bijou bijouterie manualidades cuentas piedras mostacillas alambre velas jabones resina insumos artesanias souvenirs'
+};
+B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig,RK[b.r]||''].join(' ')));
 const $=id=>document.getElementById(id);
 const IC={
  camping:'<path d="M12 3 21 20H3Z"/><path d="M12 3v17" stroke="var(--ic,#000)" stroke-width="1.6" fill="none" opacity=".35"/>',
@@ -300,15 +314,17 @@ try{const s=JSON.parse(localStorage.getItem('once-filtros')||'{}');if(R[s.rub])r
 const save=()=>{try{localStorage.setItem('once-filtros',JSON.stringify({rub,mod}))}catch(e){}};
 
 const okMod=b=>mod==='todos'||(mod==='mayor'?b.m!=='menor':b.m!=='mayor');
-const okQ=b=>!q||norm(q).split(/\s+/).every(w=>b.k.includes(w));
-const vis=()=>B.filter(b=>(rub==='todos'||b.r===rub)&&okMod(b)&&okQ(b));
+const stem=w=>w.length>4&&w.endsWith('es')?w.slice(0,-2):w.length>3&&w.endsWith('s')?w.slice(0,-1):w;
+const okQ=b=>!q||norm(q).split(/[\s,]+/).filter(Boolean).every(w=>b.k.includes(stem(w)));
+// con búsqueda activa se busca en todos los rubros
+const vis=()=>B.filter(b=>(q||rub==='todos'||b.r===rub)&&okMod(b)&&okQ(b));
 
 $('stats').innerHTML=`<div><b>${B.length}</b>negocios</div><div><b>${Object.keys(R).length}</b>rubros</div><div><b>${B.filter(b=>b.m!=='menor').length}</b>venden por mayor</div>`;
 $('strip').innerHTML=Object.values(R).map(r=>`<span>${esc(r.n)}</span>`).join('·');
 
 function rubros(){
  const list=[['todos','Todos','#111'],...Object.entries(R).map(([k,v])=>[k,v.n,v.c])];
- $('rubros').innerHTML=list.map(([k,n,c])=>`<button data-r="${k}" style="--c:${c}" aria-pressed="${k===rub}">${k==='todos'?'':ico(k,20)}${esc(n)} <small>${k==='todos'?B.length:B.filter(b=>b.r===k).length}</small></button>`).join('');
+ $('rubros').innerHTML=list.map(([k,n,c])=>`<button data-r="${k}" style="--c:${c}" aria-pressed="${!q&&k===rub}">${k==='todos'?'':ico(k,20)}${esc(n)} <small>${k==='todos'?B.length:B.filter(b=>b.r===k).length}</small></button>`).join('');
 }
 function mods(){
  const o=[['todos','Todos'],['menor','Venden por menor'],['mayor','Venden por mayor']];
@@ -316,9 +332,9 @@ function mods(){
 }
 function list(){
  const v=vis();
- $('listh').textContent=rub==='todos'?'Todos los rubros':R[rub].n;
+ $('listh').textContent=q?`Resultados para «${q}»`:rub==='todos'?'Todos los rubros':R[rub].n;
  $('listn').textContent=v.length+(v.length===1?' negocio':' negocios');
- $('list').innerHTML=v.length?v.map(b=>`<li><button data-id="${b.id}" style="--c:${R[b.r].c}" aria-current="${sel===b.id}"><i>${ico(b.r,22)}</i><div><b>${esc(b.n)}</b><span class="a">${esc(b.a)}</span><span class="m">${esc(M[b.m])}</span><span class="s">${b.w?'web':''}${b.ig?' instagram':''}${b.wa?' whatsapp':''}</span></div></button></li>`).join(''):'<li class="none">No hay negocios con ese filtro. Probá borrar la búsqueda o elegir «Todos».</li>';
+ $('list').innerHTML=v.length?v.map(b=>`<li><button data-id="${b.id}" style="--c:${R[b.r].c}" aria-current="${sel===b.id}"><i>${ico(b.r,22)}</i><div><b>${esc(b.n)}</b><span class="a">${esc(b.a)}</span><span class="m">${esc(M[b.m])}</span><span class="s">${b.w?'web':''}${b.ig?' instagram':''}${b.wa?' whatsapp':''}</span></div></button></li>`).join(''):`<li class="none">${q?`No encontramos «${esc(q)}» en ningún rubro${mod!=='todos'?' con ese tipo de venta. Probá con «Todos» en tipo de venta':''}. Probá con otra palabra, por ejemplo el producto en singular o el nombre de la calle.`:'No hay negocios con ese filtro. Probá elegir «Todos».'}</li>`;
 }
 const ext=(u,l,c)=>`<a class="${c||''}" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`;
 function card(){
@@ -344,9 +360,9 @@ function card(){
 function render(fit){rubros();mods();list();card();MAP.draw(vis(),sel,fit)}
 function pick(id,from){sel=id;list();card();MAP.draw(vis(),sel,false);if(from==='list'){MAP.focus(B[id]);(innerWidth<960?$('mapbox'):$('card')).scrollIntoView({behavior:'smooth',block:'start'})}}
 
-$('rubros').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;rub=t.dataset.r;save();if(sel!=null&&!vis().some(b=>b.id===sel))sel=null;render(true)});
+$('rubros').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;rub=t.dataset.r;save();if(q){q='';$('q').value='';$('qx').style.display='none'}if(sel!=null&&!vis().some(b=>b.id===sel))sel=null;render(true)});
 $('mods').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;mod=t.dataset.m;save();if(sel!=null&&!vis().some(b=>b.id===sel))sel=null;render(true)});
-let qt;$('q').addEventListener('input',e=>{q=e.target.value.trim();$('qx').style.display=q?'block':'none';clearTimeout(qt);qt=setTimeout(()=>{if(sel!=null&&!vis().some(b=>b.id===sel))sel=null;list();card();MAP.draw(vis(),sel,true)},120)});
+let qt;$('q').addEventListener('input',e=>{q=e.target.value.trim();$('qx').style.display=q?'block':'none';clearTimeout(qt);qt=setTimeout(()=>{if(sel!=null&&!vis().some(b=>b.id===sel))sel=null;rubros();list();card();MAP.draw(vis(),sel,true)},120)});
 $('qx').addEventListener('click',()=>{$('q').value='';q='';$('qx').style.display='none';render(true);$('q').focus()});
 $('list').addEventListener('click',e=>{const t=e.target.closest('button');if(t)pick(+t.dataset.id,'list')});
 addEventListener('claude:export',e=>e.detail.setRows('#list',B.map(b=>({Rubro:R[b.r].n,Nombre:b.n,'Dirección':b.a,'Venta':M[b.m],Horario:b.h,'Teléfono':b.t,WhatsApp:b.wa,Web:b.w,Instagram:b.ig?'@'+b.ig:'',Notas:b.x}))));
