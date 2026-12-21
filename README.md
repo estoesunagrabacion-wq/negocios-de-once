@@ -46,3 +46,6 @@ Leaflet 1.9.4 está incluido en `vendor/leaflet` (licencia BSD-2).
 - **Etiquetas y filtros:** compra mínima, medios de pago, envíos; filtros «Sin compra mínima», «Hace envíos», «Acepta tarjeta».
 - **Cerca mío:** usa la ubicación del celular para ordenar por cercanía.
 - **Avisar cambios:** cada ficha tiene un link para reportar datos desactualizados (abre un issue en este repositorio).
+- **Galerías por dentro:** qué hay en cada galería (Central Once, La Saladita, Punto Once, Megacompras, Pasteur, La Paz), cómo se compra y qué conviene saber.
+- **Cómo ir a Once:** subte, tren y colectivos, dónde estacionar, cajeros, dónde comer, baños y consejos.
+- **Imprimir:** versión en blanco y negro para impresora láser, con el plano numerado y una lista compacta (tu recorrido, lo que estás viendo o la guía completa por rubro).

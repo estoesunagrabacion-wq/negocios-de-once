@@ -91,6 +91,7 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 <div id="mods" role="group" aria-label="Tipo de venta"></div>
 <div id="flt" role="group" aria-label="Filtros"></div>
 <div id="quick" role="group" aria-label="Mi lista y ubicación"></div>
+<div id="more" role="group" aria-label="Guías"><button id="bgal">Galerías por dentro</button><button id="bguia">Cómo ir a Once</button><button id="bprint">Imprimir</button></div>
 </div>
 
 <style>
@@ -170,13 +171,76 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 .none{padding:18px;border:3px dashed var(--line);font-weight:800}
 footer{border-top:6px solid #111;background:#111;color:#ddd;font-size:13px;padding:16px 0 26px}
 footer a{color:var(--yel)}
+
+#more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#more button{font:800 15px Archivo,sans-serif;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#more button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#extra{margin:28px 0 10px;display:grid;gap:16px}
+#extra details{border:4px solid var(--line);background:var(--paper);box-shadow:6px 6px 0 var(--line)}
+#extra summary{font:400 clamp(24px,4vw,34px)/1.1 Anton,sans-serif;letter-spacing:.01em;padding:14px 16px;cursor:pointer;background:#111;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#extra summary::-webkit-details-marker{display:none}
+#extra summary::after{content:'+';font-size:1.1em}#extra details[open] summary::after{content:'−'}
+#extra summary small{font:700 14px Archivo,sans-serif;color:#ddd;display:block;margin-top:4px;letter-spacing:0}
+#extra .in{padding:14px 16px 18px}
+#extra .lead{font-weight:600;margin:0 0 14px;max-width:70ch}#extra .small{font-size:13px;color:var(--mute);font-weight:500}
+.galgrid,.guiagrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gal,.gcard{border:3px solid var(--line);padding:12px 14px;background:var(--bg)}
+.gal h3,.gcard h3{font:400 24px/1.1 Anton,sans-serif;margin:0 0 4px;letter-spacing:.01em}
+.gal .ga{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 10px}
+.gal p{margin:8px 0 4px}
+.gal .chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.gal .chips li{border:2px solid var(--line);padding:2px 8px;font-size:13.5px;font-weight:700;background:var(--paper)}
+.gal .tips,.gcard ul{margin:4px 0 0;padding-left:20px}.gal .tips li,.gcard li{margin:5px 0}
+.gal .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gal .acts button,.gal .acts a{font:800 14px Archivo,sans-serif;border:3px solid #111;box-shadow:3px 3px 0 #111;background:var(--yel);color:#111;padding:8px 12px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.gal .acts a{background:#fff}
+#pdlg{border:4px solid var(--line);background:var(--paper);box-shadow:6px 6px 0 var(--line);padding:16px}
+#pdlg h3{font:400 28px/1.1 Anton,sans-serif;margin:0 0 10px}
+#pdlg fieldset{border:2px solid var(--line);margin:0 0 12px;padding:10px 12px}#pdlg legend{font-weight:800;padding:0 6px}
+#pdlg label{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:600}
+#pdlg input{width:20px;height:20px;accent-color:#111}
+#pdlg .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#pdlg button{font:800 16px Archivo,sans-serif;border:3px solid #111;box-shadow:3px 3px 0 #111;background:#fff;color:#111;padding:0 16px;min-height:46px;cursor:pointer}
+#pdlg button.go{background:#111;color:#fff}
+#print{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff!important;color:#000!important}
+ body>*:not(#print){display:none!important}
+ #print{display:block;font:9.5pt/1.3 Archivo,Arial,sans-serif;color:#000}
+ #print header{border-bottom:2pt solid #000;margin-bottom:6pt}
+ #print h1{font:400 22pt/1.05 Anton,Impact,sans-serif;margin:0}
+ #print header p,#print .pinfo{margin:3pt 0;font-size:9pt}
+ .pmap .st{fill:#fff}.pmap .bk{fill:#e2e2e2}.pmap .plaza{fill:#c4c4c4}.pmap .tree{fill:#9a9a9a}.pmap .stn{fill:#555}
+ .pmap .rail{stroke:#666;stroke-width:3;stroke-dasharray:2 6}
+ .pmap .stt{font:400 15px Anton,Impact,sans-serif;fill:#fff;letter-spacing:.06em}
+ .pmap .lm{font:400 19px Anton,Impact,sans-serif;fill:#222;letter-spacing:.08em}
+ .pmap .sn{font:700 11px Archivo,Arial,sans-serif;fill:#555}.pmap .sn.av{font:800 14px Archivo,Arial,sans-serif;fill:#000;text-transform:uppercase;letter-spacing:.06em}
+ .pmap .sl{font:800 13px Archivo,Arial,sans-serif}
+ .pmap .rn{font:800 13px Archivo,Arial,sans-serif;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:4px}
+ #print .pmap{display:block;width:100%;max-height:150mm;border:1pt solid #000;margin:6pt 0 8pt;filter:grayscale(1) contrast(1.15);break-inside:avoid}
+ #print h2{font:400 14pt Anton,Impact,sans-serif;margin:10pt 0 3pt;border-bottom:1pt solid #000;break-after:avoid}
+ #print table{width:100%;border-collapse:collapse}
+ #print th{text-align:left;font-size:8pt;border-bottom:1pt solid #000;padding:2pt 3pt}
+ #print td{border-bottom:.5pt solid #999;padding:3pt;vertical-align:top}
+ #print tr{break-inside:avoid}
+ #print td.n{font:800 11pt Archivo,Arial,sans-serif;width:18pt;text-align:center}
+ #print .r{font-size:8pt}
+ #print footer{margin-top:8pt;font-size:8pt;border-top:1pt solid #000;padding-top:3pt;background:none;color:#000}
+}
 </style>
 <div class="listhead"><h2 id="listh"></h2><span id="listn"></span></div>
 <div id="favbar" hidden></div>
 <ul id="list"></ul>
+<section id="extra" aria-label="Guías">
+<details id="gal"><summary><span>Galerías por dentro<small>Qué hay en cada una y cómo se compra</small></span></summary><div class="in" id="galbody"></div></details>
+<details id="guia"><summary><span>Cómo ir a Once<small>Llegar, estacionar, comer, baños y consejos</small></span></summary><div class="in" id="guiabody"></div></details>
+<div id="pdlg" hidden><h3>Imprimir en blanco y negro</h3><div id="pbody"></div></div>
+</section>
 </main>
 <div id="toast" role="status" hidden></div>
 <footer><div class="wrapw">Datos reunidos en diciembre de 2026 a partir de Google Maps, las webs y redes de cada negocio y directorios comerciales. Horarios, teléfonos y mínimos de compra cambian seguido: confirmá antes de ir. Código en <a href="https://github.com/estoesunagrabacion-wq/negocios-de-once">GitHub</a>.</div></footer>
+<div id="print"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
@@ -549,6 +613,58 @@ $('favbar').addEventListener('click',e=>{const t=e.target.closest('button');if(!
 let clearArm=0;const confirmClear=()=>{if(Date.now()-clearArm<4000)return true;clearArm=Date.now();toast('Tocá «Vaciar lista» otra vez para confirmar.');return false};
 addEventListener('claude:export',e=>e.detail.setRows('#list',B.map(b=>({Rubro:R[b.r].n,Nombre:b.n,'Dirección':b.a,'Venta':M[b.m],Horario:b.h,'Compra mínima':b.min||'',Envíos:b.env?'Sí':'','Pagos':b.pay.map(p=>PAY[p]).join(', '),'Teléfono':b.t,WhatsApp:b.wa,Web:b.w,Instagram:b.ig?'@'+b.ig:'',Notas:b.x}))));
 
+const BM=(()=>{
+ const L0=-58.4097,L1=-58.3955,T0=-34.6006,T1=-34.6120,K=82300,KY=100000;
+ const W=Math.round((L1-L0)*K),H=Math.round((T0-T1)*KY),X=l=>(l-L0)*K,Y=l=>(T0-l)*KY;
+ // calles: [coordenada, nombre, avenida, desde, hasta]
+ const EW=[[-34.6020,'Tucumán'],[-34.6032,'Lavalle'],[-34.6046,'Av. Corrientes',1],[-34.6054,'Valentín Gómez'],[-34.6062,'Sarmiento'],[-34.6074,'Perón'],[-34.6086,'Bartolomé Mitre'],[-34.6100,'Av. Rivadavia',1],[-34.6113,'Av. H. Yrigoyen',1]];
+ const NSs=[[-58.3967],[-58.3980,'Uriburu'],[-58.3993,'Pasteur'],[-58.4007,'Azcuénaga'],[-58.4019,'Larrea'],[-58.4032,'Paso'],[-58.4048,'Castelli'],[-58.4060,'Av. Pueyrredón',1],[-58.4072,'Boulogne Sur Mer',0,-34.6006,-34.6074],[-58.4088,'',0,-34.6006,-34.6074]];
+ const sw=a=>a?26:14;
+ const ys=EW.map(e=>Y(e[0])).sort((a,b)=>a-b);
+ let base=`<rect width="${W}" height="${H}" class="st"/>`;
+ // manzanas: celdas entre calles; las calles cortas se cortan en Perón
+ const xsAll=NSs.map(n=>X(n[0])),xsN=NSs.filter(n=>!n[3]).map(n=>X(n[0]));
+ const cut=Y(-34.6074);
+ const rows=[0,...ys,H];
+ for(let i=0;i<rows.length-1;i++){
+  const y0=rows[i],y1=rows[i+1],north=y1<=cut+1;
+  const xs=[0,...(north?xsAll:xsN).sort((a,b)=>a-b),W];
+  const hw=y=>{const e=EW.find(e=>Math.abs(Y(e[0])-y)<.5);return e?sw(e[2])/2:0};
+  for(let j=0;j<xs.length-1;j++){
+   const x0=xs[j],x1=xs[j+1];
+   const nw=x=>{const n=NSs.find(n=>Math.abs(X(n[0])-x)<.5);return n?sw(n[2])/2:0};
+   const bx=x0+nw(x0),by=y0+hw(y0),bw=x1-nw(x1)-bx,bh=y1-hw(y1)-by;
+   if(bw>2&&bh>2)base+=`<rect class="bk" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="5"/>`;
+  }
+ }
+ // plaza Miserere y estación Once (al oeste de Pueyrredón)
+ const eX=X(-58.4060)-13,wX=-60;
+ const pY=Y(-34.6086)+7,pH=Y(-34.6100)-13-pY,pW=eX-wX;
+ base+=`<rect class="plaza" x="${wX}" y="${pY}" width="${pW}" height="${pH}" rx="6"/>`;
+ [[.12,.3,9],[.3,.7,11],[.5,.25,8],[.62,.72,10],[.8,.35,9],[.9,.75,7],[.4,.5,6],[.72,.55,6]].forEach(([a,b,r])=>base+=`<circle class="tree" cx="${wX+a*pW}" cy="${pY+b*pH}" r="${r}"/>`);
+ base+=`<text class="lm" x="${wX+pW*.55}" y="${pY+pH/2+7}" text-anchor="middle">PLAZA MISERERE</text>`;
+ const sY=Y(-34.6074)+7,sH=Y(-34.6086)-7-sY;
+ base+=`<rect class="stn" x="${wX}" y="${sY}" width="${pW}" height="${sH}" rx="4"/>`;
+ for(let i=0;i<4;i++){const ry=sY+12+i*(sH-24)/3;base+=`<line class="rail" x1="${wX}" y1="${ry}" x2="${eX-112}" y2="${ry}"/>`}
+ base+=`<rect x="${eX-104}" y="${sY+5}" width="98" height="${sH-10}" rx="3" fill="#222"/><text class="stt" x="${eX-55}" y="${sY+sH/2-2}" text-anchor="middle">ESTACIÓN</text><text class="stt" x="${eX-55}" y="${sY+sH/2+16}" text-anchor="middle">ONCE</text>`;
+ // líneas de subte bajo las avenidas
+ const sub=(c,pts)=>`<polyline points="${pts.map(p=>X(p[1])+','+Y(p[0])).join(' ')}" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="14 7" opacity=".9"/>`;
+ base+=sub('#18a5d6',[[-34.6100,-58.4097],[-34.6100,-58.3955]])+sub('#e03a3e',[[-34.6046,-58.4097],[-34.6046,-58.3955]])+sub('#f2c200',[[-34.6006,-58.4060],[-34.6120,-58.4060]]);
+ // nombres de calles
+ EW.forEach(([l,n,a])=>{if(!n)return;const y=Y(l)+(a?6:5);[X(-58.4027),X(-58.3975)].forEach(x=>base+=`<text class="sn${a?' av':''}" x="${x}" y="${y}" text-anchor="middle">${n}</text>`)});
+ NSs.forEach(([l,n,a,f])=>{if(!n)return;[Y(-34.6026),Y(-34.6068)].forEach((y,i)=>{if(f&&i)return;base+=`<text class="sn${a?' av':''}" transform="translate(${X(l)-(a?6:5)} ${y}) rotate(90)" text-anchor="middle">${n}</text>`})});
+ // referencias
+ const subSt=[['A','Plaza Miserere','#18a5d6',-34.6100,-58.4066,'s'],['H','Once','#f2c200',-34.6092,-58.4060,'w'],['B','Pueyrredón','#e03a3e',-34.6046,-58.4068,'n'],['H','Corrientes','#f2c200',-34.6037,-58.4060,'w'],['B','Pasteur-AMIA','#e03a3e',-34.6046,-58.3993,'n']];
+ let marks='';
+ subSt.forEach(([L,n,c,la,lo,side])=>{const x=X(lo),y=Y(la),dk=c==='#f2c200';
+  const lx=side==='w'?x-20:x,ly=side==='n'?y-22:side==='s'?y+32:y+5,an=side==='w'?'end':'middle';
+  marks+=`<g class="ref"><circle cx="${x}" cy="${y}" r="12" fill="${c}" stroke="#111" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" class="sl" fill="${dk?'#111':'#fff'}">${L}</text><text class="rn" x="${lx}" y="${ly}" text-anchor="${an}">${n}</text></g>`});
+ const ax=X(-58.39966),ay=Y(-34.60184);
+ marks+=`<g class="ref"><rect x="${ax-9}" y="${ay-9}" width="18" height="18" fill="#fff" stroke="#111" stroke-width="3"/><text class="rn" x="${ax+16}" y="${ay+5}">AMIA</text></g>`;
+ base+=`<g id="refs">${marks}</g>`;
+
+ return{W,H,X,Y,base};
+})();
 
 const MAP=(()=>{
  const map=L.map('map').setView([-34.6070,-58.4025],16);
@@ -568,6 +684,119 @@ const MAP=(()=>{
 })();
 
 MAP.init(id=>pick(id,'map'));
+
+// ---------- Galerías ----------
+const GAL=[
+ {b:'Galería Central Once',pisos:'Dos plantas (planta baja y primer piso) con ascensor. Los locales van numerados por piso.',
+  hay:['Ropa de hombre, mujer y niños','Deportiva','Lencería y medias','Calzado y zapatillas','Bijouterie','Perfumería','Bazar, sábanas y vajilla','Iluminación','Juguetes','Accesorios de celular'],
+  serv:'Entrada, ascensor y baños accesibles. Tiene baño público.',
+  tips:['Se presenta como «fabricantes y mayoristas», pero casi todos los puestos venden también por menor.','Su Facebook avisa que circula un número de WhatsApp falso a su nombre: no hagas pedidos a números que no estén en su página oficial.','Es de las más cómodas para recorrer con chicos o con alguien con movilidad reducida.']},
+ {b:'La Saladita de Once',pisos:'Edificio de varios pisos; la administración está en el tercero.',
+  hay:['Ropa de mujer','Deportiva','Ropa infantil','Blanquería','Mallas'],
+  serv:'Su web publica un catálogo con cada puesto y su WhatsApp: sirve para consultar antes de ir.',
+  tips:['No vende online: hay que ir o escribirle a cada puesto.','No se puede probar la ropa y conviene llevar efectivo.','Muchos precios no están a la vista: preguntá el de mayor y el de menor.']},
+ {b:'Saladita Eleven Point',n:'Punto Once / Eleven Point',pisos:'Galería grande, con muchos puestos chicos.',
+  hay:['Ropa barata de todo tipo','Calzado de adultos y chicos','Marcas originales e imitaciones'],
+  serv:'Abre hasta las 20, también los sábados: es de las pocas que sirven a la tarde.',
+  tips:['Es la más llena y la más incómoda para moverse.','La mayoría de los puestos quiere efectivo; con otro medio de pago suelen cobrar recargo.','Hay pocos talles grandes.','Cuidá el celular y la billetera: avisan de carteristas.']},
+ {b:'Megacompras Once',pisos:'Galería pasante, con entrada por Castelli y por Perón.',
+  hay:['Lencería, medias y ropa interior para revender','Calzas y deportiva','Ropa de chicos'],
+  serv:'Sirve para cruzar de Castelli a Perón sin dar la vuelta a la manzana.',
+  tips:['Fuerte en precios para revender.','El trato cambia mucho de un puesto a otro.']},
+ {b:'Delta Importaciones',n:'Galería Pasteur',pisos:'Galería chica, con locales numerados.',
+  hay:['Caza, pesca, camping y outdoor (Delta Importaciones, local 1)'],
+  serv:'',
+  tips:['Delta es una casa histórica de pesca; en las reseñas recomiendan preguntar por Gustavo.']},
+ {b:'Galería La Paz',pisos:'—',
+  hay:['Ropa por mayor, en pocos locales'],
+  serv:'',
+  tips:['Según una reseña, la galería cerró y quedan pocos locales abiertos: confirmá antes de ir.']}
+];
+function galerias(){
+ $('galbody').innerHTML=`<p class="lead">Las galerías tienen decenas de puestos que cambian seguido, y ninguna publica un directorio por piso (La Saladita es la excepción: su web lista los puestos con su WhatsApp). Acá va lo que se sabe de cada una: qué hay, cómo se compra y qué conviene saber.</p><div class="galgrid">`+GAL.map(g=>{const bb=B.find(x=>x.n===g.b),nm=g.n||bb.n,ad=bb.a.replace(/, local 1 \(Galería Pasteur\)/,'');
+  return `<article class="gal"><h3>${esc(nm)}</h3><p class="ga">${esc(ad)} · ${esc(g.n==='Galería Pasteur'?'horario según cada local':bb.h)}</p><p><b>Cómo es:</b> ${esc(g.pisos)}</p><p><b>Qué hay:</b></p><ul class="chips">${g.hay.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>${g.serv?`<p><b>Servicios:</b> ${esc(g.serv)}</p>`:''}<p><b>Para tener en cuenta:</b></p><ul class="tips">${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="acts">${bb?`<button data-gid="${bb.id}">Ver en el mapa</button>`:''}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nm+', '+ad+', Balvanera, Buenos Aires')}" target="_blank" rel="noopener">Cómo llegar</a></div></article>`}).join('')+'</div>';
+}
+
+// ---------- Guía práctica ----------
+const GUIA=[
+ ['Cómo llegar',[
+  'Tren Sarmiento: termina en la estación Once, frente a la plaza Miserere.',
+  'Subte A: estación Plaza Miserere (Rivadavia y Pueyrredón). Subte H: estaciones Once y Corrientes, sobre Pueyrredón. Subte B: estaciones Pueyrredón y Pasteur-AMIA, sobre Corrientes.',
+  'Colectivos: pasan muchísimas líneas. Algunas que paran cerca de la zona de Uriburu y Pasteur: 24, 26, 29, 60, 95, 115, 124, 146 y 180; sobre Pueyrredón y Corrientes paran, entre otras, la 62 y la 118. Confirmá tu recorrido en la app Cómo Llego o en BA Cómo Llego.']],
+ ['Estacionar',[
+  'Hay playas en Tucumán 2460 (abierta las 24 horas, dejás el auto cerrado sin dar la llave), Castelli 384 (24 horas), Bartolomé Mitre 2550, Viamonte 2577 y Lavalle 2947.',
+  'Se cobra por hora entera aunque estés pocos minutos: varias reseñas se quejan de eso. Pedí siempre el comprobante.',
+  'En la calle es difícil y hay mucha carga y descarga: mejor ir en transporte público.']],
+ ['Plata y pagos',[
+  'Llevá efectivo: muchos locales hacen descuento en efectivo o cobran recargo con tarjeta, transferencia o Mercado Pago.',
+  'Cajeros: hay de Banco Nación (Corrientes 2156), BBVA (Corrientes 2243) y Galicia (Corrientes 3148, cerca del Abasto).',
+  'Preguntá siempre la compra mínima antes de elegir: cada local tiene la suya y a veces cambia según el medio de pago.']],
+ ['Comer algo',[
+  'Comida rápida sobre Pueyrredón: Burger King (Pueyrredón 320) y McDonald\'s (Pueyrredón 230), con baño para clientes.',
+  'Cocina judía y kosher, típica del barrio: Mozart Kosher (Larrea 715, knishes y empanadas), Haerez (Paso 747) y Helueni (Córdoba 2495, comida siria). Muchos cierran los viernes a la tarde y los sábados.',
+  'Menú barato con sopa incluida: La Cusqueñita (Sarmiento 2856, cocina peruana; cobra recargo con transferencia).',
+  'Café: Onze Café (Uriburu 704).']],
+ ['Baños',[
+  'La Galería Central Once (Bartolomé Mitre 2734) tiene baño público y accesible.',
+  'Los locales de comida rápida de Pueyrredón tienen baño para clientes.',
+  'Según las reseñas, el Paseo del Once (Rivadavia 2539) y el centro comercial de Sarmiento 2200 no tienen baños públicos.']],
+ ['Cuándo ir',[
+  'De lunes a viernes a la mañana es lo más tranquilo. Los sábados se llena: andá temprano, porque muchos locales cierran entre las 13 y las 14.',
+  'Varios comercios del barrio cierran el viernes temprano y no abren el sábado; el domingo abren pocos. Fijate el filtro «Abierto ahora».',
+  'Febrero, antes de que empiecen las clases, es temporada alta en las librerías mayoristas.']],
+ ['Cuidado',[
+  'Cuidá el celular y la billetera, sobre todo en Pueyrredón, Plaza Miserere y las galerías más llenas: avisan de carteristas.',
+  'De noche la zona se vacía: conviene terminar las compras antes de que cierren los locales.',]]
+];
+function guia(){
+ $('guiabody').innerHTML=`<div class="guiagrid">`+GUIA.map(([t,items])=>`<article class="gcard"><h3>${esc(t)}</h3><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')+`</div><p class="lead small">Datos reunidos en diciembre de 2026 de Google Maps, Moovit y las webs de los comercios. Las líneas de colectivo y los horarios cambian: confirmá antes de ir.</p>`;
+}
+
+// ---------- Imprimir ----------
+function printOpts(){
+ const fv=favs.length,cur=vis().length;
+ $('pbody').innerHTML=`<fieldset><legend>¿Qué querés imprimir?</legend>
+ <label><input type="radio" name="pq" value="fav" ${fv?'checked':'disabled'}> Mi recorrido ${fv?`(${fv} ${fv===1?'parada':'paradas'})`:'(tu lista está vacía)'}</label>
+ <label><input type="radio" name="pq" value="cur" ${fv?'':'checked'}> Lo que estoy viendo ahora (${cur} negocios)</label>
+ <label><input type="radio" name="pq" value="all"> Guía completa por rubro (${B.length} negocios)</label></fieldset>
+ <label class="chk"><input type="checkbox" id="pmap" checked> Incluir el plano</label>
+ <p class="small">Se imprime en blanco y negro, en hoja A4, con letra chica para que entre. Si no se abre la ventana de impresión, usá «Imprimir» en el menú del navegador.</p>
+ <div class="row"><button id="pgo" class="go">Imprimir</button><button id="pno">Cancelar</button></div>`;
+}
+function buildPrint(kind,withMap){
+ let items,title;
+ if(kind==='fav'){items=route(favs.map(s=>BYS[s]));title='Mi recorrido por Once'}
+ else if(kind==='cur'){items=favMode?route(favs.map(s=>BYS[s])):vis();title=favMode?'Mi recorrido por Once':q?`Negocios de Once: «${q}»`:rub==='todos'?'Negocios de Once':'Negocios de Once: '+R[rub].n}
+ else{items=Object.keys(R).flatMap(k=>B.filter(b=>b.r===k));title='Negocios de Once: guía completa'}
+ const num=new Map(items.map((b,i)=>[b.id,i+1]));
+ let mapsvg='';
+ if(withMap){
+  const {W,H,X,Y,base}=BM;
+  const pts=items.map(b=>({b,x:Math.min(W-12,Math.max(12,X(b.lng))),y:Math.min(H-12,Math.max(12,Y(b.lat)))}));
+  const g={};pts.forEach(p=>{const k=Math.round(p.x/16)+'_'+Math.round(p.y/16);(g[k]=g[k]||[]).push(p)});
+  Object.values(g).forEach(a=>{if(a.length<2)return;a.forEach((p,i)=>{const t=i/a.length*2*Math.PI;p.x+=Math.cos(t)*12;p.y+=Math.sin(t)*12})});
+  const big=items.length<=30,r=big?13:9,fs=big?13:9;
+  const line=kind==='fav'||(kind==='cur'&&favMode)?`<polyline points="${[ONCE].concat(items.map(P)).map(([la,lo])=>X(lo)+','+Y(la)).join(' ')}" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="8 5"/>`:'';
+  mapsvg=`<svg class="pmap" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${base.replace('id="refs"','')}${line}${pts.map(p=>`<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#fff" stroke="#000" stroke-width="2.4"/><text x="${p.x}" y="${p.y+fs*.36}" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="${fs}" fill="#000">${num.get(p.b.id)}</text></g>`).join('')}</svg>`;
+ }
+ const grouped=kind==='all'?Object.keys(R).map(k=>[R[k].n,items.filter(b=>b.r===k)]):[[null,items]];
+ const row=b=>`<tr><td class="n">${num.get(b.id)}</td><td><b>${esc(b.n)}</b>${kind!=='all'?` <span class="r">(${esc(R[b.r].n)})</span>`:''}<br>${esc(b.a)}</td><td>${esc(b.h)}</td><td>${b.t?esc(b.t):''}${b.wa?`<br>WA ${esc(b.wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3'))}`:''}</td><td>${esc(M[b.m])}${b.min?`<br>Mín.: ${esc(b.min)}`:''}${b.dud?'<br><i>A confirmar</i>':''}</td></tr>`;
+ const L=kind==='fav'||(kind==='cur'&&favMode)?`<p class="pinfo">Recorrido a pie desde la estación Once: ${fmtD(routeLen(items))}, unos ${Math.round(routeLen(items)/75)} minutos sin contar las paradas.</p>`:'';
+ $('print').innerHTML=`<header><h1>${esc(title)}</h1><p>${items.length} negocios · impreso el ${new Date().toLocaleDateString('es-AR')} · datos revisados en diciembre de 2026 · confirmá horarios antes de ir</p></header>${L}${mapsvg}${grouped.map(([h,arr])=>arr.length?`${h?`<h2>${esc(h)}</h2>`:''}<table><thead><tr><th>N.º</th><th>Negocio y dirección</th><th>Horario</th><th>Contacto</th><th>Venta</th></tr></thead><tbody>${arr.map(row).join('')}</tbody></table>`:'').join('')}<footer>Negocios de Once · ${BASE}</footer>`;
+}
+$('extra').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.gid){const id=+t.dataset.gid;favMode=false;q='';$('q').value='';rub='todos';mod='todos';Object.keys(F).forEach(k=>F[k]=false);sel=id;render(true);MAP.focus(B[id]);(innerWidth<960?$('mapbox'):$('card')).scrollIntoView({behavior:'smooth',block:'start'})}
+ if(t.id==='pgo'){const k=($('pbody').querySelector('input[name=pq]:checked')||{}).value||'cur';buildPrint(k,$('pmap').checked);$('pdlg').hidden=true;setTimeout(()=>{try{window.print()}catch(err){toast('Tu navegador no deja imprimir desde acá. Usá «Imprimir» en el menú del navegador.')}},150)}
+ if(t.id==='pno')$('pdlg').hidden=true;
+});
+function openSec(id){const d=$(id);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}
+$('more').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='bgal')openSec('gal');
+ if(t.id==='bguia')openSec('guia');
+ if(t.id==='bprint'){printOpts();$('pdlg').hidden=false;$('pdlg').scrollIntoView({behavior:'smooth',block:'center'})}
+});
+galerias();guia();
+
 // abrir un negocio o una lista desde el link
 function fromHash(first){const h=decodeURIComponent(location.hash.slice(1));
  if(h.startsWith('n=')&&BYS[h.slice(2)]){const b=BYS[h.slice(2)];favMode=false;q='';rub='todos';sel=b.id;render(true);MAP.focus(b);return}
