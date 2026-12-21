@@ -584,7 +584,9 @@ const B=[
  {r:'packaging',n:'Papelera Mark',a:'Av. Corrientes 2084',lat:-34.6046520,lng:-58.3964420,h:'Lun a vie 9:15 a 17:30 · sáb 9:30 a 13',t:'11 4953-9564',wa:'',w:'',ig:'',o:[],m:'menor',x:'Papelera con todo para envolver regalos y packaging, a buenos precios y con atención muy amable.'},
  {r:'packaging',n:'Multiart',a:'Lavalle 2645',lat:-34.6032826,lng:-58.4043685,h:'Lun a vie 9 a 18 · sáb 9 a 13',t:'11 4961-3277',wa:'',w:'',ig:'',o:[],m:'ambos',x:'Envases de todo tipo (frascos, botellas, potes) para emprendimientos, con atención paciente y muy elogiada. Abre el sábado a la mañana.'},
  {r:'packaging',n:'La Papelera Outlet',dud:'Solo venta online; no atiende al público.',a:'Perón 2370',lat:-34.6074973,lng:-58.4001282,h:'Sin dato',t:'11 2483-6968',wa:'',w:'',ig:'',o:[],m:'menor',x:'Fabricante de packaging que vende solo online, con atención rápida y envíos al interior. No es para ir en persona.'},
- {r:'compu',n:'Game Store',a:'Av. Corrientes 3247, Abasto Shopping (stands)',lat:-34.6038802,lng:-58.4109897,h:'Lun a dom 10 a 22',t:'11 3861-1718',wa:'',w:'',ig:'',o:[],m:'menor',x:'Videojuegos en el Abasto Shopping, abierto todos los días hasta las 22. Buen asesoramiento para elegir juegos.'}
+ {r:'compu',n:'Game Store',a:'Av. Corrientes 3247, Abasto Shopping (stands)',lat:-34.6038802,lng:-58.4109897,h:'Lun a dom 10 a 22',t:'11 3861-1718',wa:'',w:'',ig:'',o:[],m:'menor',x:'Videojuegos en el Abasto Shopping, abierto todos los días hasta las 22. Buen asesoramiento para elegir juegos.'},
+ {r:'artesanos',n:'Distribuidora Almagro',pay:['desc-efectivo','mp'],a:'24 de Noviembre 37',lat:-34.6110478,lng:-58.4118,h:'Lun a vie 9 a 17',t:'11 3029-1626',wa:'',w:'',ig:'',o:[],m:'menor',x:'Insumos de encuadernación con muchísima variedad, buena calidad y de los mejores precios. Hacen descuento en efectivo, aceptan Mercado Pago (mandan la factura por WhatsApp) y venden online y por Mercado Libre con retiro en el local. Ofertas especiales. La entrada tiene un escalón. Queda en 24 de Noviembre, a pasos de Rivadavia, y comparte cuadra con Encuadernación S.A. Cierra los fines de semana.'},
+ {r:'artesanos',n:'Encuadernación S.A.',a:'24 de Noviembre 55',lat:-34.6113476,lng:-58.412051,h:'Lun a vie 10 a 17',t:'11 4862-8338',wa:'',w:'',ig:'',o:[],m:'menor',x:'Casa de materiales para encuadernación con buena variedad y precios razonables. El encargado asesora muy bien si se lo pedís. Está en la misma cuadra que Distribuidora Almagro: una reseña cuenta que alguien entró a una creyendo que era la otra y notó diferencia de precios, así que conviene comparar las dos. Cierra los fines de semana.'}
 ];
 
 B.forEach((b,i)=>b.id=i);
@@ -607,7 +609,7 @@ const RK={
  calzado:'zapatos zapatillas ojotas sandalias botas botines borcegos calzado',
  cotillon:'cotillon fiestas cumpleaños globos disfraces piñatas souvenirs decoracion reposteria velas de cumpleaños',
  importados:'importados mayorista polirrubro regaleria temporada navidad',
- artesanos:'bijou bijouterie manualidades cuentas piedras mostacillas alambre velas jabones resina insumos artesanias souvenirs'
+ artesanos:'bijou bijouterie manualidades cuentas piedras mostacillas alambre velas jabones resina insumos artesanias souvenirs encuadernacion encuadernar cartones tapas hilo papeles cola'
 };
 B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig,RK[b.r]||''].join(' ')));
 const $=id=>document.getElementById(id);
