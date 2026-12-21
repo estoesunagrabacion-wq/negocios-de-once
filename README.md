@@ -4,6 +4,8 @@ Guía de comercios del barrio de Once (Balvanera, Buenos Aires) organizada por r
 
 Rubros por ahora: camping, electrónica, bazar, ferretería, ropa, juguetería y librería.
 
+- Buscador por nombre, calle o producto y filtro por venta mayorista o minorista.
+
 ## Cómo verla
 
 Con GitHub Pages activado (Settings → Pages → «Deploy from a branch», rama `main`, carpeta `/ (root)`), queda en:
