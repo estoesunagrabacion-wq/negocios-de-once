@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negocios de Once</title>
+<meta name="description" content="Guía de comercios del barrio de Once (Buenos Aires) por rubros, con mapa, dirección, horario, teléfono y web de cada negocio.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6570,#9aa5b1);--line:light-dark(#e3e6ea,#262d35);--block:light-dark(#f4f5f7,#161b21);--yel:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+a{color:inherit}
+header{padding:20px 0 12px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;scrollbar-width:none}
+#chips button{flex:none;font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+#chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#chips button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+#chips small{font-weight:400;opacity:.7}
+.wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+#map{height:min(62vh,560px);border:1px solid var(--line);border-radius:14px;background:var(--block);z-index:0}
+#card{border-radius:14px;background:var(--yel);color:#101418;padding:18px 18px 16px}
+#card h2{margin:0 0 2px;font-size:24px;line-height:1.15}
+#card .tag{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-bottom:8px}
+#card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0}
+#card dt{font-weight:700;font-size:14px}
+#card dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+#card p{margin:8px 0 0;font-size:15px}
+#card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#card .acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#101418;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+#card.empty{background:var(--block);color:var(--mute);border:1px dashed var(--line)}
+#listh{font-size:20px;margin:28px 0 8px}
+#list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#list li{border-bottom:1px solid var(--line)}
+#list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:12px 4px;min-height:56px;cursor:pointer}
+#list button:focus-visible{outline:3px solid var(--yel)}
+#list button[aria-current=true]{background:light-dark(#fff8d6,#2a2610)}
+#list b{display:block;font-size:16px}
+#list span.a{display:block;font-size:14px;color:var(--mute)}
+#list em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.leaflet-tooltip{font:700 14px Manrope,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Negocios de Once</h1>
+<p class="sub">Elegí un rubro y tocá un punto del mapa.</p>
+</header>
+<nav id="chips" aria-label="Rubros"></nav>
+<div class="wrap">
+<div id="map" role="region" aria-label="Mapa de Once con los negocios del rubro elegido"></div>
+<section id="card" class="empty" aria-live="polite"><p>Tocá un punto del mapa o un negocio de la lista para ver sus datos.</p></section>
+</div>
+<h2 id="listh"></h2>
+<ul id="list"></ul>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const R={
+ camping:{n:'Camping',c:'#2e7d32'},
+ electronica:{n:'Electrónica',c:'#1d5fd1'},
+ bazar:{n:'Bazar',c:'#c2410c'},
+ ferreteria:{n:'Ferretería',c:'#475569'},
+ ropa:{n:'Ropa',c:'#be185d'},
+ jugueteria:{n:'Juguetería',c:'#7c3aed'},
+ libreria:{n:'Librería',c:'#0e7490'}
+};
+const B=[
+ {r:'camping',n:'Estación Camping',a:'Sarmiento 2555',lat:-34.6062306,lng:-58.4028692,h:'Sin dato',t:'',w:'',x:'Camping y pesca. En las reseñas destacan precio y asesoramiento; algunas dicen que no aceptaban débito.'},
+ {r:'camping',n:'Sarmiento 2443',a:'Sarmiento 2443',lat:-34.6061187,lng:-58.4013441,h:'Lun a vie 9 a 18',t:'11 3215-0246',w:'',x:'Así figura en Google, sin nombre comercial. Mayorista de pesca, compresores y bazar. Compra mínima, más alta con débito.'},
+ {r:'camping',n:'Delta Importaciones',a:'Pasteur 346, local 1',lat:-34.605371,lng:-58.399478,h:'Lun a vie 8:30 a 17 · sáb 9 a 12:30',t:'11 4953-3509',w:'',x:'Rubro sin confirmar: apareció en la búsqueda de camping.'},
+ {r:'camping',n:'Mundocamping',a:'Av. Córdoba 3392 (Almagro)',lat:-34.5980689,lng:-58.4143517,h:'Lun a vie 11 a 17',t:'11 4864-4512',w:'',x:'Fuera de Once, a unas 10 cuadras. Vende también por Mercado Libre; varias reseñas dicen que no respeta el horario.'},
+ {r:'electronica',n:'G.M. Electrónica',a:'Av. Rivadavia 2458',lat:-34.6099921,lng:-58.4011692,h:'Lun a vie 9:30 a 17',t:'11 4953-0417',w:'http://www.gmelectronica.com.ar',x:'Componentes electrónicos. Tiene catálogo en la web y hace envíos: conviene ir con la lista armada.'},
+ {r:'electronica',n:'Casa Bollero',a:'Matheu 43',lat:-34.610364,lng:-58.4005122,h:'Lun a vie 9 a 18',t:'11 4952-9510',w:'',x:'Repuestos para técnicos, electricidad y herramientas.'},
+ {r:'electronica',n:'Electronics The Universe',a:'Boulogne Sur Mer 399',lat:-34.6054883,lng:-58.4068889,h:'Lun a vie 9 a 18 · sáb 9 a 13',t:'11 4865-4226',w:'',x:'Componentes; tiene integrados difíciles de conseguir.'},
+ {r:'electronica',n:'La Bolsa Electrónica',a:'Boulogne Sur Mer 315',lat:-34.6063895,lng:-58.4071331,h:'Lun a vie 9 a 18 · sáb 10 a 13',t:'11 4865-1536',w:'',x:'Componentes y repuestos de audio.'},
+ {r:'electronica',n:'Electrónica Once',a:'Boulogne Sur Mer 329',lat:-34.6062962,lng:-58.4071102,h:'Lun a vie 9 a 18 · sáb 10 a 13',t:'',w:'',x:''},
+ {r:'electronica',n:'Once Electrónica',a:'Sarmiento 2312',lat:-34.6061513,lng:-58.3995438,h:'Sin dato',t:'11 5667-7956',w:'',x:'Precios mayoristas.'},
+ {r:'electronica',n:'Ahmed Electrónica',a:'Bartolomé Mitre 2531',lat:-34.6085016,lng:-58.4023551,h:'Lun a vie 8:30 a 18 · sáb 8:30 a 13:30',t:'11 3055-8666',w:'',x:'Mayorista de accesorios y cargadores.'},
+ {r:'electronica',n:'Distribuidora Orion',a:'Pasteur 64',lat:-34.608904,lng:-58.3992712,h:'Lun a vie 9 a 18 · sáb 9 a 15',t:'11 8107-0900',w:'',x:'Mayorista; hace envíos.'},
+ {r:'electronica',n:'E Max Store',a:'Pasteur 288',lat:-34.6062546,lng:-58.3994124,h:'Lun a vie 8:30 a 18 · sáb 8:30 a 14',t:'11 5062-0000',w:'',x:'Mayorista de accesorios, con compra mínima.'},
+ {r:'electronica',n:'Babaji Electronics',a:'Perón 2394',lat:-34.6074484,lng:-58.4004481,h:'Lun a vie 8:30 a 18 · sáb 8:30 a 15',t:'11 5594-8385',w:'',x:'Mayorista. Según reseñas, los cambios son solo por el mismo producto.'},
+ {r:'electronica',n:'Next Cell',a:'Perón 2124',lat:-34.6072848,lng:-58.3967852,h:'Lun a vie 9 a 18 · sáb 9 a 14',t:'11 3563-3965',w:'',x:'Mayorista de accesorios de celular. Muchas quejas en las reseñas.'},
+ {r:'electronica',n:'Once Digital',a:'Av. Rivadavia 2787',lat:-34.6099558,lng:-58.4057238,h:'Lun a sáb 9 a 20',t:'',w:'',x:'Tecnología y servicio técnico de celulares.'},
+ {r:'bazar',n:'Bazar Big Estación Once',a:'Av. Pueyrredón 126',lat:-34.6085535,lng:-58.4062455,h:'Lun a sáb 10 a 20',t:'11 3897-5647',w:'',x:'Vende por unidad o por bulto. Abre hasta tarde y los sábados todo el día.'},
+ {r:'bazar',n:'380 Bazaar',a:'Pasteur 380',lat:-34.6050015,lng:-58.3995511,h:'Lun a jue 8:30 a 18 · vie 8:30 a 16',t:'11 3087-9331',w:'',x:'Mayorista de cocina: ollas, utensilios, herméticos de vidrio. Precios muy elogiados; hay quejas de que en caja piden un mínimo de compra.'},
+ {r:'bazar',n:'El Paso',a:'Pasteur 360',lat:-34.6052354,lng:-58.3995038,h:'Lun a vie 9 a 17 · sáb 9:30 a 13',t:'11 5122-7056',w:'',x:'Mayorista con mercadería nueva cada semana. Despacha gratis al transporte para envíos al interior.'},
+ {r:'bazar',n:'Pasteur 332',a:'Pasteur 332',lat:-34.6055526,lng:-58.3995479,h:'Lun a vie 8 a 18 · sáb 9 a 14',t:'',w:'',x:'Así figura en Google, sin nombre comercial. Bazar y regalería; pago en efectivo.'},
+ {r:'bazar',n:'Bazar Sale',a:'Pasteur 341, piso 6, of. 7',lat:-34.6054006,lng:-58.39934,h:'Mar a vie 9:30 a 14',t:'11 4975-1001',w:'',x:'Está en una oficina del 6.º piso. Baterías de cocina y organizadores; vende también por Mercado Libre.'},
+ {r:'bazar',n:'Bazar Rivadavia',a:'Av. Rivadavia 2241',lat:-34.609485,lng:-58.398218,h:'Lun a vie 10 a 19 · sáb 10 a 18',t:'11 3333-8888',w:'',x:'Grande y ordenado: bazar, librería, juguetes, cosmética, marcos y velas. Descuento en efectivo; no acepta tarjeta de crédito.'},
+ {r:'bazar',n:'Mart Once',a:'Perón 2574',lat:-34.6076509,lng:-58.4029957,h:'Lun a vie 9 a 18 · sáb y dom 9 a 14',t:'',w:'',x:'Mucha variedad; abre los domingos a la mañana. Conviene revisar los productos antes de pagar.'},
+ {r:'bazar',n:'Bazar y Regalería Ming',a:'Paso 33',lat:-34.6094143,lng:-58.4032008,h:'Lun a vie 9 a 18 · sáb 9 a 14',t:'11 2576-3260',w:'',x:'Mayorista de bazar y regalería, precios bajos.'},
+ {r:'bazar',n:'Once Bazar Maju',a:'Valentín Gómez 2715',lat:-34.605444,lng:-58.4049279,h:'Lun a vie 9 a 18',t:'11 6085-2445',w:'',x:'Mayorista; hace envíos al interior y personaliza productos con diseño propio (por ejemplo, souvenirs). Acepta transferencia.'},
+ {r:'bazar',n:'Bazar Once Mayorista',a:'Sarmiento 2210, 1.º B',lat:-34.6060938,lng:-58.3981674,h:'Lun a jue 10 a 17 · vie 10 a 15',t:'11 6480-4466',w:'',x:'Venta mayorista con pedido previo y retiro en la oficina.'},
+ {r:'bazar',n:'Distribuidora Larrea 359',a:'Larrea 359',lat:-34.6054449,lng:-58.401962,h:'Lun a vie 8 a 17:30 · sáb 9 a 13:30',t:'11 7192-3333',w:'',x:'Mayorista. Reseñas dispares; cambios solo dentro de las 72 horas.'},
+ {r:'bazar',n:'Mio Bazar',a:'Av. Corrientes 2883',lat:-34.6042787,lng:-58.40616,h:'Lun a jue 11:30 a 18:30 · vie 11:30 a 15',t:'11 2392-8856',w:'',x:'Bazar de cocina con venta online. Varias reseñas dicen que es caro en comparación con la zona.'},
+ {r:'bazar',n:'El Gran Bazar',a:'Av. Rivadavia 2515',lat:-34.6097387,lng:-58.4021489,h:'Según Google, solo vie 10 a 15:30',t:'11 3083-8968',w:'',x:'Funciona sobre todo como punto de retiro de compras online. Muchas quejas por envíos y calidad.'},
+ {r:'ferreteria',n:'Ferretería del Once',a:'Perón 2366',lat:-34.6074676,lng:-58.4000974,h:'Lun a vie 9 a 17:30',t:'',w:'',x:'Herramientas y electricidad; buen asesoramiento. Una reseña la encuentra cara.'},
+ {r:'ferreteria',n:'Ferretería Sarmiento 2846',a:'Sarmiento 2846',lat:-34.6066768,lng:-58.4066433,h:'Lun a vie 9 a 18',t:'11 4687-0696',w:'',x:'Ferretería de barrio: arreglos de la casa, lamparitas, adaptadores y copias de llaves. Atiende un ferretero que sabe mucho.'},
+ {r:'ferreteria',n:'Herramientas & Cía',a:'Pichincha 116',lat:-34.6110883,lng:-58.398888,h:'Lun a vie 9 a 19 · sáb 9 a 18',t:'11 4952-6716',w:'',x:'Ferretería con cosas poco comunes y buen asesoramiento. Abre los sábados casi todo el día.'},
+ {r:'ferreteria',n:'Herramientas Salomón',a:'Azcuénaga 76',lat:-34.6089357,lng:-58.4006342,h:'Lun a jue 9 a 17 · vie 9 a 15',t:'11 4953-1865',w:'',x:'Mucha variedad de herramientas, buenos precios.'},
+ {r:'ferreteria',n:'Tornado Ferretería Mayorista',a:'Azcuénaga 294',lat:-34.606447,lng:-58.4008576,h:'Lun a vie 9 a 17 · sáb 9:30 a 13',t:'11 4951-4499',w:'',x:'Mayorista de ferretería y herramientas, en su mayoría importadas, con algunas primeras marcas.'},
+ {r:'ferreteria',n:'Herramientas Mayorista',a:'Pasteur 277',lat:-34.6067872,lng:-58.3992087,h:'Sin dato',t:'11 3565-7692',w:'',x:'Mayorista; vende también por Mercado Libre. Hay quejas por el tipo de factura que emiten.'},
+ {r:'ropa',n:'Central Gallery Once',a:'Bartolomé Mitre 2734',lat:-34.6088703,lng:-58.405138,h:'Lun a vie 8 a 19 · sáb 8 a 18',t:'',w:'',x:'Galería de fabricantes y mayoristas: ropa para toda la familia y camperas.'},
+ {r:'ropa',n:'Saladita Eleven Point',a:'Av. Pueyrredón 279',lat:-34.6066274,lng:-58.4057477,h:'Lun a sáb 9 a 20',t:'',w:'',x:'Galería enorme, muy barata y muy concurrida; hay de todo, original o imitación. Cuidado con el celular: avisan de carteristas.'},
+ {r:'ropa',n:'La Saladita de Once',a:'Bartolomé Mitre 2623',lat:-34.6085676,lng:-58.403772,h:'Lun a vie 8:30 a 18 · sáb 9:30 a 14',t:'11 4992-8490',w:'',x:'Por mayor y menor; mucha ropa deportiva e infantil. No se puede probar la ropa y conviene pagar en efectivo. No vende online.'},
+ {r:'ropa',n:'Megacompras Once',a:'Castelli 152',lat:-34.6081579,lng:-58.4048764,h:'Lun a vie 9 a 19 · sáb 9 a 16',t:'',w:'',x:'Galería mayorista: ropa interior, medias, calzas, deportiva e infantil.'},
+ {r:'ropa',n:'El Paraíso de Paso',a:'Perón 2809, 4.º E',lat:-34.607688,lng:-58.4064687,h:'Lun a vie 8 a 17:15',t:'11 7609-8035',w:'',x:'Importador mayorista: ropa interior, sábanas, toallas, marroquinería, valijas y mochilas. Compra mínima baja, descuento en efectivo; vende por su web y despacha al interior.'},
+ {r:'ropa',n:'Super Tienda Once',a:'Av. Pueyrredón 181',lat:-34.607973,lng:-58.405886,h:'Lun a vie 9 a 19 · sáb 9 a 15',t:'11 4866-6065',w:'',x:'Conocida por los jeans; acepta tarjeta de crédito.'},
+ {r:'ropa',n:'Outlet Once',a:'Av. Pueyrredón 391',lat:-34.6057535,lng:-58.4056084,h:'Lun a vie 9:30 a 19 · sáb 9:30 a 14:30',t:'11 4865-9366',w:'',x:'Outlet de ropa de mujer, barato y ordenado.'},
+ {r:'ropa',n:'Galería La Paz',a:'Av. Pueyrredón 241',lat:-34.6071361,lng:-58.4059023,h:'Lun a vie 10 a 18 · sáb 9 a 15',t:'',w:'',x:'Según una reseña, la galería cerró y quedan algunos locales con precios mayoristas. Conviene confirmar antes de ir.'},
+ {r:'ropa',n:'Orix Once',a:'Av. Corrientes 2317',lat:-34.604513,lng:-58.399803,h:'Lun a vie 9 a 17 · sáb 8 a 14',t:'11 3535-1091',w:'',x:'Ropa de mujer, casi toda de modal, en todos los talles.'},
+ {r:'ropa',n:'Lola',a:'Av. Corrientes 2760',lat:-34.6047972,lng:-58.4049679,h:'Lun a sáb 9 a 19',t:'11 4861-0568',w:'',x:'Ropa de mujer, de jean a fiesta. Tiene probadores y acepta tarjeta en 3 cuotas.'},
+ {r:'jugueteria',n:'Juguetería Lo de Ale',a:'Pasteur 48',lat:-34.6091175,lng:-58.3992914,h:'Lun a vie 7 a 18 · sáb y dom 7 a 13:30',t:'11 4951-2672',w:'',x:'Mucha variedad y buenos precios. Toma pedidos por WhatsApp y los entrega rápido. Abre los domingos a la mañana.'},
+ {r:'jugueteria',n:'Pasteur 29',a:'Pasteur 29',lat:-34.609251,lng:-58.399079,h:'Lun a vie 8 a 18 · sáb 8 a 14 · dom 8 a 13',t:'',w:'',x:'Así figura en Google, sin nombre comercial. Local chico: juguetes y mercadería para revendedores; muy elogiado por sus sahumerios y aromatizantes.'},
+ {r:'jugueteria',n:'Pasteur 121',a:'Pasteur 121',lat:-34.60814,lng:-58.3990464,h:'Lun a vie 8:30 a 19 · sáb y dom 8:30 a 14',t:'11 4952-4022',w:'',x:'Así figura en Google, sin nombre comercial. Juguetes y bazar, con buenos descuentos por cantidad.'},
+ {r:'jugueteria',n:'Juguetería Alex',a:'Sarmiento 2401',lat:-34.6060743,lng:-58.4010385,h:'Lun a dom 8:30 a 18:30, según Google',t:'11 4951-9648',w:'',x:'Mucha variedad y buenos precios; según reseñas, solo efectivo. Una reseña dice que un sábado ya estaba cerrado a las 14: conviene confirmar el horario.'},
+ {r:'jugueteria',n:'Juguetería Miguelito',a:'Larrea 278',lat:-34.6065885,lng:-58.4021013,h:'Lun a vie 7 a 18 · sáb 7 a 14 · dom 7 a 12',t:'11 6437-6544',w:'',x:'Juguetes económicos, ideal para regalos chicos. Acepta Mercado Pago y hace descuento en efectivo por compras grandes.'},
+ {r:'jugueteria',n:'The Fortin’s Eleven',a:'Azcuénaga 214',lat:-34.6071631,lng:-58.4007442,h:'Lun a vie 8 a 17 · sáb 8 a 13',t:'11 4953-1020',w:'',x:'Juguetes, regalería y librería a precios bajos; bueno para comprar en cantidad.'},
+ {r:'jugueteria',n:'Gigante de Azcuénaga',a:'Azcuénaga 368',lat:-34.604988,lng:-58.400964,h:'Lun a vie 8 a 18 · sáb 9 a 14',t:'11 2532-6683',w:'',x:'Juguetes y bazar, sin compra mínima. Responde por WhatsApp. Varias quejas por el trato en caja.'},
+ {r:'libreria',n:'Casa Abe',a:'Azcuénaga 351 (y Loyola 339)',lat:-34.6054579,lng:-58.4007115,h:'Lun a vie 8 a 16:30 · sáb 8 a 11:30',t:'11 4773-8080',w:'',x:'De las más grandes: escolar, arte, dibujo técnico y algo de juguetería. Cierra temprano. Cambios dentro de las 72 horas.'},
+ {r:'libreria',n:'Librería Mayorista Malí',a:'Azcuénaga 365',lat:-34.6052652,lng:-58.4005401,h:'Lun a vie 8 a 17:30',t:'11 4952-2500',w:'',x:'Mucha variedad para comprar en cantidad. Reseñas dispares: algunas se quejan de que en caja cobran distinto que en góndola.'},
+ {r:'libreria',n:'Librería Mayorista Malí (Larrea)',a:'Larrea 369',lat:-34.6052847,lng:-58.4019328,h:'Lun a vie 8:30 a 17:30',t:'11 4952-2500',w:'',x:'Otro local de Malí, ordenado. Varias quejas por el trato en caja.'},
+ {r:'libreria',n:'LD Distribuidora Larrea',a:'Larrea 387',lat:-34.605037,lng:-58.4019548,h:'Lun a sáb 8 a 18',t:'11 6124-2377',w:'',x:'Local chico con muy buenos precios en resmas y útiles. Abre los sábados todo el día. Recomiendan ir en enero: en febrero se llena.'},
+ {r:'libreria',n:'Grande Má',a:'Larrea 137',lat:-34.6080026,lng:-58.4018443,h:'Lun a vie 8:30 a 17:30 · sáb 8:30 a 12:30',t:'11 4953-7036',w:'',x:'Variedad y precios a la vista en cada producto. Hay que esperar a que te atienda una vendedora para entrar a recorrer.'},
+ {r:'libreria',n:'Librería del Once',a:'Bartolomé Mitre 2501',lat:-34.6085262,lng:-58.4020405,h:'Lun a vie 9 a 18 · sáb 9 a 13',t:'11 4952-9741',w:'',x:'Librería comercial grande, en la esquina de Mitre y Larrea.'},
+ {r:'libreria',n:'The Flowers',a:'Pasteur 570',lat:-34.6025927,lng:-58.3998823,h:'Lun a jue 8:30 a 18 · vie 8:30 a 16:30',t:'11 5828-4211',w:'',x:'Librería, regalería y juguetería mayorista. Vende por su web y por WhatsApp, con envío rápido; sirve para revendedores y pedidos de colegios.'},
+ {r:'libreria',n:'Papelera Delonce',a:'Lavalle 2277',lat:-34.6031588,lng:-58.3992572,h:'Lun a vie 9 a 18 · sáb 9:30 a 13:30',t:'11 4951-2801',w:'',x:'Papelera con buenos precios y variedad; hace envíos.'}
+];
+B.forEach((b,i)=>b.id=i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const map=L.map('map',{zoomControl:true}).setView([-34.6070,-58.4025],16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+const marks={};
+
+let rub='todos',sel=null;
+try{rub=localStorage.getItem('once-rubro')||'todos'}catch(e){}
+if(rub!=='todos'&&!R[rub])rub='todos';
+const vis=()=>B.filter(b=>rub==='todos'||b.r===rub);
+
+function chips(){
+ const all=[['todos','Todos',null,B.length],...Object.entries(R).map(([k,v])=>[k,v.n,v.c,B.filter(b=>b.r===k).length])];
+ document.getElementById('chips').innerHTML=all.map(([k,n,c,q])=>`<button data-r="${k}" aria-pressed="${k===rub}">${c?`<i class="dot" style="background:${c}"></i>`:''}${esc(n)} <small>${q}</small></button>`).join('');
+}
+function draw(fit){
+ const v=vis();
+ layer.clearLayers();
+ v.forEach(b=>{
+  const on=sel===b.id;
+  const m=L.circleMarker([b.lat,b.lng],{radius:on?12:8,color:'#fff',weight:3,fillColor:R[b.r].c,fillOpacity:1}).bindTooltip(b.n,{direction:'top',offset:[0,-8]});
+  m.on('click',()=>pick(b.id,false));
+  m.addTo(layer);marks[b.id]=m;
+  if(on){m.bringToFront();m.openTooltip()}
+ });
+ if(fit&&v.length){
+  const inOnce=v.filter(b=>b.lng>-58.410);
+  map.fitBounds(L.latLngBounds((inOnce.length?inOnce:v).map(b=>[b.lat,b.lng])),{padding:[30,30],maxZoom:17});
+ }
+ document.getElementById('listh').textContent=(rub==='todos'?'Todos los negocios':R[rub].n)+' · '+v.length;
+ document.getElementById('list').innerHTML=v.map(b=>`<li><button data-id="${b.id}" aria-current="${sel===b.id}"><i class="dot" style="background:${R[b.r].c}"></i><span><b>${esc(b.n)}</b><span class="a">${esc(b.a)}</span></span><em>${esc(R[b.r].n)}</em></button></li>`).join('');
+}
+function card(){
+ const el=document.getElementById('card');
+ if(sel==null||!vis().some(b=>b.id===sel)){el.className='empty';el.innerHTML='<p>Tocá un punto del mapa o un negocio de la lista para ver sus datos.</p>';return}
+ const b=B[sel],g='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.n+', '+b.a+', Buenos Aires');
+ el.className='';
+ el.innerHTML=`<span class="tag"><i class="dot" style="background:${R[b.r].c}"></i>${esc(R[b.r].n)}</span><h2>${esc(b.n)}</h2><dl><dt>Dirección</dt><dd>${esc(b.a)}</dd><dt>Horario</dt><dd>${esc(b.h||'Sin dato')}</dd><dt>Teléfono</dt><dd>${b.t?`<a href="tel:+54${esc(b.t.replace(/\D/g,''))}">${esc(b.t)}</a>`:'Sin dato'}</dd><dt>Web</dt><dd>${b.w?`<a href="${esc(b.w)}" target="_blank" rel="noopener">${esc(b.w.replace(/^https?:\/\/(www\.)?/,''))}</a>`:'No encontrada'}</dd></dl>${b.x?`<p>${esc(b.x)}</p>`:''}<div class="acts"><a href="${g}" target="_blank" rel="noopener">Abrir en Google Maps</a>${b.w?`<a href="${esc(b.w)}" target="_blank" rel="noopener">Ir a la web</a>`:''}</div>`;
+}
+function pick(id,pan){sel=id;draw(false);card();if(pan)map.setView([B[id].lat,B[id].lng],Math.max(map.getZoom(),17))}
+function setR(r){rub=r;try{localStorage.setItem('once-rubro',r)}catch(e){}if(sel!=null&&!vis().some(b=>b.id===sel))sel=null;chips();draw(true);card()}
+
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setR(b.dataset.r)});
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.id,true);document.getElementById(innerWidth<900?'map':'card').scrollIntoView({behavior:'smooth',block:'start'})});
+
+chips();draw(true);card();
+}
+</script>
+</body>
+</html>

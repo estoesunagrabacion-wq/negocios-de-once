@@ -1,0 +1,26 @@
+# Negocios de Once
+
+Guía de comercios del barrio de Once (Balvanera, Buenos Aires) organizada por rubros. Se elige un rubro con los botones de arriba y los negocios aparecen en el mapa. Al tocar uno se ven la dirección, el horario, el teléfono, la web y algunas notas, con un botón para abrirlo en Google Maps.
+
+Rubros por ahora: camping, electrónica, bazar, ferretería, ropa, juguetería y librería.
+
+## Cómo verla
+
+Con GitHub Pages activado (Settings → Pages → «Deploy from a branch», rama `main`, carpeta `/ (root)`), queda en:
+
+https://estoesunagrabacion-wq.github.io/negocios-de-once/
+
+También funciona abriendo `index.html` en el navegador.
+
+## Cómo agregar o corregir negocios
+
+Todo está en `index.html`, al principio del script:
+
+- `R` es la lista de rubros: clave, nombre y color.
+- `B` es la lista de negocios. Cada uno lleva `r` (rubro), `n` (nombre), `a` (dirección), `lat` y `lng` (coordenadas), `h` (horario), `t` (teléfono), `w` (web, si tiene) y `x` (notas).
+
+Para sumar un rubro nuevo alcanza con agregar una línea en `R` y sus negocios en `B`: el botón aparece solo.
+
+## Datos
+
+Los datos se juntaron en diciembre de 2026 a partir de Google Maps y de búsquedas web. Horarios y teléfonos pueden cambiar: conviene confirmar antes de ir. El mapa usa [Leaflet](https://leafletjs.com) y los mapas de [OpenStreetMap](https://www.openstreetmap.org).
