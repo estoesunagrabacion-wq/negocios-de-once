@@ -64,12 +64,13 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 .board{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:8px}
 @media(min-width:960px){.board{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}#card{position:sticky;top:12px}}
 #mapbox{border:4px solid var(--line);box-shadow:6px 6px 0 var(--line);background:var(--paper);position:relative;overflow:hidden}
+.legend{font-size:13px;font-weight:700;color:var(--mute)}
 #map{height:min(64vh,580px);z-index:0;background:#e8e2d2}
 .leaflet-tooltip{font:800 14px Archivo,sans-serif;border:2px solid #111;border-radius:0;box-shadow:3px 3px 0 #111}
 .note{font-size:13px;color:var(--mute);margin:10px 2px 0}
 #card{background:var(--paper);border:4px solid var(--line);box-shadow:6px 6px 0 var(--line)}
 #card .top{background:var(--c,#111);color:#fff;padding:14px 16px 12px;border-bottom:4px solid var(--line)}
-#card .kind{font:800 12px Archivo,sans-serif;background:#111;color:#fff;padding:3px 7px;display:inline-block;margin-bottom:6px}
+#card .kind{font:800 12px Archivo,sans-serif;background:#111;color:#fff;padding:3px 7px;display:inline-flex;align-items:center;gap:5px;margin-bottom:6px}
 #card h2{font:400 clamp(28px,5vw,38px)/1.02 Anton,sans-serif;margin:0}
 #card .addr{font-weight:800;margin-top:6px;font-size:15px}
 #card .body{padding:14px 16px 16px}
@@ -89,7 +90,7 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 #card.empty h2{font:400 30px/1.05 Anton,sans-serif;margin:0 0 6px}
 </style>
 <div class="board">
-<div><div id="mapbox"><div id="map" role="region" aria-label="Mapa de Once con los negocios elegidos"></div></div><p class="note" id="mapnote">Cuadrado: vende por mayor · círculo: solo por menor. Mapa de © colaboradores de OpenStreetMap.</p></div>
+<div><div id="mapbox"><div id="map" role="region" aria-label="Mapa de Once con los negocios elegidos"></div></div><p class="note" id="mapnote"><span class="legend">El punto amarillo en el marcador indica que vende por mayor. Los círculos A, B y H son estaciones de subte. Mapa de © colaboradores de OpenStreetMap.</span></p></div>
 <section id="card" aria-live="polite"></section>
 </div>
 
@@ -98,8 +99,8 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 .listhead h2{font:400 32px/1 Anton,sans-serif;margin:0}
 .listhead span{font-weight:800;color:var(--mute)}
 #list{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-#list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:10px minmax(0,1fr);width:100%;height:100%;background:var(--paper);border:3px solid var(--line);cursor:pointer;min-height:64px}
-#list button i{background:var(--c)}
+#list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr);width:100%;height:100%;background:var(--paper);border:3px solid var(--line);cursor:pointer;min-height:64px}
+#list button i{background:var(--c);display:flex;align-items:flex-start;justify-content:center;padding-top:12px}
 #list button div{padding:10px 12px}
 #list b{display:block;font:400 21px/1.1 Anton,sans-serif;letter-spacing:.01em}
 #list .a{display:block;font-size:14px;color:var(--mute);font-weight:600}
@@ -248,6 +249,20 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig].join(' ')));
 const $=id=>document.getElementById(id);
+const IC={
+ camping:'<path d="M12 3 21 20H3Z"/><path d="M12 3v17" stroke="var(--ic,#000)" stroke-width="1.6" fill="none" opacity=".35"/>',
+ electronica:'<path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2Z"/>',
+ bazar:'<path d="M4 9h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><rect x="2" y="7" width="20" height="2.4" rx="1"/><rect x="10" y="4" width="4" height="2.4" rx="1"/>',
+ ferreteria:'<path d="M3 5.5 8.5 3l4 2.5v3.5L8 8 3 8.5Z"/><rect x="7.6" y="8" width="3.6" height="13" rx="1.2"/>',
+ ropa:'<path d="M8 3 3 6.5l2.6 4 1.9-1V21h9V9.5l1.9 1 2.6-4L16 3c-.8 1.8-2.2 2.6-4 2.6S8.8 4.8 8 3Z"/>',
+ jugueteria:'<path d="M12 2.5 14.9 9l7 .6-5.3 4.6 1.6 6.8L12 17.4 5.8 21l1.6-6.8L2.1 9.6l7-.6Z"/>',
+ libreria:'<path d="M4 20.5 5 15.6 15.8 4.8l3.4 3.4L8.4 19Z"/><path d="M16.9 3.7 18.3 2.3a1.2 1.2 0 0 1 1.7 0l1.7 1.7a1.2 1.2 0 0 1 0 1.7L20.3 7.1Z"/>',
+ telas:'<rect x="5" y="2.5" width="14" height="3.4" rx="1"/><rect x="5" y="18.1" width="14" height="3.4" rx="1"/><rect x="7.6" y="5.9" width="8.8" height="12.2"/>',
+ calzado:'<path d="M2 18.5V10l5-1.2 3.2 3.6 7.3 1.5c3 .6 4.5 2 4.5 4.2v.4Z"/>',
+ cotillon:'<path d="M12 2c3.6 0 6 3 6 6.6 0 4-2.7 7.2-6 7.2s-6-3.2-6-7.2C6 5 8.4 2 12 2Z"/><path d="M11 15.8h2l-.6 1.6h-.8Z"/><path d="M12 17.4c-1.4 1.4 1.4 2.6 0 4.6" stroke="currentColor" stroke-width="1.4" fill="none"/>',
+ importados:'<path d="M12 2.5 21 7v10l-9 4.5L3 17V7Z"/><path d="M3 7l9 4.5L21 7M12 11.5v10" stroke="var(--ic,#000)" stroke-width="1.6" fill="none" opacity=".35"/>'
+};
+const ico=(r,sz,col)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${col||'#fff'}" style="color:${col||'#fff'}" aria-hidden="true">${IC[r]||''}</svg>`;
 
 let rub='todos',mod='todos',q='',sel=null;
 try{const s=JSON.parse(localStorage.getItem('once-filtros')||'{}');if(R[s.rub])rub=s.rub;if(['mayor','menor'].includes(s.mod))mod=s.mod}catch(e){}
@@ -262,7 +277,7 @@ $('strip').innerHTML=Object.values(R).map(r=>`<span>${esc(r.n)}</span>`).join('�
 
 function rubros(){
  const list=[['todos','Todos','#111'],...Object.entries(R).map(([k,v])=>[k,v.n,v.c])];
- $('rubros').innerHTML=list.map(([k,n,c])=>`<button data-r="${k}" style="--c:${c}" aria-pressed="${k===rub}">${esc(n)} <small>${k==='todos'?B.length:B.filter(b=>b.r===k).length}</small></button>`).join('');
+ $('rubros').innerHTML=list.map(([k,n,c])=>`<button data-r="${k}" style="--c:${c}" aria-pressed="${k===rub}">${k==='todos'?'':ico(k,20)}${esc(n)} <small>${k==='todos'?B.length:B.filter(b=>b.r===k).length}</small></button>`).join('');
 }
 function mods(){
  const o=[['todos','Todos'],['menor','Venden por menor'],['mayor','Venden por mayor']];
@@ -272,7 +287,7 @@ function list(){
  const v=vis();
  $('listh').textContent=rub==='todos'?'Todos los rubros':R[rub].n;
  $('listn').textContent=v.length+(v.length===1?' negocio':' negocios');
- $('list').innerHTML=v.length?v.map(b=>`<li><button data-id="${b.id}" style="--c:${R[b.r].c}" aria-current="${sel===b.id}"><i></i><div><b>${esc(b.n)}</b><span class="a">${esc(b.a)}</span><span class="m">${esc(M[b.m])}</span><span class="s">${b.w?'web':''}${b.ig?' instagram':''}${b.wa?' whatsapp':''}</span></div></button></li>`).join(''):'<li class="none">No hay negocios con ese filtro. Probá borrar la búsqueda o elegir «Todos».</li>';
+ $('list').innerHTML=v.length?v.map(b=>`<li><button data-id="${b.id}" style="--c:${R[b.r].c}" aria-current="${sel===b.id}"><i>${ico(b.r,22)}</i><div><b>${esc(b.n)}</b><span class="a">${esc(b.a)}</span><span class="m">${esc(M[b.m])}</span><span class="s">${b.w?'web':''}${b.ig?' instagram':''}${b.wa?' whatsapp':''}</span></div></button></li>`).join(''):'<li class="none">No hay negocios con ese filtro. Probá borrar la búsqueda o elegir «Todos».</li>';
 }
 const ext=(u,l,c)=>`<a class="${c||''}" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`;
 function card(){
@@ -284,7 +299,7 @@ function card(){
  el.className='';el.style.setProperty('--c',c);
  const wa=b.wa?'https://wa.me/549'+b.wa:'';
  const dom=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
- el.innerHTML=`<div class="top"><span class="kind">${esc(R[b.r].n)}</span><h2>${esc(b.n)}</h2><div class="addr">${esc(b.a)}</div></div>
+ el.innerHTML=`<div class="top"><span class="kind">${ico(b.r,14)} ${esc(R[b.r].n)}</span><h2>${esc(b.n)}</h2><div class="addr">${esc(b.a)}</div></div>
  <div class="body"><span class="sell ${b.m}">${esc(M[b.m])}</span>
  <p class="x">${esc(b.x)}</p>
  <dl><dt>Horario</dt><dd>${esc(b.h)}</dd>
@@ -310,7 +325,9 @@ const MAP=(()=>{
  const map=L.map('map').setView([-34.6070,-58.4025],16);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  const layer=L.layerGroup().addTo(map);let onPick=()=>{};
- const icon=(b,on)=>{const s=on?26:18,c=R[b.r].c,sq=b.m!=='menor';return L.divIcon({className:'',iconSize:[s,s],iconAnchor:[s/2,s/2],html:`<div style="width:${s}px;height:${s}px;background:${c};border:3px solid #111;box-sizing:border-box;${sq?'':'border-radius:50%;'}${on?'box-shadow:3px 3px 0 #111;':''}"></div>`})};
+ const icon=(b,on)=>{const k=on?1.3:1,w=36*k,h=46*k,c=R[b.r].c;return L.divIcon({className:'',iconSize:[w,h],iconAnchor:[w/2,h],html:`<svg width="${w}" height="${h}" viewBox="-18 -44 36 46"><path d="M0 0C-3.5-7-15-12.5-15-24A15 15 0 1 1 15-24C15-12.5 3.5-7 0 0Z" fill="${c}" stroke="#111" stroke-width="2.6"/><g transform="translate(-9.5 -33.5) scale(.8)" fill="#fff" style="color:#fff;--ic:${c}">${IC[b.r]}</g>${b.m!=='menor'?'<circle cx="11" cy="-36" r="5" fill="#ffd400" stroke="#111" stroke-width="2"/>':''}</svg>`})};
+ const subs=[['A','Plaza Miserere','#18a5d6',-34.6094,-58.4063],['H','Once','#f2c200',-34.6090,-58.4060],['B','Pueyrredón','#e03a3e',-34.6045,-58.4054],['H','Corrientes','#f2c200',-34.6038,-58.4053],['B','Pasteur-AMIA','#e03a3e',-34.6045,-58.3996]];
+ subs.forEach(([l,n,c,la,lo])=>L.marker([la,lo],{icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],html:`<div title="Subte ${l} · ${n}" style="width:26px;height:26px;border-radius:50%;background:${c};border:3px solid #111;box-sizing:border-box;font:800 12px/20px Archivo,sans-serif;text-align:center;color:${l==='H'?'#111':'#fff'}">${l}</div>`}),interactive:false,keyboard:false}).bindTooltip('Subte '+l+' · '+n,{permanent:false}).addTo(map));
  function draw(v,sel,fit){
   layer.clearLayers();
   v.forEach(b=>L.marker([b.lat,b.lng],{icon:icon(b,sel===b.id),title:b.n,keyboard:true,zIndexOffset:sel===b.id?1000:0}).bindTooltip(b.n,{direction:'top',offset:[0,-12]}).on('click',()=>onPick(b.id)).addTo(layer));
