@@ -65,11 +65,14 @@ const MAP=(()=>{
   onPick=f;
   svg.innerHTML=base;svg.appendChild(rte);svg.appendChild(layer);svg.appendChild(meL);svg.appendChild(lbl);meL.style.pointerEvents='none';
   const pts=new Map();let moved=0,last=null,pinch=null;
-  svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+  let hintT;const hint=()=>{const h=$('ghint');if(!h)return;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),1400)};
+  svg.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+  svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY,t:e.pointerType==='touch'});moved=0;if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
   svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+   if(pts.size===1&&p.t){if(Math.abs(dx)+Math.abs(dy)>8){moved=1;hint()}return}
    if(pts.size===1){if(Math.abs(dx)+Math.abs(dy)>3||moved){moved=1;svg.setPointerCapture(e.pointerId);const u=px();view.x-=dx*u;view.y-=dy*u;clamp();paint()}}
-   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   if(pts.size===2&&pinch){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=svg.getBoundingClientRect();moved=1;zoom(pinch/d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch=d}});
+   pts.set(e.pointerId,{x:e.clientX,y:e.clientY,t:p.t});
+   if(pts.size===2&&pinch){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=svg.getBoundingClientRect(),u=px();moved=1;view.x-=dx/2*u;view.y-=dy/2*u;clamp();zoom(pinch/d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch=d}});
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};
   svg.addEventListener('pointerup',e=>{const was=moved;up(e);if(!was){const g=e.target.closest('.pin');if(g)onPick(+g.dataset.id)}});
   svg.addEventListener('pointercancel',up);

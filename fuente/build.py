@@ -8,7 +8,7 @@ data = (B/'data.js').read_text()
 meta = '<meta name="claude:search" content="Guía de comercios del barrio de Once, en Buenos Aires, por rubros: camping y pesca, electrónica, bazar, ferretería, ropa, juguetería y librería. Buscador por nombre, calle o producto, filtro por venta mayorista o minorista, y ficha de cada negocio con dirección, horario, teléfono, WhatsApp, web, Instagram y resumen.">'
 
 # ---------- Versión artefacto: plano SVG ----------
-svg_css = """#map{display:block;width:100%;height:min(72vh,640px,112vw);background:light-dark(#d9d2c0,#2a2620);touch-action:none;cursor:grab;user-select:none}
+svg_css = """#map{display:block;width:100%;height:min(72vh,640px,112vw);background:light-dark(#d9d2c0,#2a2620);touch-action:pan-y;cursor:grab;user-select:none}
 #map:active{cursor:grabbing}
 #map .st{fill:light-dark(#d9d2c0,#2a2620)}
 #map .bk{fill:light-dark(#fbf8f1,#3a352b)}
@@ -33,8 +33,8 @@ svg_css = """#map{display:block;width:100%;height:min(72vh,640px,112vw);backgrou
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:13px;font-weight:700;color:var(--mute);align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #111;font:800 10px/12px Archivo,sans-serif;text-align:center;font-style:normal}"""
-svg_el = '<svg id="map" role="img" aria-label="Plano de Once con los negocios elegidos. Arrastrá para moverte y usá los botones para acercar."></svg><div class="zoom"><button id="zin" type="button" aria-label="Acercar">+</button><button id="zout" type="button" aria-label="Alejar">−</button><button id="zfit" type="button" aria-label="Ver todos los negocios elegidos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>'
-svg_note = '<span class="legend"><span><i style="background:#18a5d6;color:#fff">A</i><i style="background:#e03a3e;color:#fff">B</i><i style="background:#f2c200">H</i> Subte</span><span><i style="background:#ffd400;width:12px;height:12px"></i> Vende por mayor</span><span>Arrastrá para moverte · rueda o pellizco para acercar · «Cómo llegar» abre la ubicación exacta</span></span>'
+svg_el = '<div id="ghint" class="ghint" aria-hidden="true">Usá dos dedos para mover el plano</div><svg id="map" role="img" aria-label="Plano de Once con los negocios elegidos. Arrastrá para moverte y usá los botones para acercar."></svg><div class="zoom"><button id="zin" type="button" aria-label="Acercar">+</button><button id="zout" type="button" aria-label="Alejar">−</button><button id="zfit" type="button" aria-label="Ver todos los negocios elegidos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>'
+svg_note = '<span class="legend"><span><i style="background:#18a5d6;color:#fff">A</i><i style="background:#e03a3e;color:#fff">B</i><i style="background:#f2c200">H</i> Subte</span><span><i style="background:#ffd400;width:12px;height:12px"></i> Vende por mayor</span><span>En la compu arrastrá para moverte; en el celular, usá dos dedos para mover y acercar · «Cómo llegar» abre la ubicación exacta</span></span>'
 svg_js = (HERE/'basemap.js').read_text()+(HERE/'svgmap.js').read_text()
 
 # ---------- Versión GitHub: Leaflet + OSM ----------
@@ -58,12 +58,13 @@ lf_head = '''<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 lf_css = """.legend{font-size:13px;font-weight:700;color:var(--mute)}
 #map{height:min(64vh,580px);z-index:0;background:#e8e2d2}
 .leaflet-tooltip{font:800 14px Archivo,sans-serif;border:2px solid #111;border-radius:0;box-shadow:3px 3px 0 #111}"""
-lf_el = '<div id="map" role="region" aria-label="Mapa de Once con los negocios elegidos"></div>'
+lf_el = '<div id="ghint" class="ghint" aria-hidden="true">Usá dos dedos para mover el mapa</div><div id="map" role="region" aria-label="Mapa de Once con los negocios elegidos"></div>'
 lf_note = '<span class="legend">El punto amarillo en el marcador indica que vende por mayor. Los círculos A, B y H son estaciones de subte. Mapa de © colaboradores de OpenStreetMap.</span>'
 lf_lib = '<script src="vendor/leaflet/leaflet.js"></script>'
 lf_js = (HERE/"basemap.js").read_text()+r"""
 const MAP=(()=>{
- const map=L.map('map').setView([-34.6070,-58.4025],16);
+ const mob=matchMedia('(pointer:coarse)').matches;const map=L.map('map',{dragging:!mob,tap:false}).setView([-34.6070,-58.4025],16);
+ if(mob){const box=$('map');let t,sx,sy;box.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});box.addEventListener('touchmove',e=>{if(e.touches.length!==1)return;const m=e.touches[0];if(Math.abs(m.clientX-sx)+Math.abs(m.clientY-sy)<10)return;const h=$('ghint');if(!h)return;h.classList.add('on');clearTimeout(t);t=setTimeout(()=>h.classList.remove('on'),1400)},{passive:true})}
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  const layer=L.layerGroup().addTo(map),extra=L.layerGroup().addTo(map);let onPick=()=>{};
  const icon=(b,on,n)=>{const k=on?1.3:1,w=36*k,h=46*k,c=R[b.r].c;return L.divIcon({className:'',iconSize:[w,h],iconAnchor:[w/2,h],html:`<svg width="${w}" height="${h}" viewBox="-22 -48 40 50" style="overflow:visible"><path d="M0 0C-3.5-7-15-12.5-15-24A15 15 0 1 1 15-24C15-12.5 3.5-7 0 0Z" fill="${c}" stroke="#111" stroke-width="2.6"/><g transform="translate(-9.5 -33.5) scale(.8)" fill="#fff" style="color:#fff;--ic:${c}">${IC[b.r]}</g>${n?`<circle cx="-12" cy="-38" r="9" fill="#111" stroke="#ffd400" stroke-width="2"/><text x="-12" y="-34" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="11" fill="#fff">${n}</text>`:b.m!=='menor'?'<circle cx="11" cy="-36" r="5" fill="#ffd400" stroke="#111" stroke-width="2"/>':''}</svg>`})};

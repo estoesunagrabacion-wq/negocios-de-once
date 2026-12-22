@@ -59,10 +59,22 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 #q{flex:1;border:0;background:transparent;color:var(--ink);font:600 17px Archivo,sans-serif;padding:12px 10px;min-height:52px;outline:none}
 #qx{border:0;background:none;color:var(--ink);font:800 22px Archivo;min-width:48px;min-height:48px;cursor:pointer;display:none}
 .search:focus-within{outline:3px solid var(--red);outline-offset:2px}
-#rubros{display:flex;gap:10px;overflow-x:auto;padding:4px 6px 10px 2px;scrollbar-width:thin}
-#rubros button{flex:none;font:400 19px/1 Anton,sans-serif;letter-spacing:.02em;color:#fff;background:var(--c);border:3px solid #111;box-shadow:4px 4px 0 #111;padding:11px 14px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:8px}
+#rubros{display:flex;flex-wrap:wrap;gap:8px;padding:4px 6px 10px 2px}
+#rubsel{display:none}
+.ghint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(17,17,17,.86);color:#fff;font:800 15px Archivo,sans-serif;padding:12px 16px;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:3;text-align:center;max-width:80%}.ghint.on{opacity:1}
+#rubros button{flex:none;font:400 16px/1.05 Anton,sans-serif;letter-spacing:.02em;color:#fff;background:var(--c);border:3px solid #111;box-shadow:3px 3px 0 #111;padding:8px 11px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
 #rubros button small{font:800 12px Archivo,sans-serif;background:#111;color:#fff;padding:2px 6px}
 #rubros button[aria-pressed=true]{transform:translate(3px,3px);box-shadow:1px 1px 0 #111;outline:3px solid var(--yel);outline-offset:-7px}
+@media(max-width:700px){
+#rubsel{display:flex;align-items:center;gap:10px;width:100%;font:400 19px/1.1 Anton,sans-serif;letter-spacing:.02em;color:#fff;background:var(--c,#111);border:3px solid #111;box-shadow:4px 4px 0 #111;padding:10px 12px;min-height:52px;cursor:pointer;text-align:left;margin:2px 0 10px}
+#rubsel small{font:800 12px Archivo,sans-serif;background:#111;color:#fff;padding:2px 6px}
+#rubsel .ch{margin-left:auto;font:800 13px Archivo,sans-serif;background:#fff;color:#111;border:2px solid #111;padding:5px 8px;white-space:nowrap}
+#rubsel:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#rubros{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:0 4px 12px 0}
+#rubros.open{display:grid}
+#rubros button{font-size:15px;padding:8px 9px;min-height:48px;text-align:left;box-shadow:3px 3px 0 #111}
+#rubros button small{margin-left:auto}
+}
 #rubros button:focus-visible,#mods button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #mods{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #mods span{font-weight:800;font-size:14px;margin-right:4px}
@@ -93,6 +105,7 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 <main class="wrapw">
 <div class="tools">
 <label class="search" for="q"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Buscar por nombre, calle o producto: «ollas», «Pasteur», «resmas»…" autocomplete="off"><button id="qx" type="button" aria-label="Borrar búsqueda">×</button></label>
+<button id="rubsel" type="button" aria-expanded="false" aria-controls="rubros"></button>
 <nav id="rubros" aria-label="Rubros"></nav>
 <div id="mods" role="group" aria-label="Tipo de venta"></div>
 <div id="flt" role="group" aria-label="Filtros"></div>
@@ -143,7 +156,7 @@ h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
 #card.empty h2{font:400 30px/1.05 Anton,sans-serif;margin:0 0 6px}
 </style>
 <div class="board">
-<div><div id="mapbox"><div id="map" role="region" aria-label="Mapa de Once con los negocios elegidos"></div></div><p class="note" id="mapnote"><span class="legend">El punto amarillo en el marcador indica que vende por mayor. Los círculos A, B y H son estaciones de subte. Mapa de © colaboradores de OpenStreetMap.</span></p></div>
+<div><div id="mapbox"><div id="ghint" class="ghint" aria-hidden="true">Usá dos dedos para mover el mapa</div><div id="map" role="region" aria-label="Mapa de Once con los negocios elegidos"></div></div><p class="note" id="mapnote"><span class="legend">El punto amarillo en el marcador indica que vende por mayor. Los círculos A, B y H son estaciones de subte. Mapa de © colaboradores de OpenStreetMap.</span></p></div>
 <section id="card" aria-live="polite"></section>
 </div>
 
@@ -640,7 +653,7 @@ B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig,RK[b.r]||''].join(' ')))
 const $=id=>document.getElementById(id);
 const IC={
  perfumeria:'<path d="M9 2h6v3h-1.5v2.1A6 6 0 0 1 18 13v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-6a6 6 0 0 1 4.5-5.9V5H9Z"/>',
- sublima:'<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3Z"/>',
+ sublima:'<path d="M3 5h13v9a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Zm13 2.5h1.5a3.2 3.2 0 0 1 0 6.4H16v-2h1.5a1.2 1.2 0 0 0 0-2.4H16Z"/><path d="M2 21h16" stroke="currentColor" stroke-width="2"/>',
  packaging:'<path d="M12 2 21 6.5v11L12 22l-9-4.5v-11Z" opacity=".9"/><path d="M3 6.5 12 11l9-4.5M12 11v11M7.5 4.2l9 4.6" stroke="var(--ic,#000)" stroke-width="1.4" fill="none" opacity=".45"/>',
  marroquineria:'<path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8h3.2l1.3 13H4L5.3 8Zm2 0h3V6.5a1.5 1.5 0 0 0-3 0Z"/>',
  compu:'<path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 3.6a2.4 2.4 0 0 1-4 1.2L15 16H9l-2.1 1.8a2.4 2.4 0 0 1-4-1.2L2.1 13A5 5 0 0 1 7 7Zm0 3v1.5H5.5V13H7v1.5h1.5V13H10v-1.5H8.5V10Z"/><circle cx="16" cy="11" r="1.1" fill="var(--ic,#000)"/><circle cx="18" cy="13" r="1.1" fill="var(--ic,#000)"/>',
@@ -758,6 +771,9 @@ $('strip').innerHTML=Object.values(R).map(r=>`<span>${esc(r.n)}</span>`).join('�
 function rubros(){
  const list=[['todos','Todos','#111'],...Object.entries(R).map(([k,v])=>[k,v.n,v.c])];
  $('rubros').innerHTML=list.map(([k,n,c])=>`<button data-r="${k}" style="--c:${c}" aria-pressed="${!q&&!favMode&&k===rub}">${k==='todos'?'':ico(k,20)}${esc(n)} <small>${k==='todos'?B.length:B.filter(b=>b.r===k).length}</small></button>`).join('');
+ const on=!q&&!favMode&&tour==null,cur=on?rub:null,rc=cur&&cur!=='todos'?R[cur]:null;
+ const rs=$('rubsel');rs.style.setProperty('--c',rc?rc.c:'#111');
+ rs.innerHTML=`${rc?ico(cur,22):''}<span>${cur?(rc?esc(rc.n):'Todos los rubros'):'Elegí un rubro'}</span> <small>${cur?(rc?B.filter(b=>b.r===cur).length:B.length):Object.keys(R).length}</small><span class="ch">${$('rubros').classList.contains('open')?'Cerrar ▴':'Cambiar rubro ▾'}</span>`;
 }
 function mods(){
  const o=[['todos','Todos'],['menor','Venden por menor'],['mayor','Venden por mayor']];
@@ -844,7 +860,8 @@ function setHash(){try{if(sel!=null)history.replaceState(null,'','#n='+B[sel].s)
 function toggleFav(s){const i=favs.indexOf(s);if(i>=0)favs.splice(i,1);else favs.push(s);saveFavs();if(favMode&&sel!=null&&!favs.includes(B[sel].s))sel=null;mods();list();card();toast(i>=0?'Quitado de tu lista':'Agregado a tu lista ('+favs.length+')')}
 
 const resetSel=()=>{if(sel!=null&&!vis().some(b=>b.id===sel))sel=null};
-$('rubros').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;rub=t.dataset.r;PR=0;favMode=false;tour=null;save();if(q){q='';$('q').value='';$('qx').style.display='none'}resetSel();render(true)});
+$('rubsel').addEventListener('click',()=>{const o=$('rubros').classList.toggle('open');$('rubsel').setAttribute('aria-expanded',o);rubros()});
+$('rubros').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;$('rubros').classList.remove('open');$('rubsel').setAttribute('aria-expanded','false');rub=t.dataset.r;PR=0;favMode=false;tour=null;save();if(q){q='';$('q').value='';$('qx').style.display='none'}resetSel();render(true)});
 $('mods').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.p!=null){PR=+t.dataset.p;favMode=false;tour=null;resetSel();render(true);return}mod=t.dataset.m;favMode=false;save();resetSel();render(true)});
 $('flt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;F[t.dataset.f]=F[t.dataset.f]?0:1;favMode=false;tour=null;resetSel();render(true)});
 $('quick').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -883,7 +900,8 @@ const BM=(()=>{
 })();
 
 const MAP=(()=>{
- const map=L.map('map').setView([-34.6070,-58.4025],16);
+ const mob=matchMedia('(pointer:coarse)').matches;const map=L.map('map',{dragging:!mob,tap:false}).setView([-34.6070,-58.4025],16);
+ if(mob){const box=$('map');let t,sx,sy;box.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});box.addEventListener('touchmove',e=>{if(e.touches.length!==1)return;const m=e.touches[0];if(Math.abs(m.clientX-sx)+Math.abs(m.clientY-sy)<10)return;const h=$('ghint');if(!h)return;h.classList.add('on');clearTimeout(t);t=setTimeout(()=>h.classList.remove('on'),1400)},{passive:true})}
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  const layer=L.layerGroup().addTo(map),extra=L.layerGroup().addTo(map);let onPick=()=>{};
  const icon=(b,on,n)=>{const k=on?1.3:1,w=36*k,h=46*k,c=R[b.r].c;return L.divIcon({className:'',iconSize:[w,h],iconAnchor:[w/2,h],html:`<svg width="${w}" height="${h}" viewBox="-22 -48 40 50" style="overflow:visible"><path d="M0 0C-3.5-7-15-12.5-15-24A15 15 0 1 1 15-24C15-12.5 3.5-7 0 0Z" fill="${c}" stroke="#111" stroke-width="2.6"/><g transform="translate(-9.5 -33.5) scale(.8)" fill="#fff" style="color:#fff;--ic:${c}">${IC[b.r]}</g>${n?`<circle cx="-12" cy="-38" r="9" fill="#111" stroke="#ffd400" stroke-width="2"/><text x="-12" y="-34" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="11" fill="#fff">${n}</text>`:b.m!=='menor'?'<circle cx="11" cy="-36" r="5" fill="#ffd400" stroke="#111" stroke-width="2"/>':''}</svg>`})};
