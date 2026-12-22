@@ -42,3 +42,7 @@ Al terminar actualiza la fecha de «Datos revisados» en `template.html`, rearma
 ## Plano del artefacto
 
 El plano dibujado (`basemap.js`) se genera con `python3 plano.py` (necesita `shapely`) a partir de `calles_once.json`, un recorte del callejero oficial del Gobierno de la Ciudad (Buenos Aires Data, «Calles», licencia CC BY 2.5 Argentina). Para cambiar lugares de referencia, estaciones o el encuadre, editá `plano.py` y volvé a correrlo antes de `build.py`.
+
+## Candidatos pendientes
+
+`candidatos_pendientes.json` guarda comercios de Once que figuran en Overture Maps (datos abiertos) y todavía no están en la guía ni fueron verificados en Google Maps. Sirve como punto de partida para próximas revisiones: verificar cada uno antes de agregarlo.

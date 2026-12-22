@@ -1,0 +1,2062 @@
+[
+{
+"n": "Todomoda",
+"r": "ropa",
+"a": "Av. Bme.Mitre 2815 Local nº 74-75",
+"la": -34.608548,
+"lo": -58.406416,
+"w": "",
+"s": "",
+"k": 81
+},
+{
+"n": "Calzados Plaza Once",
+"r": "calzado",
+"a": "Avenida Pueyrredón 85",
+"la": -34.609215,
+"lo": -58.405831,
+"w": "",
+"s": "https://www.facebook.com/347800392286873",
+"k": 78
+},
+{
+"n": "Papelera Fernapel",
+"r": "libreria",
+"a": "",
+"la": -34.605413,
+"lo": -58.406346,
+"w": "http://www.papelerafernapel.com.ar/",
+"s": "https://www.facebook.com/496113843873702",
+"k": 80
+},
+{
+"n": "Casa Pablo Mayorista",
+"r": "ropa",
+"a": "Sarmiento 2748",
+"la": -34.606531,
+"lo": -58.405171,
+"w": "http://www.casapablomayorista.com.ar/",
+"s": "https://www.facebook.com/113435206983960",
+"k": 79
+},
+{
+"n": "Bempo",
+"r": "ropa",
+"a": "Paso 673",
+"la": -34.60132,
+"lo": -58.403401,
+"w": "https://bemposrlpaso.fashion.blog/",
+"s": "https://www.facebook.com/288470981785606",
+"k": 87
+},
+{
+"n": "Timberland® -buenos Aires",
+"r": "ropa",
+"a": "3247 Corrientes, Abasto De Buenos Aires",
+"la": -34.603881,
+"lo": -58.410991,
+"w": "",
+"s": "",
+"k": 80
+},
+{
+"n": "Kevingston",
+"r": "ropa",
+"a": "Av. Corrientes 3247 Shopping Abasto Local 2051",
+"la": -34.603921,
+"lo": -58.411104,
+"w": "http://www.kevingston.com/",
+"s": "https://www.facebook.com/314174258671605",
+"k": 88
+},
+{
+"n": "Fravega Sacifi",
+"r": "electronica",
+"a": "Dr Jose Valentin Gomez 2813",
+"la": -34.605422,
+"lo": -58.406056,
+"w": "http://www.fravega.com/",
+"s": "https://www.facebook.com/955709274525144",
+"k": 80
+},
+{
+"n": "Avellaneda ropa",
+"r": "ropa",
+"a": "C. Bartolomé Mitre 2676",
+"la": -34.608791,
+"lo": -58.404356,
+"w": "https://wa.me/c/5491167115952",
+"s": "https://www.facebook.com/103845848094768",
+"k": 84
+},
+{
+"n": "Frávega",
+"r": "electronica",
+"a": "Abasto Shopping, Av. Corrientes 3217",
+"la": -34.603912,
+"lo": -58.410552,
+"w": "http://www.fravega.com/",
+"s": "https://www.facebook.com/604208113070695",
+"k": 98
+},
+{
+"n": "Casa Nor-ma",
+"r": "perfumeria",
+"a": "Paso 164",
+"la": -34.608151,
+"lo": -58.403379,
+"w": "https://linktr.ee/Perfumeriacasanorma",
+"s": "https://www.facebook.com/112951096734429",
+"k": 84
+},
+{
+"n": "El Rey de los Pantalones",
+"r": "ropa",
+"a": "Av. Pueyrredon 367",
+"la": -34.605881,
+"lo": -58.405906,
+"w": "",
+"s": "https://www.facebook.com/466105343446572",
+"k": 83
+},
+{
+"n": "Danitex",
+"r": "ropa",
+"a": "Tucumán 2980",
+"la": -34.601285,
+"lo": -58.407564,
+"w": "https://wa.link/9iljyg",
+"s": "https://www.facebook.com/363396754011541",
+"k": 84
+},
+{
+"n": "Leila",
+"r": "ropa",
+"a": "Tte. Gral. Juan Domingo Perón 2765",
+"la": -34.607621,
+"lo": -58.405536,
+"w": "http://www.leilaweb.com.ar",
+"s": "https://www.facebook.com/304049633680021",
+"k": 84
+},
+{
+"n": "Puma",
+"r": "ropa",
+"a": "Avenida Corrientes 3247",
+"la": -34.603881,
+"lo": -58.410991,
+"w": "",
+"s": "",
+"k": 98
+},
+{
+"n": "Librería y Juguetería Reynaga",
+"r": "libreria",
+"a": "Adolfo Alsina 2830",
+"la": -34.613652,
+"lo": -58.405053,
+"w": "",
+"s": "https://www.facebook.com/384203099114194",
+"k": 85
+},
+{
+"n": "Serlibre vestidos",
+"r": "ropa",
+"a": "Av. Corrientes 2605 Av. Corrientes 2687 Av. Corrientes 2570, Av. Corrientes 2780",
+"la": -34.604654,
+"lo": -58.404039,
+"w": "https://serlibreventas.wixsite.com/serlibre",
+"s": "https://www.facebook.com/295481670530048",
+"k": 82
+},
+{
+"n": "Librería Universitaria Argentina",
+"r": "libreria",
+"a": "Ecuador 871",
+"la": -34.60015,
+"lo": -58.40641,
+"w": "https://lua.cin.edu.ar/",
+"s": "https://www.facebook.com/629633923859592",
+"k": 96
+},
+{
+"n": "Pueyrredon 207",
+"r": "ropa",
+"a": "Av H Pueyrredón 207",
+"la": -34.607648,
+"lo": -58.406008,
+"w": "",
+"s": "https://www.facebook.com/107202514336207",
+"k": 87
+},
+{
+"n": "Guerry",
+"r": "ropa",
+"a": "Misiones 205",
+"la": -34.612553,
+"lo": -58.40442,
+"w": "",
+"s": "https://www.facebook.com/328279954282956",
+"k": 94
+},
+{
+"n": "Nocturna Tango Boutique",
+"r": "ropa",
+"a": "Zelaya 3006",
+"la": -34.602018,
+"lo": -58.408368,
+"w": "https://nocturna-bsas.com/",
+"s": "https://www.facebook.com/318403008350222",
+"k": 81
+},
+{
+"n": "Ferretería Rivafer",
+"r": "ferreteria",
+"a": "Av Rivadavia 3178 1148651497",
+"la": -34.610593,
+"lo": -58.41127,
+"w": "",
+"s": "https://www.facebook.com/216399921737820",
+"k": 97
+},
+{
+"n": "India Import Export Srl",
+"r": "ropa",
+"a": "Paso 529",
+"la": -34.602901,
+"lo": -58.403481,
+"w": "http://www.indiatown.com.ar/",
+"s": "https://www.facebook.com/1552199978327949",
+"k": 88
+},
+{
+"n": "El Debate",
+"r": "libreria",
+"a": "Av. Pueyrredón 731",
+"la": -34.601493,
+"lo": -58.404549,
+"w": "",
+"s": "https://www.facebook.com/279721982094585",
+"k": 95
+},
+{
+"n": "Dexter",
+"r": "camping",
+"a": "Abasto Shopping, Av. Corrientes 3247 Local 1",
+"la": -34.603868,
+"lo": -58.410965,
+"w": "http://www.dexter.com.ar/",
+"s": "https://www.facebook.com/680260482160451",
+"k": 91
+},
+{
+"n": "KTaleya CapSua Bijouterie",
+"r": "perfumeria",
+"a": "Paso 312",
+"la": -34.606124,
+"lo": -58.403615,
+"w": "http://www.bijouteriektaleya.com.ar/",
+"s": "https://www.facebook.com/107686964283078",
+"k": 79
+},
+{
+"n": "Tascani",
+"r": "ropa",
+"a": "Abasto de Buenos Aires, Av. Corrientes 3247 Planta Baja Local 1044",
+"la": -34.603908,
+"lo": -58.411104,
+"w": "http://www.tascani.com.ar/",
+"s": "https://www.facebook.com/714214891960618",
+"k": 78
+},
+{
+"n": "Casa Sandrita",
+"r": "ropa",
+"a": "Av. Corrientes 2847",
+"la": -34.604327,
+"lo": -58.406083,
+"w": "",
+"s": "https://www.facebook.com/103100063063355",
+"k": 85
+},
+{
+"n": "Taj Mahal",
+"r": "ropa",
+"a": "Paso 582",
+"la": -34.602142,
+"lo": -58.403637,
+"w": "http://www.tajmahalok.mitiendanube.com/",
+"s": "https://www.facebook.com/1708626702566611",
+"k": 86
+},
+{
+"n": "Relojería La Montre",
+"r": "perfumeria",
+"a": "Viamonte 2764",
+"la": -34.600892,
+"lo": -58.405214,
+"w": "",
+"s": "https://www.facebook.com/515554078799514",
+"k": 79
+},
+{
+"n": "adidas Store Buenos Aires, Abasto",
+"r": "ropa",
+"a": "3247 Av Corrientes",
+"la": -34.603881,
+"lo": -58.410986,
+"w": "https://go.adidas.com/ihha/11c0ab86",
+"s": "",
+"k": 99
+},
+{
+"n": "Tienda Thriller Once",
+"r": "ropa",
+"a": "Av. Corrientes 2762",
+"la": -34.604676,
+"lo": -58.405096,
+"w": "https://wa.me/c/5491162976177",
+"s": "https://www.facebook.com/110587053739",
+"k": 84
+},
+{
+"n": "Nike",
+"r": "ropa",
+"a": "Av. Corrientes 3247, CABA Abasto Shopping #ABAS-N00-LO025",
+"la": -34.60389,
+"lo": -58.41046,
+"w": "https://www.nike.com/retail/s/nso-abasto",
+"s": "https://www.facebook.com/734388423243394",
+"k": 99
+},
+{
+"n": "Ferretería FerreTa",
+"r": "ferreteria",
+"a": "Avenida Córdoba 2973",
+"la": -34.598,
+"lo": -58.408948,
+"w": "https://www.mundoferreta.com.ar/",
+"s": "https://www.facebook.com/830168460654080",
+"k": 95
+},
+{
+"n": "Rigo Jeans",
+"r": "ropa",
+"a": "Castelli 160",
+"la": -34.608151,
+"lo": -58.404753,
+"w": "",
+"s": "https://www.facebook.com/106106320960873",
+"k": 79
+},
+{
+"n": "Claro",
+"r": "electronica",
+"a": "Avenida Corrientes 3247 Abasto Shopping, Local 72",
+"la": -34.603948,
+"lo": -58.410997,
+"w": "http://www.claro.com.ar/",
+"s": "https://www.facebook.com/793041020801952",
+"k": 94
+},
+{
+"n": "Marinita Marinita",
+"r": "ropa",
+"a": "Avenida Pueyrredón 239",
+"la": -34.607162,
+"lo": -58.405949,
+"w": "https://www.instagram.com/marinitamarinita239/?hl=es-la",
+"s": "https://www.facebook.com/106566054378212",
+"k": 83
+},
+{
+"n": "Swarovski",
+"r": "perfumeria",
+"a": "Abasto Shopping, Av. Corrientes 3247 Planta Baja. Local 1057",
+"la": -34.603727,
+"lo": -58.41075,
+"w": "https://www.swatch.com/es_ar",
+"s": "https://www.facebook.com/253172665625773",
+"k": 90
+},
+{
+"n": "Futbol 11",
+"r": "ropa",
+"a": "Tte Gral J D Perón 2793",
+"la": -34.60774,
+"lo": -58.406019,
+"w": "https://www.ftldeportes.com.ar/",
+"s": "https://www.facebook.com/101754477165920",
+"k": 81
+},
+{
+"n": "Peña Sombra Blanca",
+"r": "ropa",
+"a": "Jean Jaurés 347",
+"la": -34.605983,
+"lo": -58.409559,
+"w": "",
+"s": "https://www.facebook.com/1705480712914457",
+"k": 82
+},
+{
+"n": "iPoint",
+"r": "electronica",
+"a": "Avenida Corrientes 3247",
+"la": -34.603917,
+"lo": -58.411206,
+"w": "",
+"s": "https://www.facebook.com/1207090326075390",
+"k": 93
+},
+{
+"n": "Terrevi Diseños",
+"r": "ropa",
+"a": "SAN LUIS 2837",
+"la": -34.59962,
+"lo": -58.405665,
+"w": "",
+"s": "https://www.facebook.com/393578774377708",
+"k": 85
+},
+{
+"n": "Roberto Gurevich SRL",
+"r": "ferreteria",
+"a": "Tucumán 2649",
+"la": -34.601784,
+"lo": -58.404216,
+"w": "",
+"s": "https://www.facebook.com/328614490645300",
+"k": 86
+},
+{
+"n": "Espacio Vanguard",
+"r": "ropa",
+"a": "Agüero 463",
+"la": -34.604517,
+"lo": -58.411716,
+"w": "https://www.espaciovanguard.com.ar/",
+"s": "https://www.facebook.com/109579355104192",
+"k": 79
+},
+{
+"n": "Calzados Miller y Vilma",
+"r": "ropa",
+"a": "Av. Pueyrredón 211",
+"la": -34.607458,
+"lo": -58.406008,
+"w": "https://millerdistribuciones.mitiendanube.com/",
+"s": "https://www.facebook.com/1494169660437589",
+"k": 79
+},
+{
+"n": "Berel-K",
+"r": "calzado",
+"a": "Sarmiento 2885",
+"la": -34.606566,
+"lo": -58.406968,
+"w": "http://www.berelk.com.ar/",
+"s": "https://www.facebook.com/884594295012449",
+"k": 87
+},
+{
+"n": "Cayfer",
+"r": "ferreteria",
+"a": "Av. Pueyrredón 528",
+"la": -34.604129,
+"lo": -58.405493,
+"w": "http://www.cayfer.com.ar/",
+"s": "https://www.facebook.com/176792749321236",
+"k": 86
+},
+{
+"n": "Leiva Joyas",
+"r": "perfumeria",
+"a": "Av. Corrientes 2819",
+"la": -34.604411,
+"lo": -58.405874,
+"w": "https://leivajoyas.com.ar/",
+"s": "https://www.facebook.com/106796795295698",
+"k": 81
+},
+{
+"n": "Indira",
+"r": "ropa",
+"a": "C. Bartolomé Mitre 2734",
+"la": -34.608853,
+"lo": -58.405139,
+"w": "http://www.indira.com.ar/",
+"s": "https://www.facebook.com/108134308813448",
+"k": 86
+},
+{
+"n": "Lencería El Trébol",
+"r": "ropa",
+"a": "Paso 336",
+"la": -34.605904,
+"lo": -58.403637,
+"w": "https://www.tiktok.com/@lenceria.eltrebol",
+"s": "https://www.facebook.com/634308073254800",
+"k": 83
+},
+{
+"n": "Pautalia herrajes",
+"r": "ferreteria",
+"a": "San Luis 3196",
+"la": -34.599554,
+"lo": -58.410546,
+"w": "http://www.pautaliaherrajes.com.ar/",
+"s": "https://www.facebook.com/112412111455311",
+"k": 94
+},
+{
+"n": "Bolivia Bebes",
+"r": "ropa",
+"a": "Jean juares 11",
+"la": -34.610297,
+"lo": -58.410358,
+"w": "https://boliviabebes-historys.negocio.site/",
+"s": "",
+"k": 85
+},
+{
+"n": "Getterson Argentina SAIC",
+"r": "importados",
+"a": "Ciudad Autónoma de Buenos Aires AR, Av. Corrientes 3240",
+"la": -34.60423,
+"lo": -58.411067,
+"w": "http://www.getterson.com.ar/",
+"s": "https://www.facebook.com/996516997150405",
+"k": 82
+},
+{
+"n": "Tu Libreria",
+"r": "libreria",
+"a": "Av. Pueyrredón 934",
+"la": -34.599355,
+"lo": -58.404184,
+"w": "http://www.tu-libreria.com/",
+"s": "https://www.facebook.com/154999036347",
+"k": 85
+},
+{
+"n": "Tienda De Telas",
+"r": "telas",
+"a": "Lavalle 2636",
+"la": -34.60344,
+"lo": -58.40412,
+"w": "https://tiendatelas.com.ar/",
+"s": "https://www.facebook.com/2269664129948384",
+"k": 87
+},
+{
+"n": "Mercado DEL Suplemento",
+"r": "camping",
+"a": "Avenida Pueyrredón 945",
+"la": -34.599214,
+"lo": -58.403857,
+"w": "http://WWW.MERCADODELSUPLEMENTO.COM/",
+"s": "https://www.facebook.com/1695520107345139",
+"k": 98
+},
+{
+"n": "ANDREANI - ESTACION ONCE (BME MITRE)",
+"r": "ropa",
+"a": "2815 Bartolomé Mitre",
+"la": -34.608822,
+"lo": -58.406577,
+"w": "",
+"s": "",
+"k": 80
+},
+{
+"n": "Estudio Let It Be",
+"r": "electronica",
+"a": "24 de Noviembre 269",
+"la": -34.613652,
+"lo": -58.411598,
+"w": "https://www.facebook.com/EstudioLetItBe/",
+"s": "https://www.facebook.com/533628013317569",
+"k": 89
+},
+{
+"n": "Little India Shop",
+"r": "bazar",
+"a": "Tucumán 2585",
+"la": -34.601925,
+"lo": -58.403326,
+"w": "http://Littleindiashop.com.ar/",
+"s": "https://www.facebook.com/548410092202619",
+"k": 93
+},
+{
+"n": "LOCAL 47 - ABASTO SHOPPING",
+"r": "ropa",
+"a": "3247 Avenida Corrientes",
+"la": -34.603881,
+"lo": -58.410991,
+"w": "",
+"s": "",
+"k": 80
+},
+{
+"n": "Servicio Tecnico Cell Solution",
+"r": "electronica",
+"a": "Av. Pueyrredón 570, C1032ABS",
+"la": -34.603714,
+"lo": -58.405541,
+"w": "",
+"s": "https://www.facebook.com/1291630657583398",
+"k": 89
+},
+{
+"n": "Librería Marino",
+"r": "libreria",
+"a": "Av. Corrientes 2829",
+"la": -34.604446,
+"lo": -58.405788,
+"w": "http://www.libreriamarino.com",
+"s": "https://www.facebook.com/2655255748032761",
+"k": 87
+},
+{
+"n": "Galería La Juanita",
+"r": "ropa",
+"a": "Av. Rivadavia, Av. Pueyrredón &",
+"la": -34.609802,
+"lo": -58.405868,
+"w": "",
+"s": "https://www.facebook.com/100237883794211",
+"k": 83
+},
+{
+"n": "Pandora",
+"r": "perfumeria",
+"a": "Avenida Corrientes 3247, Lavalle 3120, C1193 Buenos Aires, Argentina",
+"la": -34.60393,
+"lo": -58.410991,
+"w": "https://stores.pandora.net/es-ar/ar-b/lavalle/joyeria-pandora-areefe761a.html",
+"s": "",
+"k": 80
+},
+{
+"n": "Almacén de Peluqueros",
+"r": "perfumeria",
+"a": "Av. Rivadavia 2644",
+"la": -34.610089,
+"lo": -58.403921,
+"w": "https://www.facebook.com/almacendepeluqueros",
+"s": "https://www.facebook.com/1660796490900346",
+"k": 79
+},
+{
+"n": "Librería Abasto Arte & Copy",
+"r": "libreria",
+"a": "Dr. Tomás Manuel de Anchorena 535",
+"la": -34.603621,
+"lo": -58.410149,
+"w": "https://store11163788.ecwid.com/",
+"s": "https://www.facebook.com/534761346620329",
+"k": 98
+},
+{
+"n": "Gaming City Abasto",
+"r": "compu",
+"a": "Gaming City, Av. Corrientes 3247 Nivel 1 - Local 2045",
+"la": -34.603956,
+"lo": -58.410868,
+"w": "https://www.gaming-city.com.ar/web/",
+"s": "https://www.facebook.com/104822148269696",
+"k": 82
+},
+{
+"n": "Sex Shop Sexytoy",
+"r": "cotillon",
+"a": "Bartolomé Mitre 2639 Once LOCAL 23",
+"la": -34.608676,
+"lo": -58.403894,
+"w": "",
+"s": "https://www.facebook.com/163048980382797",
+"k": 80
+},
+{
+"n": "Libreria Judaica Sigal Art",
+"r": "libreria",
+"a": "Av Corrientes 2854",
+"la": -34.604358,
+"lo": -58.406115,
+"w": "http://www.libreriasigal.com/",
+"s": "https://www.facebook.com/102353936472279",
+"k": 96
+},
+{
+"n": "Borgia",
+"r": "ropa",
+"a": "Paso 685",
+"la": -34.601241,
+"lo": -58.403352,
+"w": "https://borgiaropa.wixsite.com/misitio",
+"s": "https://www.facebook.com/240320092803065",
+"k": 80
+},
+{
+"n": "Casa Mami",
+"r": "perfumeria",
+"a": "Paso 40",
+"la": -34.609431,
+"lo": -58.403406,
+"w": "http://www.casamami.com.ar/",
+"s": "https://www.facebook.com/1263134860487288",
+"k": 82
+},
+{
+"n": "Puntapie- Kids",
+"r": "ropa",
+"a": "Castelli 379",
+"la": -34.605215,
+"lo": -58.404468,
+"w": "http://www.puntapie-kids.com.ar/",
+"s": "https://www.facebook.com/183078371729537",
+"k": 83
+},
+{
+"n": "Iluminacion Ronda",
+"r": "ferreteria",
+"a": "Agüero 762",
+"la": -34.601197,
+"lo": -58.411088,
+"w": "http://www.iluminacion-ronda.com.ar/",
+"s": "https://www.facebook.com/1798840637018821",
+"k": 93
+},
+{
+"n": "Jiu Vestidos de Fiesta",
+"r": "ropa",
+"a": "Av. Corrientes 2795",
+"la": -34.60446,
+"lo": -58.405139,
+"w": "",
+"s": "https://www.facebook.com/2354227038188416",
+"k": 81
+},
+{
+"n": "Quemoda srl",
+"r": "importados",
+"a": "Moreno 3160",
+"la": -34.614094,
+"lo": -58.41053,
+"w": "http://www.quemoda.com.ar/",
+"s": "https://www.facebook.com/1985732791677914",
+"k": 80
+},
+{
+"n": "Montagne",
+"r": "ropa",
+"a": "Av. Corrientes 3199",
+"la": -34.603855,
+"lo": -58.410235,
+"w": "http://www.montagne.com.ar/",
+"s": "https://www.facebook.com/1867824923494796",
+"k": 98
+},
+{
+"n": "Nicolita Once",
+"r": "ropa",
+"a": "Valentín Gómez 2782",
+"la": -34.60563,
+"lo": -58.405386,
+"w": "https://nicolitaonce.com.ar/",
+"s": "https://www.facebook.com/100237718459741",
+"k": 87
+},
+{
+"n": "Beautyfull",
+"r": "perfumeria",
+"a": "C. Bartolomé Mitre 2715",
+"la": -34.608703,
+"lo": -58.40501,
+"w": "http://beautyfull2715.com.ar/",
+"s": "https://www.facebook.com/415835248285082",
+"k": 84
+},
+{
+"n": "Juleriaque",
+"r": "perfumeria",
+"a": "",
+"la": -34.603921,
+"lo": -58.41097,
+"w": "https://www.juleriaque.com.ar",
+"s": "https://www.facebook.com/1131962260255645",
+"k": 90
+},
+{
+"n": "Ver",
+"r": "ropa",
+"a": "Av. Corrientes 3247",
+"la": -34.603683,
+"lo": -58.410809,
+"w": "http://www.ver.com.ar",
+"s": "https://www.facebook.com/107009270726778",
+"k": 92
+},
+{
+"n": "MAC Cosmetics",
+"r": "perfumeria",
+"a": "Abasto Shopping, Avenida Corrientes 3247",
+"la": -34.603338,
+"lo": -58.410766,
+"w": "http://www.maccosmetics.com.ar",
+"s": "https://www.facebook.com/253725925337703",
+"k": 99
+},
+{
+"n": "Zara",
+"r": "ropa",
+"a": "Avenida Corrientes, 3247",
+"la": -34.603652,
+"lo": -58.410616,
+"w": "http://www.zara.com",
+"s": "https://www.facebook.com/2220422114914220",
+"k": 99
+},
+{
+"n": "Todomoda",
+"r": "ropa",
+"a": "Av. Corrientes 3247 Local nº 4",
+"la": -34.603661,
+"lo": -58.411013,
+"w": "",
+"s": "",
+"k": 80
+},
+{
+"n": "ZetaTex",
+"r": "telas",
+"a": "Lavalle 2628 Piso 4 Oficina 401",
+"la": -34.60348,
+"lo": -58.404007,
+"w": "",
+"s": "https://www.facebook.com/101854288869553",
+"k": 81
+},
+{
+"n": "Ferretería Agüero",
+"r": "ferreteria",
+"a": "Agüero 849",
+"la": -34.59996,
+"lo": -58.410605,
+"w": "",
+"s": "https://www.facebook.com/107900278771134",
+"k": 91
+},
+{
+"n": "Paso 380, C1031ABH Cdad. Autónoma de Buenos Aires",
+"r": "ropa",
+"a": "Paso",
+"la": -34.604451,
+"lo": -58.403551,
+"w": "http://fabricantesasociados.mitiendanube.com/",
+"s": "https://www.facebook.com/306097179745689",
+"k": 89
+},
+{
+"n": "Motorola",
+"r": "electronica",
+"a": "Av. Corrientes 3247 1er piso, local n°32",
+"la": -34.603908,
+"lo": -58.411142,
+"w": "https://www.motorola.com.ar",
+"s": "https://www.facebook.com/309031019880196",
+"k": 93
+},
+{
+"n": "Markova",
+"r": "ropa",
+"a": "Abasto Shopping",
+"la": -34.604129,
+"lo": -58.410986,
+"w": "http://www.markova.com",
+"s": "https://www.facebook.com/1197956440292265",
+"k": 90
+},
+{
+"n": "Levi's Store",
+"r": "ropa",
+"a": "Av. Corrientes 3247",
+"la": -34.603484,
+"lo": -58.410224,
+"w": "http://www.levi.com.ar",
+"s": "https://www.facebook.com/282640462219810",
+"k": 88
+},
+{
+"n": "Dexter",
+"r": "ropa",
+"a": "Av. Rivadavia 2250",
+"la": -34.609727,
+"lo": -58.398095,
+"w": "http://www.dexter.com.ar/",
+"s": "https://www.facebook.com/1527978383892480",
+"k": 97
+},
+{
+"n": "Universo Textil",
+"r": "telas",
+"a": "Lavalle 2435",
+"la": -34.603382,
+"lo": -58.401394,
+"w": "http://www.universotextil.com.ar/",
+"s": "https://www.facebook.com/629055521069347",
+"k": 85
+},
+{
+"n": "Vanesa Churba",
+"r": "telas",
+"a": "Azcuénaga 483",
+"la": -34.6037,
+"lo": -58.400815,
+"w": "",
+"s": "https://www.facebook.com/648693205248500",
+"k": 84
+},
+{
+"n": "Distribuidora Koruk",
+"r": "calzado",
+"a": "Larrea 279",
+"la": -34.606539,
+"lo": -58.402001,
+"w": "http://www.distribuidorakoruk.com.ar/",
+"s": "https://www.facebook.com/1192036590822578",
+"k": 86
+},
+{
+"n": "Libreria El Glyptodon",
+"r": "libreria",
+"a": "Ayacucho 734",
+"la": -34.600508,
+"lo": -58.395842,
+"w": "",
+"s": "https://www.facebook.com/451084345083846",
+"k": 79
+},
+{
+"n": "Librería Saturno",
+"r": "libreria",
+"a": "Av. Callao 427",
+"la": -34.604159,
+"lo": -58.392141,
+"w": "https://www.libreriasaturno.com.ar/",
+"s": "https://www.facebook.com/263431483853493",
+"k": 99
+},
+{
+"n": "Ursino Textos Medicos",
+"r": "libreria",
+"a": "Junín 925",
+"la": -34.598309,
+"lo": -58.397318,
+"w": "",
+"s": "https://www.facebook.com/664126206978372",
+"k": 97
+},
+{
+"n": "Callao Fix",
+"r": "electronica",
+"a": "Avenida Callao 559",
+"la": -34.602451,
+"lo": -58.392414,
+"w": "https://instagram.com/callaofix.ox?igshid=YmMyMTA2M2Y%3D",
+"s": "https://www.facebook.com/102356315647125",
+"k": 96
+},
+{
+"n": "woh uniforme",
+"r": "ropa",
+"a": "San Luis 2403",
+"la": -34.600137,
+"lo": -58.401239,
+"w": "https://wohuniformes.com/",
+"s": "https://www.facebook.com/101524725502146",
+"k": 79
+},
+{
+"n": "El Mundo de las Pelucas",
+"r": "perfumeria",
+"a": "Junín 369",
+"la": -34.605038,
+"lo": -58.396663,
+"w": "http://www.elmundodelaspelucas.com/",
+"s": "https://www.facebook.com/303240796490509",
+"k": 81
+},
+{
+"n": "Kirker Libros",
+"r": "libreria",
+"a": "C. Bartolomé Mitre 2102",
+"la": -34.608372,
+"lo": -58.396524,
+"w": "https://listado.mercadolibre.com.ar/_CustId_49117916",
+"s": "https://www.facebook.com/1691495654487370",
+"k": 96
+},
+{
+"n": "Libreria Akadia Editorial",
+"r": "libreria",
+"a": "Paraguay 2065",
+"la": -34.598583,
+"lo": -58.396835,
+"w": "http://www.editorialakadia.com/",
+"s": "https://www.facebook.com/256844824356870",
+"k": 96
+},
+{
+"n": "Team Celular",
+"r": "electronica",
+"a": "Team Celular, Paraguay 2451",
+"la": -34.597598,
+"lo": -58.402677,
+"w": "https://teamcelular.com/",
+"s": "https://www.facebook.com/2294021240876887",
+"k": 99
+},
+{
+"n": "Tropea",
+"r": "perfumeria",
+"a": "Av. Callao 857",
+"la": -34.599055,
+"lo": -58.392903,
+"w": "http://www.tropea.com.ar",
+"s": "https://www.facebook.com/2033017120339415",
+"k": 82
+},
+{
+"n": "Telas Group - Tienda de telas por metro y al por mayor",
+"r": "telas",
+"a": "Lavalle 2562",
+"la": -34.603404,
+"lo": -58.403047,
+"w": "http://www.telasgroup.ar/",
+"s": "",
+"k": 85
+},
+{
+"n": "Lian",
+"r": "jugueteria",
+"a": "Azcuénaga 310",
+"la": -34.60597,
+"lo": -58.400799,
+"w": "http://www.lian.com.ar/",
+"s": "https://www.facebook.com/101341212323045",
+"k": 84
+},
+{
+"n": "Libros del Arbol",
+"r": "libreria",
+"a": "Combate de los Pozos 255",
+"la": -34.612239,
+"lo": -58.393342,
+"w": "",
+"s": "https://www.facebook.com/182051682364397",
+"k": 92
+},
+{
+"n": "Overdrive PC",
+"r": "compu",
+"a": "San Luis 2430",
+"la": -34.60023,
+"lo": -58.401437,
+"w": "http://www.overdrivepc.com.ar/",
+"s": "https://www.facebook.com/120452101307393",
+"k": 84
+},
+{
+"n": "Andes bijou",
+"r": "perfumeria",
+"a": "C. Pres. Jose E. Uriburu 415",
+"la": -34.604318,
+"lo": -58.39809,
+"w": "https://cutt.ly/catalogo2024",
+"s": "https://www.facebook.com/1740985306171600",
+"k": 82
+},
+{
+"n": "Punto Urbano",
+"r": "perfumeria",
+"a": "C1094AAC, Av. Belgrano 2027 2 B",
+"la": -34.613948,
+"lo": -58.395113,
+"w": "https://puntourbano2.mitiendanube.com/productos/",
+"s": "https://www.facebook.com/240033966501059",
+"k": 94
+},
+{
+"n": "Librería Agropecuaria",
+"r": "libreria",
+"a": "Pasteur 743",
+"la": -34.600481,
+"lo": -58.399791,
+"w": "http://www.hemisferiosur.com.ar/index.htm",
+"s": "https://www.facebook.com/989030027855888",
+"k": 93
+},
+{
+"n": "Librería Kahlo",
+"r": "libreria",
+"a": "Rincón 271",
+"la": -34.612531,
+"lo": -58.396186,
+"w": "",
+"s": "https://www.facebook.com/1690322080979598",
+"k": 80
+},
+{
+"n": "Máquinas de Mirar",
+"r": "bazar",
+"a": "Rincón 137 1° 6",
+"la": -34.611056,
+"lo": -58.396245,
+"w": "http://www.maquinasdemirar.com/",
+"s": "https://www.facebook.com/1723962704498547",
+"k": 84
+},
+{
+"n": "Neo Tango",
+"r": "calzado",
+"a": "Sarmiento 1938",
+"la": -34.605829,
+"lo": -58.394163,
+"w": "http://www.neotangoshoes.com/",
+"s": "https://www.facebook.com/306661326471618",
+"k": 84
+},
+{
+"n": "Extraño Mundo",
+"r": "libreria",
+"a": "Av. Rivadavia 1928",
+"la": -34.609374,
+"lo": -58.393788,
+"w": "http://www.extraniomundo.com.ar",
+"s": "https://www.facebook.com/902534649811966",
+"k": 89
+},
+{
+"n": "Marbeyt",
+"r": "telas",
+"a": "Lavalle 2578",
+"la": -34.603444,
+"lo": -58.403202,
+"w": "http://www.marbeyt.com.ar/",
+"s": "https://www.facebook.com/113581755958593",
+"k": 85
+},
+{
+"n": "CVNT",
+"r": "ropa",
+"a": "Av. Callao 220 6º piso",
+"la": -34.606544,
+"lo": -58.392313,
+"w": "http://cvntstore.mitiendanube.com/",
+"s": "https://www.facebook.com/1847469002184211",
+"k": 80
+},
+{
+"n": "Blue",
+"r": "ropa",
+"a": "Av. Corrientes 2488",
+"la": -34.604756,
+"lo": -58.401867,
+"w": "",
+"s": "https://www.facebook.com/558453297909993",
+"k": 87
+},
+{
+"n": "Catalina souvenirs",
+"r": "bazar",
+"a": "Presidente José E. Uriburu 488",
+"la": -34.603528,
+"lo": -58.398476,
+"w": "http://www.catalina-souvenirs.com/",
+"s": "https://www.facebook.com/358842274233614",
+"k": 84
+},
+{
+"n": "Nuevo Contra Punto",
+"r": "telas",
+"a": "Azcuénaga 454",
+"la": -34.604036,
+"lo": -58.400912,
+"w": "http://www.nuevocontrapunto.com.ar/",
+"s": "https://www.facebook.com/473402742762672",
+"k": 84
+},
+{
+"n": "Libreria del Alumno",
+"r": "libreria",
+"a": "B Mitre 2101",
+"la": -34.608204,
+"lo": -58.396631,
+"w": "",
+"s": "https://www.facebook.com/936614956400782",
+"k": 96
+},
+{
+"n": "Distribuidora Pasteur 211",
+"r": "bazar",
+"a": "Pasteur 211",
+"la": -34.606999,
+"lo": -58.399233,
+"w": "https://www.instagram.com/distribuidorapasteur211/",
+"s": "https://www.facebook.com/109621468562347",
+"k": 78
+},
+{
+"n": "L and J Uniforms",
+"r": "ropa",
+"a": "Av. Corrientes 2373",
+"la": -34.604535,
+"lo": -58.40044,
+"w": "http://www.lyjuniformes.com.ar/",
+"s": "https://www.facebook.com/1499156800411807",
+"k": 81
+},
+{
+"n": "Telas Group Diseño - Taller de sublimación de telas",
+"r": "telas",
+"a": "Lavalle 2562, 2do piso",
+"la": -34.603404,
+"lo": -58.403047,
+"w": "https://www.telas-por-metro.com.ar/",
+"s": "",
+"k": 85
+},
+{
+"n": "El Sol de David",
+"r": "artesanos",
+"a": "Pasteur 517",
+"la": -34.603025,
+"lo": -58.399463,
+"w": "",
+"s": "https://www.facebook.com/109072754673815",
+"k": 86
+},
+{
+"n": "Aquelarre Showroom",
+"r": "ropa",
+"a": "Avenida Corrientes 1820",
+"la": -34.604508,
+"lo": -58.392699,
+"w": "http://www.showroomaquelarre.com/",
+"s": "https://www.facebook.com/376396142859553",
+"k": 92
+},
+{
+"n": "America Bebes SRL",
+"r": "ropa",
+"a": "Avenida Corrientes 2425",
+"la": -34.604539,
+"lo": -58.401196,
+"w": "http://www.americabebes.com.ar/",
+"s": "https://www.facebook.com/304802322896380",
+"k": 84
+},
+{
+"n": "Coronado outdoor wear",
+"r": "ropa",
+"a": "Ayacucho 95",
+"la": -34.608297,
+"lo": -58.394887,
+"w": "https://www.facebook.com/pg/coronadooutdoor/shop/?ref=page_internal",
+"s": "https://www.facebook.com/243837412352676",
+"k": 87
+},
+{
+"n": "Penelope Shoes",
+"r": "calzado",
+"a": "Galeria del Siglo, Av. Corrientes 2570 Loc 64",
+"la": -34.604853,
+"lo": -58.402945,
+"w": "",
+"s": "https://www.facebook.com/131548760198978",
+"k": 78
+},
+{
+"n": "Suedy Uniformes",
+"r": "ropa",
+"a": "Paraguay 2092",
+"la": -34.598658,
+"lo": -58.397076,
+"w": "http://www.suedyuniformes.com.ar/",
+"s": "https://www.facebook.com/101688854987073",
+"k": 79
+},
+{
+"n": "Casa Santino",
+"r": "importados",
+"a": "C1030AAD, Larrea 152",
+"la": -34.607979,
+"lo": -58.402049,
+"w": "",
+"s": "https://www.facebook.com/737179073093322",
+"k": 87
+},
+{
+"n": "Kaizen Bijoux",
+"r": "perfumeria",
+"a": "C. Pres. Jose E. Uriburu 365",
+"la": -34.605065,
+"lo": -58.398063,
+"w": "https://www.kaizenbijoux.com/",
+"s": "https://www.facebook.com/1554162584823935",
+"k": 80
+},
+{
+"n": "El Fortin del Once",
+"r": "libreria",
+"a": "Azcuénaga 214",
+"la": -34.607241,
+"lo": -58.400622,
+"w": "",
+"s": "https://www.facebook.com/129733790526153",
+"k": 93
+},
+{
+"n": "Mayorista Diverthia Ceramica Porcelana Calcos Bazar 2",
+"r": "importados",
+"a": "Avenida Corrientes 2470",
+"la": -34.604782,
+"lo": -58.401711,
+"w": "https://wa.me/541153884311",
+"s": "https://www.facebook.com/134705033261873",
+"k": 79
+},
+{
+"n": "Librería Aquilea",
+"r": "libreria",
+"a": "Av. Corrientes 2008",
+"la": -34.604663,
+"lo": -58.395553,
+"w": "https://linktr.ee/HernanLucas",
+"s": "https://www.facebook.com/213660938661543",
+"k": 98
+},
+{
+"n": "Librería Bar Restaurante Caras y Caretas",
+"r": "libreria",
+"a": "Junín 365",
+"la": -34.605144,
+"lo": -58.396658,
+"w": "https://libreriacarasycaretas.com/",
+"s": "https://www.facebook.com/106981804382769",
+"k": 96
+},
+{
+"n": "Import E.A.C. S.R.L.",
+"r": "jugueteria",
+"a": "C. Pres. Jose E. Uriburu 455",
+"la": -34.603793,
+"lo": -58.39824,
+"w": "http://www.importeac.com/",
+"s": "https://www.facebook.com/1610714429194269",
+"k": 85
+},
+{
+"n": "Jaimitex",
+"r": "telas",
+"a": "Azcuénaga 617",
+"la": -34.601965,
+"lo": -58.40074,
+"w": "",
+"s": "https://www.facebook.com/1454826831484348",
+"k": 84
+},
+{
+"n": "Libreria Todo Srl",
+"r": "jugueteria",
+"a": "Av Corrientes 2277 /79",
+"la": -34.604756,
+"lo": -58.39912,
+"w": "",
+"s": "https://www.facebook.com/1548828275388838",
+"k": 87
+},
+{
+"n": "Varonil Sastreria Hombre Nino",
+"r": "ropa",
+"a": "Av. Corrientes 2238",
+"la": -34.604672,
+"lo": -58.398723,
+"w": "http://varonilhombres.com.ar/",
+"s": "https://www.facebook.com/385018468629625",
+"k": 83
+},
+{
+"n": "Mar-Plast",
+"r": "jugueteria",
+"a": "Azcuénaga 334",
+"la": -34.60567,
+"lo": -58.40082,
+"w": "http://www.mar-plast.com",
+"s": "https://www.facebook.com/881379295348581",
+"k": 78
+},
+{
+"n": "Meridiano 75",
+"r": "perfumeria",
+"a": "Av. Callao 188",
+"la": -34.607029,
+"lo": -58.392184,
+"w": "https://www.meridiano75.com.ar/",
+"s": "https://www.facebook.com/1408630979350158",
+"k": 83
+},
+{
+"n": "Tu Textil Tucuman Textil",
+"r": "telas",
+"a": "Tucumán 2307",
+"la": -34.602173,
+"lo": -58.399941,
+"w": "http://tutextil.com.ar/",
+"s": "https://www.facebook.com/325853761199633",
+"k": 87
+},
+{
+"n": "Carestino",
+"r": "ropa",
+"a": "ABN, Av. Belgrano 2322",
+"la": -34.614403,
+"lo": -58.399544,
+"w": "http://www.carestino.com/",
+"s": "https://www.facebook.com/1171090409610464",
+"k": 84
+},
+{
+"n": "Twill & Denim",
+"r": "telas",
+"a": "Larrea 635",
+"la": -34.601696,
+"lo": -58.402199,
+"w": "http://www.twilldenim.com/",
+"s": "https://www.facebook.com/771878406518693",
+"k": 83
+},
+{
+"n": "Tomytex Mayorista Textil",
+"r": "telas",
+"a": "Azcuénaga 540",
+"la": -34.602958,
+"lo": -58.400944,
+"w": "https://www.instagram.com/tomytexsrl/",
+"s": "https://www.facebook.com/571460970019275",
+"k": 85
+},
+{
+"n": "Wigs CM",
+"r": "perfumeria",
+"a": "Tucumán 2125",
+"la": -34.602133,
+"lo": -58.397339,
+"w": "https://maps.app.goo.gl/J5uFUwJ6jAAhX2ms6",
+"s": "https://www.facebook.com/863155390445152",
+"k": 82
+},
+{
+"n": "Videcom",
+"r": "electronica",
+"a": "Riobamba 376",
+"la": -34.604844,
+"lo": -58.393691,
+"w": "http://www.facebook.com/videcom",
+"s": "https://www.facebook.com/118970934814252",
+"k": 84
+},
+{
+"n": "Cortinar",
+"r": "telas",
+"a": "Azcuénaga 476",
+"la": -34.603749,
+"lo": -58.400933,
+"w": "https://cortinados.com.ar/",
+"s": "https://www.facebook.com/105153354524568",
+"k": 86
+},
+{
+"n": "Suedy uniforms",
+"r": "ropa",
+"a": "Viamonte 2474",
+"la": -34.601126,
+"lo": -58.402001,
+"w": "http://www.suedyuniformes.com.ar/",
+"s": "https://www.facebook.com/101688854987073",
+"k": 80
+},
+{
+"n": "Bontey S.A.",
+"r": "perfumeria",
+"a": "Pasteur 119",
+"la": -34.608257,
+"lo": -58.399179,
+"w": "http://www.bontey.com.ar/",
+"s": "https://www.facebook.com/103017614882797",
+"k": 79
+},
+{
+"n": "Alma Show Textil",
+"r": "telas",
+"a": "Azcuénaga 525",
+"la": -34.603215,
+"lo": -58.400171,
+"w": "https://almashowtextil.taplink.ws/",
+"s": "https://www.facebook.com/1829585647078743",
+"k": 78
+},
+{
+"n": "Village Bijou",
+"r": "perfumeria",
+"a": "Pasteur 402",
+"la": -34.60438,
+"lo": -58.399554,
+"w": "http://www.villageaccesorios.com/",
+"s": "https://www.facebook.com/309753132782303",
+"k": 86
+},
+{
+"n": "Madreselva Tango Shoes",
+"r": "calzado",
+"a": "1, Av. Rivadavia 2031 piso 1",
+"la": -34.609303,
+"lo": -58.395386,
+"w": "http://www.madreselvazapatos.com.ar/",
+"s": "https://www.facebook.com/112314158830947",
+"k": 86
+},
+{
+"n": "Editorial Dunken",
+"r": "libreria",
+"a": "Ayacucho 357",
+"la": -34.605126,
+"lo": -58.395182,
+"w": "https://www.dunken.org/",
+"s": "https://www.facebook.com/258427580869715",
+"k": 99
+},
+{
+"n": "lencerianaturalnf",
+"r": "ropa",
+"a": "Av. Corrientes 2478",
+"la": -34.604831,
+"lo": -58.401443,
+"w": "https://wa.me/c/5491124045282",
+"s": "https://www.facebook.com/108166791769591",
+"k": 85
+},
+{
+"n": "Solylunaonline",
+"r": "jugueteria",
+"a": "Pasteur 326",
+"la": -34.605709,
+"lo": -58.39942,
+"w": "http://www.solylunaonline.com.ar/",
+"s": "https://www.facebook.com/105868968819580",
+"k": 86
+},
+{
+"n": "Aires Carolina",
+"r": "ropa",
+"a": "Av. Corrientes 2570, C1046AAQ",
+"la": -34.604919,
+"lo": -58.402859,
+"w": "",
+"s": "https://www.facebook.com/289985828473175",
+"k": 84
+},
+{
+"n": "Maicell",
+"r": "perfumeria",
+"a": "larrrea",
+"la": -34.60042,
+"lo": -58.40236,
+"w": "",
+"s": "https://www.facebook.com/100635808411093",
+"k": 85
+},
+{
+"n": "Borobo",
+"r": "telas",
+"a": "Larrea 584",
+"la": -34.602327,
+"lo": -58.402424,
+"w": "http://borobo.com.ar/",
+"s": "https://www.facebook.com/580662805458815",
+"k": 80
+},
+{
+"n": "Premium Cell",
+"r": "electronica",
+"a": "Larrea 28",
+"la": -34.609458,
+"lo": -58.402006,
+"w": "http://www.premiumcell.com.ar/",
+"s": "https://www.facebook.com/171008383268351",
+"k": 84
+},
+{
+"n": "Mariachi 2",
+"r": "perfumeria",
+"a": "Pasteur 558",
+"la": -34.602702,
+"lo": -58.39971,
+"w": "http://www.tiendamariachi.com/",
+"s": "https://www.facebook.com/534301700271688",
+"k": 85
+},
+{
+"n": "Kriptonitaonce",
+"r": "jugueteria",
+"a": "Azcuénaga 321",
+"la": -34.605842,
+"lo": -58.400681,
+"w": "",
+"s": "https://www.facebook.com/102898832554385",
+"k": 80
+},
+{
+"n": "Color Animal",
+"r": "ropa",
+"a": "Bartolomé Mitre 1930 Piso 2 27",
+"la": -34.608888,
+"lo": -58.39228,
+"w": "",
+"s": "https://www.facebook.com/148410248553482",
+"k": 83
+},
+{
+"n": "El Gran Quico",
+"r": "ropa",
+"a": "Larrea 377",
+"la": -34.605219,
+"lo": -58.402033,
+"w": "",
+"s": "https://www.facebook.com/151250438417897",
+"k": 87
+},
+{
+"n": "Tapicería Minuto",
+"r": "telas",
+"a": "Moreno 2000",
+"la": -34.612932,
+"lo": -58.394646,
+"w": "http://wwww.tapiceriaminuto.com.ar/",
+"s": "https://www.facebook.com/594388647284544",
+"k": 89
+},
+{
+"n": "Only Shoes",
+"r": "calzado",
+"a": "Av. Callao 408",
+"la": -34.604177,
+"lo": -58.392398,
+"w": "http://www.onlyshoes.com.ar/",
+"s": "https://www.facebook.com/105516042817577",
+"k": 84
+},
+{
+"n": "Libreria nuevos aires",
+"r": "libreria",
+"a": "Av. Corrientes 1851",
+"la": -34.604367,
+"lo": -58.393123,
+"w": "",
+"s": "https://www.facebook.com/641718239361604",
+"k": 87
+},
+{
+"n": "Sedería Becky",
+"r": "ropa",
+"a": "Azcuénaga 410",
+"la": -34.604411,
+"lo": -58.400906,
+"w": "http://www.becky.com.ar/",
+"s": "https://www.facebook.com/147133002114341",
+"k": 87
+},
+{
+"n": "Cotishop",
+"r": "cotillon",
+"a": "Lavalle 2248",
+"la": -34.603374,
+"lo": -58.398916,
+"w": "http://www.cotishop.com.ar/",
+"s": "https://www.facebook.com/139575156099934",
+"k": 79
+},
+{
+"n": "Didon Libros",
+"r": "libreria",
+"a": "Junín 82",
+"la": -34.608531,
+"lo": -58.396497,
+"w": "https://libreria-kirker.mercadoshops.com.ar/",
+"s": "https://www.facebook.com/144564825730067",
+"k": 89
+},
+{
+"n": "Ti Textil Iberá S.A.",
+"r": "telas",
+"a": "Lavalle 2486",
+"la": -34.603484,
+"lo": -58.40192,
+"w": "http://www.textilibera.com.ar/",
+"s": "https://www.facebook.com/565995063258011",
+"k": 87
+},
+{
+"n": "Librería Thesauros",
+"r": "libreria",
+"a": "Ayacucho 373",
+"la": -34.604862,
+"lo": -58.395166,
+"w": "http://libreriathesauros.com/",
+"s": "https://www.facebook.com/101578738056071",
+"k": 83
+},
+{
+"n": "Claudia Rubinsztein",
+"r": "ropa",
+"a": "Paso 528",
+"la": -34.60193,
+"lo": -58.402988,
+"w": "",
+"s": "https://www.facebook.com/369080070100861",
+"k": 92
+},
+{
+"n": "Librería Marista",
+"r": "libreria",
+"a": "Avenida Callao 226",
+"la": -34.606455,
+"lo": -58.392211,
+"w": "http://www.libreriamarista.com.ar/",
+"s": "https://www.facebook.com/327735960669504",
+"k": 98
+},
+{
+"n": "La Crujia",
+"r": "libreria",
+"a": "Viamonte 1984",
+"la": -34.601038,
+"lo": -58.395225,
+"w": "http://www.lacrujia.com.ar/",
+"s": "https://www.facebook.com/163701244191668",
+"k": 87
+},
+{
+"n": "Terecell",
+"r": "electronica",
+"a": "Azcuénaga 238",
+"la": -34.606879,
+"lo": -58.400735,
+"w": "",
+"s": "https://www.facebook.com/930363620331852",
+"k": 83
+},
+{
+"n": "MediBev Lenceria Mayorista",
+"r": "ropa",
+"a": "Sarmiento 2569",
+"la": -34.606301,
+"lo": -58.40302,
+"w": "",
+"s": "https://www.facebook.com/343770416861189",
+"k": 86
+},
+{
+"n": "TODOCELUREPUESTOS Once",
+"r": "electronica",
+"a": "Tte. Gral. Juan Domingo Perón 2450 Loc 51BIS",
+"la": -34.607511,
+"lo": -58.401389,
+"w": "http://todocelurepuestos.taplink.bio/",
+"s": "https://www.facebook.com/1159781994201460",
+"k": 79
+},
+{
+"n": "Sederia Kreal",
+"r": "telas",
+"a": "Azcuénaga 412",
+"la": -34.604385,
+"lo": -58.400906,
+"w": "http://sederiakreal.blogspot.com/",
+"s": "https://www.facebook.com/460913224093362",
+"k": 85
+},
+{
+"n": "Victor Saigua",
+"r": "ropa",
+"a": "Azcuénaga 571",
+"la": -34.602649,
+"lo": -58.400853,
+"w": "",
+"s": "https://www.facebook.com/100600365474040",
+"k": 85
+},
+{
+"n": "Casa Dieguito",
+"r": "ropa",
+"a": "Sarmiento 2578",
+"la": -34.606438,
+"lo": -58.403218,
+"w": "http://www.casadieguito.com.ar/",
+"s": "https://www.facebook.com/362291870530513",
+"k": 83
+},
+{
+"n": "Montagne Outdoors",
+"r": "ropa",
+"a": "Av. Corrientes 2582 Loc 23",
+"la": -34.604786,
+"lo": -58.403299,
+"w": "http://www.montagne.com.ar/",
+"s": "https://www.facebook.com/245487319197138",
+"k": 87
+},
+{
+"n": "Mimi Pinzon",
+"r": "ropa",
+"a": "Av. Rivadavia 2031 1 piso 1",
+"la": -34.609299,
+"lo": -58.395386,
+"w": "http://www.mimipinzon.com.ar/",
+"s": "https://www.facebook.com/124268877628447",
+"k": 97
+},
+{
+"n": "Rising SRL",
+"r": "perfumeria",
+"a": "Larrea 350",
+"la": -34.605603,
+"lo": -58.402371,
+"w": "https://www.mayoristarising.com.ar/",
+"s": "https://www.facebook.com/440128446438035",
+"k": 79
+},
+{
+"n": "Zivals",
+"r": "libreria",
+"a": "Esquina Corrientes, Av. Callao 395",
+"la": -34.604605,
+"lo": -58.392136,
+"w": "http://www.zivals.com.ar/",
+"s": "https://www.facebook.com/664438380244967",
+"k": 99
+},
+{
+"n": "Libreria Larrea",
+"r": "libreria",
+"a": "Larrea 59",
+"la": -34.60925,
+"lo": -58.40184,
+"w": "",
+"s": "https://www.facebook.com/112227950628845",
+"k": 90
+},
+{
+"n": "El faraón del sahumerio",
+"r": "importados",
+"a": "Av. Corrientes 2224",
+"la": -34.604632,
+"lo": -58.398594,
+"w": "https://www.instagram.com/faraondelsahumerio.2224/?hl=es-la",
+"s": "https://www.facebook.com/2316646265233585",
+"k": 80
+},
+{
+"n": "Mr. Shop",
+"r": "compu",
+"a": "C1025ABH, Riobamba 350",
+"la": -34.605162,
+"lo": -58.393831,
+"w": "http://www.mr-shops.com.ar/",
+"s": "https://www.facebook.com/148414431894681",
+"k": 86
+},
+{
+"n": "Foreva Jugueteria y Regaleria",
+"r": "jugueteria",
+"a": "Avenida Corrientes 2343",
+"la": -34.60457,
+"lo": -58.40015,
+"w": "",
+"s": "https://www.facebook.com/546936548737971",
+"k": 84
+},
+{
+"n": "Telas Group",
+"r": "telas",
+"a": "Azcuenaga 567",
+"la": -34.60272,
+"lo": -58.400831,
+"w": "https://www.telas-por-metro.com.ar/",
+"s": "",
+"k": 85
+},
+{
+"n": "Hasofrim Judaica Paso",
+"r": "libreria",
+"a": "Paso 757",
+"la": -34.599819,
+"lo": -58.403208,
+"w": "http://www.hasofrim.com",
+"s": "https://www.facebook.com/198861694323772",
+"k": 99
+},
+{
+"n": "Librerias Levalle",
+"r": "libreria",
+"a": "Av. Córdoba 1873",
+"la": -34.599581,
+"lo": -58.393884,
+"w": "http://www.libreriaslevalle.com/",
+"s": "https://www.facebook.com/531549413545206",
+"k": 98
+},
+{
+"n": "Nisha Cell",
+"r": "electronica",
+"a": "Tte. Gral. Juan Domingo Perón 2416",
+"la": -34.607502,
+"lo": -58.401453,
+"w": "",
+"s": "https://www.facebook.com/210636689478815",
+"k": 79
+},
+{
+"n": "De Cai srl",
+"r": "bazar",
+"a": "Azcuénaga 457",
+"la": -34.603974,
+"lo": -58.400649,
+"w": "",
+"s": "https://www.facebook.com/269024259865499",
+"k": 88
+},
+{
+"n": "Cei Originals",
+"r": "calzado",
+"a": "Av. Callao 699",
+"la": -34.60091,
+"lo": -58.392661,
+"w": "http://www.calzadoscei.com.ar/",
+"s": "https://www.facebook.com/186416234731074",
+"k": 80
+},
+{
+"n": "Brillo Bs As",
+"r": "ropa",
+"a": "Galería Vía del Sol, Av. Corrientes 2582 Loc 18",
+"la": -34.604795,
+"lo": -58.403197,
+"w": "",
+"s": "https://www.facebook.com/1522559517987050",
+"k": 81
+},
+{
+"n": "Libreria Aquilanti",
+"r": "libreria",
+"a": "Rincón 79",
+"la": -34.610261,
+"lo": -58.396304,
+"w": "http://www.aquilanti.com.ar/",
+"s": "https://www.facebook.com/1613016535627153",
+"k": 95
+},
+{
+"n": "La Casa de los Perfumes",
+"r": "perfumeria",
+"a": "C. Bartolomé Mitre 2399",
+"la": -34.608469,
+"lo": -58.400418,
+"w": "https://www.instagram.com/lacasadelosperfumes11/",
+"s": "https://www.facebook.com/620319414759310",
+"k": 85
+},
+{
+"n": "El Emporio de las Sabanas",
+"r": "telas",
+"a": "Lavalle 2474",
+"la": -34.603524,
+"lo": -58.401818,
+"w": "http://www.elemporiosabanas.com.ar/",
+"s": "https://www.facebook.com/138715669495891",
+"k": 84
+},
+{
+"n": "Libros del Camino",
+"r": "libreria",
+"a": "Junín 314",
+"la": -34.605749,
+"lo": -58.396663,
+"w": "http://www.librosdelcamino.com",
+"s": "https://www.facebook.com/921253441334158",
+"k": 95
+},
+{
+"n": "Almacén de Armado",
+"r": "perfumeria",
+"a": "Av. Corrientes 2201",
+"la": -34.604482,
+"lo": -58.398321,
+"w": "https://www.instagram.com/almacen_de_armado/",
+"s": "https://www.facebook.com/598161936943824",
+"k": 87
+},
+{
+"n": "MundoElectronico - Accesorios - Servicio Técnico de Celulares y Tablets",
+"r": "electronica",
+"a": "Moreno 1878",
+"la": -34.612831,
+"lo": -58.392908,
+"w": "https://wa.me/message/AJH64OLKWWJMP1",
+"s": "https://www.facebook.com/317766874928725",
+"k": 94
+},
+{
+"n": "Textil CCE",
+"r": "telas",
+"a": "Azcuénaga 650",
+"la": -34.601691,
+"lo": -58.401089,
+"w": "http://linktr.ee/textil_cce",
+"s": "https://www.facebook.com/113140011496919",
+"k": 82
+},
+{
+"n": "Baru Indumentaria",
+"r": "ropa",
+"a": "Galería del Siglo, Av. Corrientes 2570 Loc 72",
+"la": -34.604906,
+"lo": -58.402939,
+"w": "",
+"s": "https://www.facebook.com/454974101282749",
+"k": 84
+},
+{
+"n": "Uva Company",
+"r": "importados",
+"a": "Pasteur 443",
+"la": -34.603987,
+"lo": -58.399463,
+"w": "http://www.marroquineriauva.com.ar/",
+"s": "https://www.facebook.com/1498960993492200",
+"k": 81
+},
+{
+"n": "Tricot Corrientes",
+"r": "ropa",
+"a": "Avenida Corrientes 2385",
+"la": -34.604367,
+"lo": -58.400525,
+"w": "",
+"s": "https://www.facebook.com/354269571271953",
+"k": 86
+}
+]
