@@ -205,7 +205,7 @@ footer a{color:var(--yel)}
  #print header{border-bottom:2pt solid #000;margin-bottom:6pt}
  #print h1{font:400 22pt/1.05 Anton,Impact,sans-serif;margin:0}
  #print header p,#print .pinfo{margin:3pt 0;font-size:9pt}
- .pmap .st{fill:#fff}.pmap .bk{fill:#e2e2e2}.pmap .plaza{fill:#c4c4c4}.pmap .tree{fill:#9a9a9a}.pmap .stn{fill:#555}
+ .pmap .st{fill:#fff}.pmap .bk{fill:#e2e2e2}.pmap .av{stroke:#fff}.pmap .bld{fill:#cfcfcf}.pmap .lb{font:800 12px Archivo,Arial,sans-serif;fill:#333;letter-spacing:.08em}.pmap .cr{font:600 10px Archivo,Arial,sans-serif;fill:#666}.pmap .plaza{fill:#c4c4c4}.pmap .tree{fill:#9a9a9a}.pmap .stn{fill:#555}
  .pmap .rail{stroke:#666;stroke-width:3;stroke-dasharray:2 6}
  .pmap .stt{font:400 15px Anton,Impact,sans-serif;fill:#fff;letter-spacing:.06em}
  .pmap .lm{font:400 19px Anton,Impact,sans-serif;fill:#222;letter-spacing:.08em}
@@ -248,6 +248,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const RK={
  perfumeria:'perfumeria perfumes perfume cosmetica maquillaje belleza bijou bijouterie aros collares pulseras',
+ sublima:'sublimacion sublimar estampado estampar estampadora dtf remeras lisas personalizado',
  packaging:'packaging embalaje envoltorio cajas bolsas bolsa caja carton papel film burbujas emprendedores',
  marroquineria:'marroquineria carteras cartera bolsos bolso mochilas mochila valijas valija billeteras viaje',
  compu:'computacion informatica tecnologia gamer',
@@ -269,6 +270,7 @@ B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig,RK[b.r]||''].join(' ')))
 const $=id=>document.getElementById(id);
 const IC={
  perfumeria:'<path d="M9 2h6v3h-1.5v2.1A6 6 0 0 1 18 13v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-6a6 6 0 0 1 4.5-5.9V5H9Z"/>',
+ sublima:'<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3Z"/>',
  packaging:'<path d="M12 2 21 6.5v11L12 22l-9-4.5v-11Z" opacity=".9"/><path d="M3 6.5 12 11l9-4.5M12 11v11M7.5 4.2l9 4.6" stroke="var(--ic,#000)" stroke-width="1.4" fill="none" opacity=".45"/>',
  marroquineria:'<path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8h3.2l1.3 13H4L5.3 8Zm2 0h3V6.5a1.5 1.5 0 0 0-3 0Z"/>',
  compu:'<path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 3.6a2.4 2.4 0 0 1-4 1.2L15 16H9l-2.1 1.8a2.4 2.4 0 0 1-4-1.2L2.1 13A5 5 0 0 1 7 7Zm0 3v1.5H5.5V13H7v1.5h1.5V13H10v-1.5H8.5V10Z"/><circle cx="16" cy="11" r="1.1" fill="var(--ic,#000)"/><circle cx="18" cy="13" r="1.1" fill="var(--ic,#000)"/>',

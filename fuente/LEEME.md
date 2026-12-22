@@ -38,3 +38,7 @@ Una tarea programada revisa la guía una vez por mes. Para cada negocio:
 - Actualiza los horarios y teléfonos que cambiaron.
 
 Al terminar actualiza la fecha de «Datos revisados» en `template.html`, rearma la app, sube el caché, publica en GitHub y deja un informe de lo que cambió.
+
+## Plano del artefacto
+
+El plano dibujado (`basemap.js`) se genera con `python3 plano.py` (necesita `shapely`) a partir de `calles_once.json`, un recorte del callejero oficial del Gobierno de la Ciudad (Buenos Aires Data, «Calles», licencia CC BY 2.5 Argentina). Para cambiar lugares de referencia, estaciones o el encuadre, editá `plano.py` y volvé a correrlo antes de `build.py`.

@@ -12,11 +12,14 @@ svg_css = """#map{display:block;width:100%;height:min(72vh,640px,112vw);backgrou
 #map:active{cursor:grabbing}
 #map .st{fill:light-dark(#d9d2c0,#2a2620)}
 #map .bk{fill:light-dark(#fbf8f1,#3a352b)}
+#map .av{stroke:light-dark(#cfc6b0,#24211b)}#map .bld{fill:light-dark(#e6dcc6,#4a4336)}
+#map .lb{font:800 12px Archivo,sans-serif;fill:light-dark(#6b5f45,#d8ccb0);letter-spacing:.08em}
+#map .cr{font:600 10px Archivo,sans-serif;fill:light-dark(#8a8170,#9a917e)}
 #map .plaza{fill:light-dark(#b9d89a,#2f4a26)}#map .tree{fill:light-dark(#8fbf6a,#3f6332)}
 #map .stn{fill:#4a4a4a}#map .rail{stroke:#8a8a8a;stroke-width:3;stroke-dasharray:2 6}
 #map .stt{font:400 15px Anton,Impact,sans-serif;fill:#ffd400;letter-spacing:.06em}
 #map .lm{font:400 19px Anton,Impact,sans-serif;fill:light-dark(#2f5a1d,#cfe8b8);letter-spacing:.08em}
-#map .sn{font:700 11px Archivo,sans-serif;fill:light-dark(#7a7262,#b3aa94);letter-spacing:.02em}
+#map .sn{font:700 11px Archivo,sans-serif;fill:light-dark(#7a7262,#b3aa94);letter-spacing:.02em;paint-order:stroke;stroke:light-dark(#fbf8f1,#2a2620);stroke-width:3px;stroke-linejoin:round}
 #map .sn.av{font:800 14px Archivo,sans-serif;fill:light-dark(#3b372e,#e9e2cf);text-transform:uppercase;letter-spacing:.06em}
 #map .sl{font:800 13px Archivo,sans-serif}
 #map .rn{font:800 13px Archivo,sans-serif;fill:light-dark(#111,#f3efe4);paint-order:stroke;stroke:light-dark(#fbf8f1,#2a2620);stroke-width:4px;stroke-linejoin:round}
