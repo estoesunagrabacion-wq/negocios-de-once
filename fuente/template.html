@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negocios de Once</title>
+%%META%%
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+%%MAPHEAD%%
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#15130f);--paper:light-dark(#fff,#211e18);--ink:light-dark(#111,#f3efe4);--mute:light-dark(#5a554b,#aaa391);--line:light-dark(#111,#e9e2cf);--yel:#ffd400;--red:#e3261c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrapw{max-width:1240px;margin:0 auto;padding:0 16px}
+.sign{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--yel);color:#111;border-bottom:6px solid #111}
+header .wrapw{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:16px}
+h1{font-size:clamp(44px,11vw,92px);line-height:.92;margin:0}
+.tag{display:inline-block;background:var(--red);color:#fff;font:800 13px Archivo,sans-serif;padding:4px 10px;transform:rotate(-2deg);margin-bottom:6px;border:2px solid #111}
+.stats{display:flex;gap:18px;font-weight:800;font-size:15px}
+.stats b{display:block;font:400 34px/1 Anton,sans-serif}
+.strip{background:#111;color:var(--yel);font:800 14px Archivo,sans-serif;padding:7px 0;overflow:hidden;white-space:nowrap}
+.strip span{padding:0 14px}
+</style>
+<header><div class="wrapw">
+<div><span class="tag">Guía de comercios · Balvanera</span><h1 class="sign">Negocios de Once</h1></div>
+<div class="stats" id="stats"></div>
+</div></header>
+<div class="strip" aria-hidden="true"><div class="wrapw" id="strip"></div></div>
+
+<style>
+.tools{padding:18px 0 4px;display:grid;gap:12px}
+.search{display:flex;align-items:center;background:var(--paper);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.search svg{flex:none;margin:0 6px 0 12px}
+#q{flex:1;border:0;background:transparent;color:var(--ink);font:600 17px Archivo,sans-serif;padding:12px 10px;min-height:52px;outline:none}
+#qx{border:0;background:none;color:var(--ink);font:800 22px Archivo;min-width:48px;min-height:48px;cursor:pointer;display:none}
+.search:focus-within{outline:3px solid var(--red);outline-offset:2px}
+#rubros{display:flex;gap:10px;overflow-x:auto;padding:4px 6px 10px 2px;scrollbar-width:thin}
+#rubros button{flex:none;font:400 19px/1 Anton,sans-serif;letter-spacing:.02em;color:#fff;background:var(--c);border:3px solid #111;box-shadow:4px 4px 0 #111;padding:11px 14px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:8px}
+#rubros button small{font:800 12px Archivo,sans-serif;background:#111;color:#fff;padding:2px 6px}
+#rubros button[aria-pressed=true]{transform:translate(3px,3px);box-shadow:1px 1px 0 #111;outline:3px solid var(--yel);outline-offset:-7px}
+#rubros button:focus-visible,#mods button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#mods{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#mods span{font-weight:800;font-size:14px;margin-right:4px}
+#mods button{font:800 14px Archivo,sans-serif;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer}
+#mods button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#mods button small{font-weight:800;color:var(--mute);margin-left:4px}#mods button[aria-pressed=true] small{color:inherit}
+.plegend{font:600 13px Archivo,sans-serif;font-style:normal;color:var(--mute);flex-basis:100%}
+@media(max-width:700px){.plegend{flex-basis:auto;white-space:normal;min-width:260px}}
+.price{display:flex;gap:12px;align-items:center;border:3px solid var(--line);padding:8px 12px;margin:10px 0;background:var(--bg)}
+.price b{font:400 30px/1 Anton,sans-serif;color:var(--c)}
+.price span{font-size:14px;font-weight:600}.price i{font-weight:500;color:var(--mute)}
+#flt,#quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:700px){#mods,#flt{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}#mods>*,#flt>*{flex:none}#mods span,#flt span{font-size:13px}}
+#flt span{font-weight:800;font-size:14px;margin-right:4px}
+#flt button{font:800 14px Archivo,sans-serif;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#flt button small{font-weight:800;color:var(--mute)}
+#flt button[aria-pressed=true]{background:#1f7a3a;color:#fff;border-color:#111}#flt button[aria-pressed=true] small{color:#d9f2df}
+#quick button{font:400 19px/1 Anton,sans-serif;letter-spacing:.02em;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:10px 14px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff}
+#quick #bme{background:#fff;color:#111}
+#quick button small{font:800 12px Archivo,sans-serif;background:#ffd400;color:#111;padding:2px 6px}
+#quick button[aria-pressed=true]{background:var(--yel);color:#111;transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+#flt button:focus-visible,#quick button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:#9a9a9a;border:1.5px solid #111}
+.dot.open{background:#22a447}.dot.soon{background:#f2a900}.dot.closed{background:#d93025}.dot.nd{background:#bbb}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1200;background:#111;color:#fff;font:800 15px Archivo,sans-serif;padding:12px 16px;border:3px solid var(--yel);max-width:min(92vw,480px);box-shadow:4px 4px 0 var(--yel)}
+
+</style>
+<main class="wrapw">
+<div class="tools">
+<label class="search" for="q"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Buscar por nombre, calle o producto: «ollas», «Pasteur», «resmas»…" autocomplete="off"><button id="qx" type="button" aria-label="Borrar búsqueda">×</button></label>
+<nav id="rubros" aria-label="Rubros"></nav>
+<div id="mods" role="group" aria-label="Tipo de venta"></div>
+<div id="flt" role="group" aria-label="Filtros"></div>
+<div id="quick" role="group" aria-label="Mi lista y ubicación"></div>
+<div id="more" role="group" aria-label="Guías"><button id="bcal">Calles especializadas</button><button id="brec">Recorridos armados</button><button id="bgal">Galerías por dentro</button><button id="bguia">Cómo ir a Once</button><button id="bprint">Imprimir</button></div>
+</div>
+
+<style>
+.board{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:8px}
+@media(min-width:960px){.board{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}#card{position:sticky;top:12px}}
+#mapbox{border:4px solid var(--line);box-shadow:6px 6px 0 var(--line);background:var(--paper);position:relative;overflow:hidden}
+%%MAPCSS%%
+.note{font-size:13px;color:var(--mute);margin:10px 2px 0}
+#card{background:var(--paper);border:4px solid var(--line);box-shadow:6px 6px 0 var(--line)}
+#card .top{background:var(--c,#111);color:#fff;padding:14px 16px 12px;border-bottom:4px solid var(--line)}
+#card .kind{font:800 12px Archivo,sans-serif;background:#111;color:#fff;padding:3px 7px;display:inline-flex;align-items:center;gap:5px;margin-bottom:6px}
+#card h2{font:400 clamp(28px,5vw,38px)/1.02 Anton,sans-serif;margin:0}
+#card .addr{font-weight:800;margin-top:6px;font-size:15px}
+#card .body{padding:14px 16px 16px}
+#card .sell{display:inline-block;font-weight:800;font-size:13px;border:2px solid var(--line);padding:3px 8px;margin-bottom:10px}
+#card .sell.mayor{background:var(--yel);color:#111}
+#card p.x{margin:0 0 12px;font-size:16px}
+#card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 14px;font-size:15px}
+#card dt{font-weight:800}
+#card dd{margin:0;overflow-wrap:anywhere}
+#card .acts{display:flex;flex-wrap:wrap;gap:8px}
+#card .acts a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;font-weight:800;font-size:15px;text-decoration:none;border:3px solid #111;box-shadow:3px 3px 0 #111;color:#111;background:#fff}
+#card .acts a.wa{background:#25d366}
+#card .acts a.ig{background:#f6c1d9}
+#card .acts a.gm{background:var(--yel)}
+#card .acts a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#card .now{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;margin-bottom:10px}
+#card .now.open{color:light-dark(#176b31,#6fdc8c)}#card .now.soon{color:light-dark(#8a5a00,#f2c14e)}#card .now.closed{color:light-dark(#b3261e,#ff8a80)}
+#card .note2{background:light-dark(#fff4c2,#3a3220);border-left:5px solid var(--yel);padding:6px 10px;font-weight:700;font-size:14px;margin-bottom:10px}
+#card .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tg{display:inline-block;font-size:12.5px;font-weight:700;border:2px solid var(--line);padding:2px 8px;background:var(--paper)}
+.tg.ok{background:light-dark(#e3f5e8,#1d3a25)}.tg.warn{background:light-dark(#fde7e4,#3d211e)}
+#card .dud{background:light-dark(#fde7e4,#3d211e);border:2px solid #d93025;padding:8px 10px;font-size:14.5px;margin-bottom:12px}
+#card .acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#card .acts2 button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;font:800 15px Archivo,sans-serif;border:3px solid #111;box-shadow:3px 3px 0 #111;color:#111;background:#fff;cursor:pointer}
+#card .acts2 button[aria-pressed=true]{background:var(--yel)}
+#card .acts2 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#card .ver{font-size:13px;color:var(--mute);margin:14px 0 0}
+#card .ver a{color:inherit;font-weight:800}
+#card.empty{padding:22px 18px}
+#card.empty h2{font:400 30px/1.05 Anton,sans-serif;margin:0 0 6px}
+</style>
+<div class="board">
+<div><div id="mapbox">%%MAPEL%%</div><p class="note" id="mapnote">%%MAPNOTE%%</p></div>
+<section id="card" aria-live="polite"></section>
+</div>
+
+<style>
+.listhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 10px;border-bottom:4px solid var(--line);padding-bottom:6px}
+.listhead h2{font:400 32px/1 Anton,sans-serif;margin:0}
+.listhead span{font-weight:800;color:var(--mute)}
+#list{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+#list .it{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr);width:100%;height:100%;background:var(--paper);border:3px solid var(--line);cursor:pointer;min-height:64px}
+#list .it i{background:var(--c);display:flex;align-items:flex-start;justify-content:center;padding-top:12px}
+#list .it div{padding:10px 12px}
+#list b{display:block;font:400 21px/1.1 Anton,sans-serif;letter-spacing:.01em}
+#list .a{display:block;font-size:14px;color:var(--mute);font-weight:600}
+#list .m{display:inline-block;font-size:12px;font-weight:800;margin-top:4px}
+#list .s{display:inline-flex;gap:6px;margin-left:6px;font-size:12px;font-weight:800;color:var(--mute)}
+#list .it[aria-current=true]{outline:4px solid var(--red);outline-offset:-4px}
+#list .it:focus-visible{outline:4px solid var(--red)}
+#list li{position:relative}
+#list .it{padding-right:52px}
+#list .fav{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#list .fav:focus-visible{outline:3px solid var(--red)}
+#list i em{font:400 22px/1 Anton,sans-serif;font-style:normal;color:#fff}
+#list .st{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-top:4px}
+#list .st.open{color:light-dark(#176b31,#6fdc8c)}#list .st.soon{color:light-dark(#8a5a00,#f2c14e)}#list .st.closed{color:light-dark(#b3261e,#ff8a80)}
+#list .tg{font-size:11.5px;padding:1px 6px;margin:4px 0 0 6px;border-width:1.5px}
+#favbar{border:3px solid var(--line);background:var(--paper);padding:12px 14px;margin:0 0 12px;box-shadow:4px 4px 0 var(--line)}
+#favbar p{margin:0 0 10px;font-weight:600}
+#favbar .row{display:flex;flex-wrap:wrap;gap:8px}
+#favbar button{min-height:44px;padding:0 13px;font:800 15px Archivo,sans-serif;border:3px solid #111;box-shadow:3px 3px 0 #111;background:#fff;color:#111;cursor:pointer}
+#favbar button.wa{background:#25d366}
+.none{padding:18px;border:3px dashed var(--line);font-weight:800}
+footer{border-top:6px solid #111;background:#111;color:#ddd;font-size:13px;padding:16px 0 26px}
+footer a{color:var(--yel)}
+
+
+#calbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:3px solid var(--line);background:var(--yel);color:#111;padding:8px 12px;margin:8px 0}
+#calbar p{margin:0;font-size:14px;font-weight:600;flex:1 1 260px}#calbar b{font:400 20px Anton,sans-serif;letter-spacing:.02em;margin-right:4px}
+#calbar button{font:800 14px Archivo,sans-serif;border:3px solid #111;background:#fff;color:#111;padding:6px 12px;min-height:42px;cursor:pointer}
+.gal.calle{border-left:10px solid var(--c)}.gal .chips li svg{vertical-align:-2px}
+.gal ol.tips{padding-left:22px}
+#more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#more button{font:800 15px Archivo,sans-serif;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#more button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#extra{margin:28px 0 10px;display:grid;gap:16px}
+#extra details{border:4px solid var(--line);background:var(--paper);box-shadow:6px 6px 0 var(--line)}
+#extra summary{font:400 clamp(24px,4vw,34px)/1.1 Anton,sans-serif;letter-spacing:.01em;padding:14px 16px;cursor:pointer;background:#111;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#extra summary::-webkit-details-marker{display:none}
+#extra summary::after{content:'+';font-size:1.1em}#extra details[open] summary::after{content:'−'}
+#extra summary small{font:700 14px Archivo,sans-serif;color:#ddd;display:block;margin-top:4px;letter-spacing:0}
+#extra .in{padding:14px 16px 18px}
+#extra .lead{font-weight:600;margin:0 0 14px;max-width:70ch}#extra .small{font-size:13px;color:var(--mute);font-weight:500}
+.galgrid,.guiagrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gal,.gcard{border:3px solid var(--line);padding:12px 14px;background:var(--bg)}
+.gal h3,.gcard h3{font:400 24px/1.1 Anton,sans-serif;margin:0 0 4px;letter-spacing:.01em}
+.gal .ga{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 10px}
+.gal p{margin:8px 0 4px}
+.gal .chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.gal .chips li{border:2px solid var(--line);padding:2px 8px;font-size:13.5px;font-weight:700;background:var(--paper)}
+.gal .tips,.gcard ul{margin:4px 0 0;padding-left:20px}.gal .tips li,.gcard li{margin:5px 0}
+.gal .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gal .acts button,.gal .acts a{font:800 14px Archivo,sans-serif;border:3px solid #111;box-shadow:3px 3px 0 #111;background:var(--yel);color:#111;padding:8px 12px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.gal .acts a{background:#fff}
+#pdlg{border:4px solid var(--line);background:var(--paper);box-shadow:6px 6px 0 var(--line);padding:16px}
+#pdlg h3{font:400 28px/1.1 Anton,sans-serif;margin:0 0 10px}
+#pdlg fieldset{border:2px solid var(--line);margin:0 0 12px;padding:10px 12px}#pdlg legend{font-weight:800;padding:0 6px}
+#pdlg label{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:600}
+#pdlg input{width:20px;height:20px;accent-color:#111}
+#pdlg .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#pdlg button{font:800 16px Archivo,sans-serif;border:3px solid #111;box-shadow:3px 3px 0 #111;background:#fff;color:#111;padding:0 16px;min-height:46px;cursor:pointer}
+#pdlg button.go{background:#111;color:#fff}
+#print{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff!important;color:#000!important}
+ body>*:not(#print){display:none!important}
+ #print{display:block;font:9.5pt/1.3 Archivo,Arial,sans-serif;color:#000}
+ #print header{border-bottom:2pt solid #000;margin-bottom:6pt}
+ #print h1{font:400 22pt/1.05 Anton,Impact,sans-serif;margin:0}
+ #print header p,#print .pinfo{margin:3pt 0;font-size:9pt}
+ .pmap .st{fill:#fff}.pmap .bk{fill:#e2e2e2}.pmap .plaza{fill:#c4c4c4}.pmap .tree{fill:#9a9a9a}.pmap .stn{fill:#555}
+ .pmap .rail{stroke:#666;stroke-width:3;stroke-dasharray:2 6}
+ .pmap .stt{font:400 15px Anton,Impact,sans-serif;fill:#fff;letter-spacing:.06em}
+ .pmap .lm{font:400 19px Anton,Impact,sans-serif;fill:#222;letter-spacing:.08em}
+ .pmap .sn{font:700 11px Archivo,Arial,sans-serif;fill:#555}.pmap .sn.av{font:800 14px Archivo,Arial,sans-serif;fill:#000;text-transform:uppercase;letter-spacing:.06em}
+ .pmap .sl{font:800 13px Archivo,Arial,sans-serif}
+ .pmap .rn{font:800 13px Archivo,Arial,sans-serif;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:4px}
+ #print .pmap{display:block;width:100%;max-height:150mm;border:1pt solid #000;margin:6pt 0 8pt;filter:grayscale(1) contrast(1.15);break-inside:avoid}
+ #print h2{font:400 14pt Anton,Impact,sans-serif;margin:10pt 0 3pt;border-bottom:1pt solid #000;break-after:avoid}
+ #print table{width:100%;border-collapse:collapse}
+ #print th{text-align:left;font-size:8pt;border-bottom:1pt solid #000;padding:2pt 3pt}
+ #print td{border-bottom:.5pt solid #999;padding:3pt;vertical-align:top}
+ #print tr{break-inside:avoid}
+ #print td.n{font:800 11pt Archivo,Arial,sans-serif;width:18pt;text-align:center}
+ #print .r{font-size:8pt}
+ #print footer{margin-top:8pt;font-size:8pt;border-top:1pt solid #000;padding-top:3pt;background:none;color:#000}
+}
+</style>
+<div class="listhead"><h2 id="listh"></h2><span id="listn"></span></div>
+<div id="favbar" hidden></div>
+<div id="calbar" hidden></div>
+<ul id="list"></ul>
+<section id="extra" aria-label="Guías">
+<details id="calles"><summary><span>Calles especializadas<small>Qué se vende en cada calle de Once</small></span></summary><div class="in" id="calbody"></div></details>
+<details id="recos"><summary><span>Recorridos armados<small>Listas listas para salir de compras</small></span></summary><div class="in" id="recbody"></div></details>
+<details id="gal"><summary><span>Galerías por dentro<small>Qué hay en cada una y cómo se compra</small></span></summary><div class="in" id="galbody"></div></details>
+<details id="guia"><summary><span>Cómo ir a Once<small>Llegar, estacionar, comer, baños y consejos</small></span></summary><div class="in" id="guiabody"></div></details>
+<div id="pdlg" hidden><h3>Imprimir en blanco y negro</h3><div id="pbody"></div></div>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+<footer><div class="wrapw">Datos reunidos en diciembre de 2026 a partir de Google Maps, las webs y redes de cada negocio y directorios comerciales. Horarios, teléfonos y mínimos de compra cambian seguido: confirmá antes de ir. %%FOOT%%</div></footer>
+<div id="print"></div>
+
+%%MAPLIB%%
+<script>
+{
+%%DATA%%
+B.forEach((b,i)=>b.id=i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const RK={
+ perfumeria:'perfumeria perfumes perfume cosmetica maquillaje belleza bijou bijouterie aros collares pulseras',
+ packaging:'packaging embalaje envoltorio cajas bolsas bolsa caja carton papel film burbujas emprendedores',
+ marroquineria:'marroquineria carteras cartera bolsos bolso mochilas mochila valijas valija billeteras viaje',
+ compu:'computacion informatica tecnologia gamer',
+ comer:'comer comida restaurante restaurantes almuerzo almorzar cena gastronomia',
+ camping:'carpas bolsas de dormir mochilas linternas faroles pesca cañas reeles anzuelos señuelos conservadoras aislantes outdoor',
+ electronica:'componentes cables cargadores auriculares parlantes pilas baterias celulares fundas accesorios controles remotos repuestos tecnologia',
+ bazar:'ollas sartenes vajilla platos vasos tazas cubiertos termos mates cocina reposteria limpieza organizadores regaleria',
+ ferreteria:'herramientas tornillos bulones taladros pinzas destornilladores llaves electricidad pintura cerrajeria',
+ ropa:'remeras pantalones jeans camperas vestidos lenceria ropa interior medias calzas ropa de chicos',
+ jugueteria:'juguetes muñecas autitos peluches juegos de mesa pelotas didacticos regalos',
+ libreria:'resmas papel cuadernos carpetas lapiceras lapices utiles escolares oficina artistica mochilas',
+ telas:'telas tela metro rollo merceria hilos botones cierres agujas lanas cintas puntillas elasticos costura bordado tapiceria cortinas',
+ calzado:'zapatos zapatillas ojotas sandalias botas botines borcegos calzado',
+ cotillon:'cotillon fiestas cumpleaños globos disfraces piñatas souvenirs decoracion reposteria velas de cumpleaños',
+ importados:'importados mayorista polirrubro regaleria temporada navidad',
+ artesanos:'bijou bijouterie manualidades cuentas piedras mostacillas alambre velas jabones resina insumos artesanias souvenirs'
+};
+B.forEach(b=>b.k=norm([b.n,b.a,b.x,R[b.r].n,M[b.m],b.ig,RK[b.r]||''].join(' ')));
+const $=id=>document.getElementById(id);
+const IC={
+ perfumeria:'<path d="M9 2h6v3h-1.5v2.1A6 6 0 0 1 18 13v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-6a6 6 0 0 1 4.5-5.9V5H9Z"/>',
+ packaging:'<path d="M12 2 21 6.5v11L12 22l-9-4.5v-11Z" opacity=".9"/><path d="M3 6.5 12 11l9-4.5M12 11v11M7.5 4.2l9 4.6" stroke="var(--ic,#000)" stroke-width="1.4" fill="none" opacity=".45"/>',
+ marroquineria:'<path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8h3.2l1.3 13H4L5.3 8Zm2 0h3V6.5a1.5 1.5 0 0 0-3 0Z"/>',
+ compu:'<path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 3.6a2.4 2.4 0 0 1-4 1.2L15 16H9l-2.1 1.8a2.4 2.4 0 0 1-4-1.2L2.1 13A5 5 0 0 1 7 7Zm0 3v1.5H5.5V13H7v1.5h1.5V13H10v-1.5H8.5V10Z"/><circle cx="16" cy="11" r="1.1" fill="var(--ic,#000)"/><circle cx="18" cy="13" r="1.1" fill="var(--ic,#000)"/>',
+ comer:'<path d="M6 2h1.4v6.2h1V2h1.4v6.2h1V2H12v7.5a2.6 2.6 0 0 1-2 2.5V22H8V12a2.6 2.6 0 0 1-2-2.5Z"/><path d="M18 2c-2.4 1.3-3.6 4-3.6 7.6V14h2v8h2.1V2Z"/>',
+ camping:'<path d="M12 3 21 20H3Z"/><path d="M12 3v17" stroke="var(--ic,#000)" stroke-width="1.6" fill="none" opacity=".35"/>',
+ electronica:'<path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2Z"/>',
+ bazar:'<path d="M4 9h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><rect x="2" y="7" width="20" height="2.4" rx="1"/><rect x="10" y="4" width="4" height="2.4" rx="1"/>',
+ ferreteria:'<path d="M3 5.5 8.5 3l4 2.5v3.5L8 8 3 8.5Z"/><rect x="7.6" y="8" width="3.6" height="13" rx="1.2"/>',
+ ropa:'<path d="M8 3 3 6.5l2.6 4 1.9-1V21h9V9.5l1.9 1 2.6-4L16 3c-.8 1.8-2.2 2.6-4 2.6S8.8 4.8 8 3Z"/>',
+ jugueteria:'<path d="M12 2.5 14.9 9l7 .6-5.3 4.6 1.6 6.8L12 17.4 5.8 21l1.6-6.8L2.1 9.6l7-.6Z"/>',
+ libreria:'<path d="M4 20.5 5 15.6 15.8 4.8l3.4 3.4L8.4 19Z"/><path d="M16.9 3.7 18.3 2.3a1.2 1.2 0 0 1 1.7 0l1.7 1.7a1.2 1.2 0 0 1 0 1.7L20.3 7.1Z"/>',
+ telas:'<rect x="5" y="2.5" width="14" height="3.4" rx="1"/><rect x="5" y="18.1" width="14" height="3.4" rx="1"/><rect x="7.6" y="5.9" width="8.8" height="12.2"/>',
+ calzado:'<path d="M2 18.5V10l5-1.2 3.2 3.6 7.3 1.5c3 .6 4.5 2 4.5 4.2v.4Z"/>',
+ cotillon:'<path d="M12 2c3.6 0 6 3 6 6.6 0 4-2.7 7.2-6 7.2s-6-3.2-6-7.2C6 5 8.4 2 12 2Z"/><path d="M11 15.8h2l-.6 1.6h-.8Z"/><path d="M12 17.4c-1.4 1.4 1.4 2.6 0 4.6" stroke="currentColor" stroke-width="1.4" fill="none"/>',
+ importados:'<path d="M12 2.5 21 7v10l-9 4.5L3 17V7Z"/><path d="M3 7l9 4.5L21 7M12 11.5v10" stroke="var(--ic,#000)" stroke-width="1.6" fill="none" opacity=".35"/>',
+ artesanos:'<path d="M6.5 3h11L22 9 12 21.5 2 9Z"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12" stroke="var(--ic,#000)" stroke-width="1.5" fill="none" opacity=".35"/>'
+};
+const ico=(r,sz,col)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${col||'#fff'}" style="color:${col||'#fff'}" aria-hidden="true">${IC[r]||''}</svg>`;
+
+// Horarios: «Lun a vie 9 a 18 · sáb 9:30 a 13» → {0..6: [[min,min],...]} (0 = domingo)
+const DIA={dom:0,lun:1,mar:2,mie:3,jue:4,vie:5,sab:6};
+const parseHours=h=>{
+ const t=String(h||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/,.*$/,'');
+ const out={};let ok=false;
+ t.split('·').forEach(seg=>{
+  const m=seg.trim().match(/^((?:lun|mar|mie|jue|vie|sab|dom)(?:\s*(?:a|y)\s*(?:lun|mar|mie|jue|vie|sab|dom))*)\s+(.+)$/);
+  if(!m)return;
+  const days=[],ds=m[1].match(/lun|mar|mie|jue|vie|sab|dom|\sa\s|\sy\s/g).map(s=>s.trim());
+  for(let i=0;i<ds.length;i++){
+   if(ds[i]==='a'){let a=DIA[ds[i-1]],b=DIA[ds[i+1]];for(let d=(a+1)%7;d!==b;d=(d+1)%7)days.push(d);days.push(b);i++}
+   else if(ds[i]!=='y')days.push(DIA[ds[i]]);
+  }
+  const rs=[...m[2].matchAll(/(\d{1,2})(?::(\d{2}))?\s*a\s*(\d{1,2})(?::(\d{2}))?/g)].map(r=>{let a=+r[1]*60+(+r[2]||0),b=+r[3]*60+(+r[4]||0);if(b<=a)b+=24*60;return[a,b]});
+  if(!rs.length)return;
+  ok=true;days.forEach(d=>{out[d]=(out[d]||[]).concat(rs)});
+ });
+ return ok?out:null;
+};
+const fmtMin=m=>{const h=Math.floor(m/60)%24,mm=m%60;return mm?`${h}:${String(mm).padStart(2,'0')}`:`${h}`};
+const DNAME=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+// hora actual en Buenos Aires
+const nowBA=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:+p.hour*60+ +p.minute,ymd:`${p.year}-${String(p.month).padStart(2,'0')}-${String(p.day).padStart(2,'0')}`}};
+// feriados nacionales cercanos (la mayoría de los comercios de Once cierra)
+const ESPECIAL={'2026-12-24':'Nochebuena: muchos locales cierran temprano','2026-12-31':'Fin de año: muchos locales cierran temprano'};
+const FERIADOS={'2026-12-08':'Inmaculada Concepción','2026-12-25':'Navidad','2027-01-01':'Año Nuevo','2027-02-08':'Carnaval','2027-02-09':'Carnaval','2027-03-24':'Día de la Memoria'};
+const status=(b,now)=>{
+ const H=b.hh;if(!H)return{k:'nd',t:'Horario sin confirmar'};
+ const fer=FERIADOS[now.ymd];
+ const today=H[now.d]||[];
+ const open=!fer&&today.find(([a,z])=>now.m>=a&&now.m<z);
+ if(open){const left=open[1]-now.m;return{k:left<=45?'soon':'open',t:left<=45?`Cierra pronto, a las ${fmtMin(open[1])}`:`Abierto hasta las ${fmtMin(open[1])}`}}
+ // próxima apertura
+ for(let i=0;i<8;i++){const d=(now.d+i)%7,rs=(H[d]||[]).filter(([a])=>i>0||a>now.m);if(i===0&&fer)continue;
+  if(rs.length){const a=rs[0][0];return{k:'closed',t:(fer?`Cerrado (feriado: ${fer}). `:'Cerrado. ')+(i===0?`Abre hoy a las ${fmtMin(a)}`:i===1?`Abre mañana a las ${fmtMin(a)}`:`Abre el ${DNAME[d]} a las ${fmtMin(a)}`)}}}
+ return{k:'closed',t:'Cerrado'};
+};
+
+const BASE='https://estoesunagrabacion-wq.github.io/negocios-de-once/';
+const REPO='https://github.com/estoesunagrabacion-wq/negocios-de-once';
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+B.forEach(b=>{b.s=slug(b.n);b.hh=parseHours(b.h);b.pay=b.pay||[]});
+const BYS=Object.fromEntries(B.map(b=>[b.s,b])),BYN=Object.fromEntries(B.map(b=>[b.n,b]));
+const PRL={1:'$',2:'$$',3:'$$$'},PRT={1:'menos de $15.000 por persona',2:'de $15.000 a $30.000 por persona',3:'más de $30.000 por persona'};
+const sellTxt=b=>b.r==='comer'?`${PRL[b.pr]} · ${PRT[b.pr]}`:M[b.m];
+const PAY={tarjeta:'Acepta tarjeta',mp:'Mercado Pago / QR',transf:'Transferencia','desc-efectivo':'Descuento en efectivo',recargo:'Recargo si no pagás en efectivo',efectivo:'Solo efectivo'};
+const ONCE=[-34.6084,-58.4070]; // estación Once, punto de partida por defecto
+
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let PR=0,rub='todos',mod='todos',q='',sel=null,F={open:0,sm:0,env:0,tar:0},favMode=false,me=null,calle=null,tour=null;
+let favs=ls.get('once-lista',[]).filter(s=>BYS[s]);
+{const s=ls.get('once-filtros',{});if(R[s.rub])rub=s.rub;if(['mayor','menor'].includes(s.mod))mod=s.mod}
+const save=()=>ls.set('once-filtros',{rub,mod});
+const saveFavs=()=>ls.set('once-lista',favs);
+const isFav=b=>favs.includes(b.s);
+
+let NOW=nowBA();
+const st=b=>status(b,NOW);
+const isOpen=b=>{const k=st(b).k;return k==='open'||k==='soon'};
+const stem=w=>w.length>4&&w.endsWith('es')?w.slice(0,-2):w.length>3&&w.endsWith('s')?w.slice(0,-1):w;
+const okQ=b=>!q||norm(q).split(/[\s,]+/).filter(Boolean).every(w=>b.k.includes(stem(w)));
+const okMod=b=>b.r==='comer'&&rub==='comer'&&!q?(!PR||b.pr===PR):(mod==='todos'||(mod==='mayor'?b.m!=='menor':b.m!=='mayor'));
+const okF=b=>(!F.open||isOpen(b))&&(!F.sm||b.sm)&&(!F.env||b.env)&&(!F.tar||b.pay.includes('tarjeta'));
+const base=()=>B.filter(b=>(q||rub==='todos'||b.r===rub)&&okMod(b)&&okQ(b));
+
+// distancias y recorrido
+const dist=(a,b)=>{const R0=6371000,t=Math.PI/180,dl=(b[0]-a[0])*t,dg=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dg/2)**2;return 2*R0*Math.asin(Math.sqrt(x))*1.25};
+const P=b=>[b.lat,b.lng];
+const fmtD=m=>m<1000?`${Math.round(m/50)*50||50} m`:`${(m/1000).toFixed(1).replace('.',',')} km`;
+const nearMe=()=>me&&dist(me,ONCE)<3000;
+function route(list){
+ if(list.length<2)return list.slice();
+ const start=nearMe()?me:ONCE;let left=list.slice(),cur=start,out=[];
+ while(left.length){let bi=0,bd=1e12;left.forEach((b,i)=>{const d=dist(cur,P(b));if(d<bd){bd=d;bi=i}});cur=P(left[bi]);out.push(left.splice(bi,1)[0])}
+ const len=o=>o.reduce((s,b,i)=>s+dist(i?P(o[i-1]):start,P(b)),0);
+ for(let imp=true,n=0;imp&&n<50;n++){imp=false;for(let i=0;i<out.length-1;i++)for(let j=i+1;j<out.length;j++){const c=out.slice(0,i).concat(out.slice(i,j+1).reverse(),out.slice(j+1));if(len(c)<len(out)-1){out=c;imp=true}}}
+ return out;
+}
+const routeLen=o=>o.reduce((s,b,i)=>s+dist(i?P(o[i-1]):(nearMe()?me:ONCE),P(b)),0);
+
+const RM=()=>favMode||tour!=null;
+const streetOf=a=>{let x=a.replace(/^Av\.\s*/,'').replace(/^H(ipólito|\.) /,'');const m=x.match(/^([^\d,(]+?)\s*\d/);return m?m[1].replace(/ al$/,'').trim():null};
+function vis(){
+ if(tour!=null)return route(TOURS[tour].s.map(n=>BYN[n]).filter(Boolean));
+ if(favMode)return route(favs.map(s=>BYS[s]));
+ let v=base().filter(okF);
+ if(calle)v=v.filter(b=>streetOf(b.a)===calle);
+ if(me)v=v.slice().sort((a,b)=>dist(me,P(a))-dist(me,P(b)));
+ return v;
+}
+
+$('stats').innerHTML=`<div><b>${B.length}</b>negocios</div><div><b>${Object.keys(R).length}</b>rubros</div><div><b>${B.filter(b=>b.m!=='menor').length}</b>venden por mayor</div>`;
+$('strip').innerHTML=Object.values(R).map(r=>`<span>${esc(r.n)}</span>`).join('·');
+
+function rubros(){
+ const list=[['todos','Todos','#111'],...Object.entries(R).map(([k,v])=>[k,v.n,v.c])];
+ $('rubros').innerHTML=list.map(([k,n,c])=>`<button data-r="${k}" style="--c:${c}" aria-pressed="${!q&&!favMode&&k===rub}">${k==='todos'?'':ico(k,20)}${esc(n)} <small>${k==='todos'?B.length:B.filter(b=>b.r===k).length}</small></button>`).join('');
+}
+function mods(){
+ const o=[['todos','Todos'],['menor','Venden por menor'],['mayor','Venden por mayor']];
+ if(rub==='comer'&&!q&&!favMode)$('mods').innerHTML='<span>Precio:</span>'+[[0,'Todos'],[1,'$'],[2,'$$'],[3,'$$$']].map(([k,n])=>`<button data-p="${k}" aria-pressed="${k===PR}"${k?` title="${PRT[k]}"`:''}>${n}${k?` <small>${B.filter(b=>b.r==='comer'&&b.pr===k).length}</small>`:''}</button>`).join('')+'<em class="plegend">$ menos de $15.000 · $$ de $15.000 a $30.000 · $$$ más de $30.000 por persona, plato con bebida. Orientativo: los precios suben seguido.</em>';
+ else $('mods').innerHTML='<span>Tipo de venta:</span>'+o.map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===mod}">${n}</button>`).join('');
+ const b0=base(),cnt=f=>b0.filter(f).length;
+ const T=[['open','Abierto ahora',isOpen],['sm','Sin compra mínima',b=>b.sm],['env','Hace envíos',b=>b.env],['tar','Acepta tarjeta',b=>b.pay.includes('tarjeta')]];
+ $('flt').innerHTML='<span>Filtrar:</span>'+T.map(([k,n,f])=>`<button data-f="${k}" aria-pressed="${!!F[k]}">${k==='open'?'<i class="dot open"></i>':''}${n} <small>${cnt(f)}</small></button>`).join('');
+ $('quick').innerHTML=`<button id="bfav" aria-pressed="${favMode}">${STAR(favMode?'#111':'#fff')} Mi lista <small>${favs.length}</small></button><button id="bme" aria-pressed="${!!me}">${PINI} ${me?'Cerca mío ✓':'Cerca mío'}</button>`;
+}
+const STAR=(f,sz=18)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.9 9l7 .6-5.3 4.6 1.6 6.8L12 17.4 5.8 21l1.6-6.8L2.1 9.6l7-.6Z" fill="${f}" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const PINI='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#1a73e8" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#1a73e8" stroke-width="2"/></svg>';
+const dot=k=>`<i class="dot ${k}"></i>`;
+
+function list(){
+ const v=vis();
+ const ord=RM()?Object.fromEntries(v.map((b,i)=>[b.id,i+1])):null;
+ $('calbar').hidden=!(calle&&!RM());
+ if(calle&&!RM())$('calbar').innerHTML=`<p><b>Calle ${esc(calle)}</b>${CALLES[calle]?' · '+esc(CALLES[calle]):''}</p><button id="calx">Ver todas las calles</button>`;
+ if(tour!=null){
+  const T=TOURS[tour],L=routeLen(v),min=Math.round(L/75);
+  $('listh').textContent='Recorrido: '+T.t;
+  $('listn').textContent=`${v.length} paradas · ${fmtD(L)} · ~${min} min a pie`;
+  $('favbar').hidden=false;
+  $('favbar').innerHTML=`<p>${esc(T.d)} Ordenado para caminar lo menos posible ${nearMe()?'desde donde estás':'desde la estación Once'}.</p><div class="row"><button id="tsave">Guardar en Mi lista</button><button id="tshare" class="wa">Mandar por WhatsApp</button><button id="texit">Salir del recorrido</button></div>`;
+ }else if(favMode){
+  const L=routeLen(v),min=Math.round(L/75);
+  $('listh').textContent='Mi lista de compras';
+  $('listn').textContent=v.length?`${v.length} ${v.length===1?'parada':'paradas'} · ${fmtD(L)} · ~${min} min a pie`:'';
+  $('favbar').hidden=false;
+  $('favbar').innerHTML=v.length?`<p>Recorrido sugerido ${nearMe()?'desde donde estás':'desde la estación Once'}, ordenado para caminar lo menos posible.</p><div class="row"><button id="fshare" class="wa">Mandar la lista por WhatsApp</button><button id="flink">Copiar link de la lista</button><button id="fclear">Vaciar lista</button></div>`:`<p>Tu lista está vacía. Tocá la estrella ${STAR('#fff',16)} de un negocio para sumarlo. La lista queda guardada en este teléfono.</p>`;
+ }else{
+  $('favbar').hidden=true;
+  $('listh').textContent=q?`Resultados para «${q}»`:rub==='todos'?'Todos los rubros':R[rub].n;
+  $('listn').textContent=v.length+(v.length===1?' negocio':' negocios')+(me?' · por cercanía':'');
+ }
+ $('list').innerHTML=v.length?v.map(b=>{const S=st(b);return `<li style="--c:${R[b.r].c}"><button class="it" data-id="${b.id}" aria-current="${sel===b.id}"><i>${ord?`<em>${ord[b.id]}</em>`:ico(b.r,22)}</i><div><b>${esc(b.n)}</b><span class="a">${esc(b.a)}${me?` · <strong>a ${fmtD(dist(me,P(b)))}</strong>`:''}</span><span class="st ${S.k}">${dot(S.k)}${esc(S.t)}</span><span class="m">${esc(sellTxt(b))}</span>${b.sm?'<span class="tg">Sin mínimo</span>':''}${b.env?'<span class="tg">Envíos</span>':''}</div></button><button class="fav" data-fav="${b.s}" aria-pressed="${isFav(b)}" aria-label="${isFav(b)?'Quitar de':'Agregar a'} mi lista: ${esc(b.n)}">${STAR(isFav(b)?'#ffd400':'none',22)}</button></li>`}).join(''):`<li class="none">${favMode?'':q?`No encontramos «${esc(q)}» en ningún rubro con los filtros elegidos. Probá con otra palabra o sacá algún filtro.`:'No hay negocios con esos filtros. Probá sacar alguno.'}</li>`;
+ MAP.draw(v,sel,false,{order:ord,me,hl:calle&&!RM()?hlFor(calle):null,start:RM()?(nearMe()?me:ONCE):null});
+}
+const ext=(u,l,c)=>`<a class="${c||''}" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`;
+function card(){
+ const el=$('card');
+ if(sel==null||!vis().some(b=>b.id===sel)){
+  el.className='empty';el.style.removeProperty('--c');
+  el.innerHTML=`<h2>Elegí un negocio</h2><p>Tocá un punto del mapa o una tarjeta de la lista para ver su ficha: si está abierto, dirección, teléfono, WhatsApp, web, compra mínima y qué conviene saber antes de ir.</p><p>Con la estrella armás tu lista de compras y la app te arma el recorrido.</p>`;return}
+ const b=B[sel],c=R[b.r].c,S=st(b),g='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.n+', '+b.a.replace(/\s*\(.*\)/,'')+', Balvanera, Buenos Aires');
+ el.className='';el.style.setProperty('--c',c);
+ const wa=b.wa?'https://wa.me/549'+b.wa:'';
+ const dom=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+ const esp=ESPECIAL[NOW.ymd];
+ const tags=[b.min?`<span class="tg ${b.sm?'ok':''}"><b>Compra mínima:</b> ${esc(b.min)}</span>`:'',b.env?'<span class="tg ok">Hace envíos</span>':'',...b.pay.map(p=>`<span class="tg ${p==='recargo'?'warn':''}">${PAY[p]}</span>`)].join('');
+ el.innerHTML=`<div class="top"><span class="kind">${ico(b.r,14)} ${esc(R[b.r].n)}</span><h2>${esc(b.n)}</h2><div class="addr">${esc(b.a)}${me?` · a ${fmtD(dist(me,P(b)))} de vos`:''}</div></div>
+ <div class="body"><div class="now ${S.k}">${dot(S.k)}${esc(S.t)}</div>${esp?`<div class="note2">${esc(esp)}</div>`:''}
+ ${b.r==='comer'?`<div class="price"><b>${PRL[b.pr]}</b><span>Precio orientativo: ${PRT[b.pr]}, plato con bebida.${b.ref?`<br><i>${esc(b.ref)}</i>`:''}</span></div>`:`<span class="sell ${b.m}">${esc(M[b.m])}</span>`}${tags?`<div class="tags">${tags}</div>`:''}
+ ${b.dud?`<div class="dud"><b>A confirmar:</b> ${esc(b.dud)}</div>`:''}
+ <p class="x">${esc(b.x)}</p>
+ <dl><dt>Horario</dt><dd>${esc(b.h)}</dd>
+ <dt>Teléfono</dt><dd>${b.t?`<a href="tel:+54${esc(b.t.replace(/\D/g,''))}">${esc(b.t)}</a>`:'Sin dato'}</dd>
+ <dt>WhatsApp</dt><dd>${b.wa?ext(wa,esc(b.wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3'))):'Sin dato'}</dd>
+ <dt>Web</dt><dd>${b.w?ext(b.w,esc(dom(b.w))):'No encontrada'}</dd>
+ <dt>Instagram</dt><dd>${b.ig?ext('https://www.instagram.com/'+b.ig+'/','@'+esc(b.ig)):'No encontrado'}</dd>
+ ${b.o.length?`<dt>Otros</dt><dd>${b.o.map(([l,u])=>ext(u,esc(l))).join(' · ')}</dd>`:''}</dl>
+ <div class="acts">${ext(g,'Cómo llegar','gm')}${b.wa?ext(wa,'WhatsApp','wa'):''}${b.w?ext(b.w,'Web'):''}${b.ig?ext('https://www.instagram.com/'+b.ig+'/','Instagram','ig'):''}</div>
+ <div class="acts2"><button id="cfav" aria-pressed="${isFav(b)}">${STAR(isFav(b)?'#ffd400':'#fff')} ${isFav(b)?'En mi lista':'Agregar a mi lista'}</button><button id="cshare">${SHARE} Compartir</button></div>
+ <p class="ver">Datos revisados en diciembre de 2026. ¿Algo cambió? <a href="${esc(fixUrl(b))}" target="_blank" rel="noopener">Avisanos</a>.</p></div>`;
+}
+const SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>';
+const fixUrl=b=>`${REPO}/issues/new?title=${encodeURIComponent('Corrección: '+b.n)}&body=${encodeURIComponent(`Negocio: ${b.n} (${b.a})\nRubro: ${R[b.r].n}\n\n¿Qué cambió? (horario, dirección, teléfono, cerró, etc.)\n\n`)}`;
+
+// compartir
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,3500)}
+async function share(title,text,url){
+ const full=text+'\n'+url;
+ try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(full);toast('Link copiado. Pegalo donde quieras.');return}catch(e){}
+ open('https://wa.me/?text='+encodeURIComponent(full),'_blank','noopener');
+}
+const listText=v=>v.map((b,i)=>`${i+1}. ${b.n} — ${b.a}`).join('\n');
+const listUrl=()=>BASE+'#lista='+route(favs.map(s=>BYS[s])).map(b=>b.s).join(',');
+
+function render(fit){rubros();mods();list();card();if(fit)MAP.draw(vis(),sel,true,{hl:calle&&!RM()?hlFor(calle):null,order:RM()?Object.fromEntries(vis().map((b,i)=>[b.id,i+1])):null,me,start:RM()?(nearMe()?me:ONCE):null})}
+function pick(id,from){sel=id;list();card();setHash();if(from==='list'){MAP.focus(B[id]);(innerWidth<960?$('mapbox'):$('card')).scrollIntoView({behavior:'smooth',block:'start'})}}
+function setHash(){try{if(sel!=null)history.replaceState(null,'','#n='+B[sel].s)}catch(e){}}
+function toggleFav(s){const i=favs.indexOf(s);if(i>=0)favs.splice(i,1);else favs.push(s);saveFavs();if(favMode&&sel!=null&&!favs.includes(B[sel].s))sel=null;mods();list();card();toast(i>=0?'Quitado de tu lista':'Agregado a tu lista ('+favs.length+')')}
+
+const resetSel=()=>{if(sel!=null&&!vis().some(b=>b.id===sel))sel=null};
+$('rubros').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;rub=t.dataset.r;PR=0;favMode=false;tour=null;save();if(q){q='';$('q').value='';$('qx').style.display='none'}resetSel();render(true)});
+$('mods').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.p!=null){PR=+t.dataset.p;favMode=false;tour=null;resetSel();render(true);return}mod=t.dataset.m;favMode=false;save();resetSel();render(true)});
+$('flt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;F[t.dataset.f]=F[t.dataset.f]?0:1;favMode=false;tour=null;resetSel();render(true)});
+$('quick').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='bfav'){favMode=tour!=null?true:!favMode;tour=null;resetSel();render(true);if(favMode)$('listh').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(t.id==='bme'){if(me){me=null;render(true);return}
+  if(!navigator.geolocation){toast('Este navegador no permite usar la ubicación.');return}
+  toast('Buscando tu ubicación…');
+  navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];const d=dist(me,ONCE);render(true);toast(d>3000?`Estás a ${fmtD(d)} de Once. Te muestro las distancias igual.`:'Listo: los negocios están ordenados por cercanía.')},
+   err=>toast(err.code===1?'No diste permiso para usar tu ubicación. Podés habilitarlo en el navegador.':'No pude obtener tu ubicación. Si estás viendo la app dentro de Claude, probá en la versión instalable.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
+});
+let qt;$('q').addEventListener('input',e=>{q=e.target.value.trim();favMode=false;tour=null;calle=null;$('qx').style.display=q?'block':'none';clearTimeout(qt);qt=setTimeout(()=>{resetSel();rubros();mods();list();card();MAP.draw(vis(),sel,true,{me})},120)});
+$('qx').addEventListener('click',()=>{$('q').value='';q='';$('qx').style.display='none';render(true);$('q').focus()});
+$('list').addEventListener('click',e=>{const f=e.target.closest('.fav');if(f){toggleFav(f.dataset.fav);return}const t=e.target.closest('.it');if(t)pick(+t.dataset.id,'list')});
+$('card').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||sel==null)return;const b=B[sel];
+ if(t.id==='cfav')toggleFav(b.s);
+ if(t.id==='cshare')share(b.n,`${b.n} — ${b.a} (Once). ${R[b.r].n}, ${sellTxt(b).toLowerCase()}.`,BASE+'#n='+b.s);
+});
+$('favbar').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(tour!=null){const tv=vis(),T=TOURS[tour],u=BASE+'#lista='+tv.map(b=>b.s).join(',');
+  if(t.id==='tsave'){favs=[...new Set([...favs,...tv.map(b=>b.s)])];saveFavs();toast('Guardado en Mi lista: '+tv.length+' negocios');mods()}
+  if(t.id==='tshare')open('https://wa.me/?text='+encodeURIComponent(`Recorrido por Once: ${T.t} (${tv.length} paradas):\n${listText(tv)}\n\nMapa: ${u}`),'_blank','noopener');
+  if(t.id==='texit'){tour=null;sel=null;render(true)}
+  return}
+ const v=route(favs.map(s=>BYS[s]));
+ if(t.id==='fshare')open('https://wa.me/?text='+encodeURIComponent(`Mi recorrido por Once (${v.length} paradas):\n${listText(v)}\n\nMapa: ${listUrl()}`),'_blank','noopener');
+ if(t.id==='flink')share('Mi lista de compras en Once',`Mi recorrido por Once (${v.length} paradas)`,listUrl());
+ if(t.id==='fclear'){if(confirmClear()){favs=[];saveFavs();sel=null;render(true);toast('Lista vaciada')}}
+});
+let clearArm=0;const confirmClear=()=>{if(Date.now()-clearArm<4000)return true;clearArm=Date.now();toast('Tocá «Vaciar lista» otra vez para confirmar.');return false};
+addEventListener('claude:export',e=>e.detail.setRows('#list',B.map(b=>({Rubro:R[b.r].n,Nombre:b.n,'Dirección':b.a,'Venta':b.r==='comer'?'':M[b.m],'Precio':b.r==='comer'?PRL[b.pr]:'',Horario:b.h,'Compra mínima':b.min||'',Envíos:b.env?'Sí':'','Pagos':b.pay.map(p=>PAY[p]).join(', '),'Teléfono':b.t,WhatsApp:b.wa,Web:b.w,Instagram:b.ig?'@'+b.ig:'',Notas:b.x}))));
+
+%%MAPJS%%
+
+MAP.init(id=>pick(id,'map'));
+
+// ---------- Galerías ----------
+const GAL=[
+ {b:'Galería Central Once',pisos:'Dos plantas (planta baja y primer piso) con ascensor. Los locales van numerados por piso.',
+  hay:['Ropa de hombre, mujer y niños','Deportiva','Lencería y medias','Calzado y zapatillas','Bijouterie','Perfumería','Bazar, sábanas y vajilla','Iluminación','Juguetes','Accesorios de celular'],
+  serv:'Entrada, ascensor y baños accesibles. Tiene baño público.',
+  tips:['Se presenta como «fabricantes y mayoristas», pero casi todos los puestos venden también por menor.','Su Facebook avisa que circula un número de WhatsApp falso a su nombre: no hagas pedidos a números que no estén en su página oficial.','Es de las más cómodas para recorrer con chicos o con alguien con movilidad reducida.']},
+ {b:'La Saladita de Once',pisos:'Edificio de varios pisos; la administración está en el tercero.',
+  hay:['Ropa de mujer','Deportiva','Ropa infantil','Blanquería','Mallas'],
+  serv:'Su web publica un catálogo con cada puesto y su WhatsApp: sirve para consultar antes de ir.',
+  tips:['No vende online: hay que ir o escribirle a cada puesto.','No se puede probar la ropa y conviene llevar efectivo.','Muchos precios no están a la vista: preguntá el de mayor y el de menor.']},
+ {b:'Saladita Eleven Point',n:'Punto Once / Eleven Point',pisos:'Galería grande, con muchos puestos chicos.',
+  hay:['Ropa barata de todo tipo','Calzado de adultos y chicos','Marcas originales e imitaciones'],
+  serv:'Abre hasta las 20, también los sábados: es de las pocas que sirven a la tarde.',
+  tips:['Es la más llena y la más incómoda para moverse.','La mayoría de los puestos quiere efectivo; con otro medio de pago suelen cobrar recargo.','Hay pocos talles grandes.','Cuidá el celular y la billetera: avisan de carteristas.']},
+ {b:'Megacompras Once',pisos:'Galería pasante, con entrada por Castelli y por Perón.',
+  hay:['Lencería, medias y ropa interior para revender','Calzas y deportiva','Ropa de chicos'],
+  serv:'Sirve para cruzar de Castelli a Perón sin dar la vuelta a la manzana.',
+  tips:['Fuerte en precios para revender.','El trato cambia mucho de un puesto a otro.']},
+ {b:'Delta Importaciones',n:'Galería Pasteur',pisos:'Galería chica, con locales numerados.',
+  hay:['Caza, pesca, camping y outdoor (Delta Importaciones, local 1)'],
+  serv:'',
+  tips:['Delta es una casa histórica de pesca; en las reseñas recomiendan preguntar por Gustavo.']},
+ {b:'Galería La Paz',pisos:'—',
+  hay:['Ropa por mayor, en pocos locales'],
+  serv:'',
+  tips:['Según una reseña, la galería cerró y quedan pocos locales abiertos: confirmá antes de ir.']}
+];
+function galerias(){
+ $('galbody').innerHTML=`<p class="lead">Las galerías tienen decenas de puestos que cambian seguido, y ninguna publica un directorio por piso (La Saladita es la excepción: su web lista los puestos con su WhatsApp). Acá va lo que se sabe de cada una: qué hay, cómo se compra y qué conviene saber.</p><div class="galgrid">`+GAL.map(g=>{const bb=B.find(x=>x.n===g.b),nm=g.n||bb.n,ad=bb.a.replace(/, local 1 \(Galería Pasteur\)/,'');
+  return `<article class="gal"><h3>${esc(nm)}</h3><p class="ga">${esc(ad)} · ${esc(g.n==='Galería Pasteur'?'horario según cada local':bb.h)}</p><p><b>Cómo es:</b> ${esc(g.pisos)}</p><p><b>Qué hay:</b></p><ul class="chips">${g.hay.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>${g.serv?`<p><b>Servicios:</b> ${esc(g.serv)}</p>`:''}<p><b>Para tener en cuenta:</b></p><ul class="tips">${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="acts">${bb?`<button data-gid="${bb.id}">Ver en el mapa</button>`:''}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nm+', '+ad+', Balvanera, Buenos Aires')}" target="_blank" rel="noopener">Cómo llegar</a></div></article>`}).join('')+'</div>';
+}
+
+// ---------- Guía práctica ----------
+const GUIA=[
+ ['Cómo llegar',[
+  'Tren Sarmiento: termina en la estación Once, frente a la plaza Miserere.',
+  'Subte A: estación Plaza Miserere (Rivadavia y Pueyrredón). Subte H: estaciones Once y Corrientes, sobre Pueyrredón. Subte B: estaciones Pueyrredón y Pasteur-AMIA, sobre Corrientes.',
+  'Colectivos: pasan muchísimas líneas. Algunas que paran cerca de la zona de Uriburu y Pasteur: 24, 26, 29, 60, 95, 115, 124, 146 y 180; sobre Pueyrredón y Corrientes paran, entre otras, la 62 y la 118. Confirmá tu recorrido en la app Cómo Llego o en BA Cómo Llego.']],
+ ['Estacionar',[
+  'Hay playas en Tucumán 2460 (abierta las 24 horas, dejás el auto cerrado sin dar la llave), Castelli 384 (24 horas), Bartolomé Mitre 2550, Viamonte 2577 y Lavalle 2947.',
+  'Se cobra por hora entera aunque estés pocos minutos: varias reseñas se quejan de eso. Pedí siempre el comprobante.',
+  'En la calle es difícil y hay mucha carga y descarga: mejor ir en transporte público.']],
+ ['Plata y pagos',[
+  'Llevá efectivo: muchos locales hacen descuento en efectivo o cobran recargo con tarjeta, transferencia o Mercado Pago.',
+  'Cajeros: hay de Banco Nación (Corrientes 2156), BBVA (Corrientes 2243) y Galicia (Corrientes 3148, cerca del Abasto).',
+  'Preguntá siempre la compra mínima antes de elegir: cada local tiene la suya y a veces cambia según el medio de pago.']],
+ ['Comer algo',[
+  'Tocá el rubro «Dónde comer» para ver 25 lugares en el mapa, con precio orientativo ($, $$ o $$$) y si están abiertos ahora.',
+  'Comida rápida sobre Pueyrredón: Burger King (Pueyrredón 320) y McDonald\'s (Pueyrredón 230), con baño para clientes.',
+  'Cocina judía y kosher, típica del barrio: Mozart Kosher (Larrea 715, knishes y empanadas), Haerez (Paso 747) y Helueni (Córdoba 2495, comida siria). Muchos cierran los viernes a la tarde y los sábados.',
+  'Menú barato con sopa incluida: La Cusqueñita (Sarmiento 2856, cocina peruana; cobra recargo con transferencia).',
+  'Café: Onze Café (Uriburu 704).']],
+ ['Baños',[
+  'La Galería Central Once (Bartolomé Mitre 2734) tiene baño público y accesible.',
+  'Los locales de comida rápida de Pueyrredón tienen baño para clientes.',
+  'Según las reseñas, el Paseo del Once (Rivadavia 2539) y el centro comercial de Sarmiento 2200 no tienen baños públicos.']],
+ ['Cuándo ir',[
+  'De lunes a viernes a la mañana es lo más tranquilo. Los sábados se llena: andá temprano, porque muchos locales cierran entre las 13 y las 14.',
+  'Varios comercios del barrio cierran el viernes temprano y no abren el sábado; el domingo abren pocos. Fijate el filtro «Abierto ahora».',
+  'Febrero, antes de que empiecen las clases, es temporada alta en las librerías mayoristas.']],
+ ['Cuidado',[
+  'Cuidá el celular y la billetera, sobre todo en Pueyrredón, Plaza Miserere y las galerías más llenas: avisan de carteristas.',
+  'De noche la zona se vacía: conviene terminar las compras antes de que cierren los locales.',]]
+];
+function guia(){
+ $('guiabody').innerHTML=`<div class="guiagrid">`+GUIA.map(([t,items])=>`<article class="gcard"><h3>${esc(t)}</h3><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')+`</div><p class="lead small">Datos reunidos en diciembre de 2026 de Google Maps, Moovit y las webs de los comercios. Las líneas de colectivo y los horarios cambian: confirmá antes de ir.</p>`;
+}
+
+// ---------- Imprimir ----------
+function printOpts(){
+ const fv=favs.length,cur=vis().length;
+ $('pbody').innerHTML=`<fieldset><legend>¿Qué querés imprimir?</legend>
+ <label><input type="radio" name="pq" value="fav" ${fv?'checked':'disabled'}> Mi recorrido ${fv?`(${fv} ${fv===1?'parada':'paradas'})`:'(tu lista está vacía)'}</label>
+ <label><input type="radio" name="pq" value="cur" ${fv?'':'checked'}> Lo que estoy viendo ahora (${cur} negocios)</label>
+ <label><input type="radio" name="pq" value="all"> Guía completa por rubro (${B.length} negocios)</label></fieldset>
+ <label class="chk"><input type="checkbox" id="pmap" checked> Incluir el plano</label>
+ <p class="small">Se imprime en blanco y negro, en hoja A4, con letra chica para que entre. Si no se abre la ventana de impresión, usá «Imprimir» en el menú del navegador.</p>
+ <div class="row"><button id="pgo" class="go">Imprimir</button><button id="pno">Cancelar</button></div>`;
+}
+function buildPrint(kind,withMap){
+ let items,title;
+ if(kind==='fav'){items=route(favs.map(s=>BYS[s]));title='Mi recorrido por Once'}
+ else if(kind==='cur'){items=favMode?route(favs.map(s=>BYS[s])):vis();title=favMode?'Mi recorrido por Once':q?`Negocios de Once: «${q}»`:rub==='todos'?'Negocios de Once':'Negocios de Once: '+R[rub].n}
+ else{items=Object.keys(R).flatMap(k=>B.filter(b=>b.r===k));title='Negocios de Once: guía completa'}
+ const num=new Map(items.map((b,i)=>[b.id,i+1]));
+ let mapsvg='';
+ if(withMap){
+  const {W,H,X,Y,base}=BM;
+  const pts=items.map(b=>({b,x:Math.min(W-12,Math.max(12,X(b.lng))),y:Math.min(H-12,Math.max(12,Y(b.lat)))}));
+  const g={};pts.forEach(p=>{const k=Math.round(p.x/16)+'_'+Math.round(p.y/16);(g[k]=g[k]||[]).push(p)});
+  Object.values(g).forEach(a=>{if(a.length<2)return;a.forEach((p,i)=>{const t=i/a.length*2*Math.PI;p.x+=Math.cos(t)*12;p.y+=Math.sin(t)*12})});
+  const big=items.length<=30,r=big?13:9,fs=big?13:9;
+  const line=kind==='fav'||(kind==='cur'&&favMode)?`<polyline points="${[ONCE].concat(items.map(P)).map(([la,lo])=>X(lo)+','+Y(la)).join(' ')}" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="8 5"/>`:'';
+  mapsvg=`<svg class="pmap" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${base.replace('id="refs"','')}${line}${pts.map(p=>`<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#fff" stroke="#000" stroke-width="2.4"/><text x="${p.x}" y="${p.y+fs*.36}" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="${fs}" fill="#000">${num.get(p.b.id)}</text></g>`).join('')}</svg>`;
+ }
+ const grouped=kind==='all'?Object.keys(R).map(k=>[R[k].n,items.filter(b=>b.r===k)]):[[null,items]];
+ const row=b=>`<tr><td class="n">${num.get(b.id)}</td><td><b>${esc(b.n)}</b>${kind!=='all'?` <span class="r">(${esc(R[b.r].n)})</span>`:''}<br>${esc(b.a)}</td><td>${esc(b.h)}</td><td>${b.t?esc(b.t):''}${b.wa?`<br>WA ${esc(b.wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3'))}`:''}</td><td>${esc(b.r==='comer'?PRL[b.pr]:M[b.m])}${b.min?`<br>Mín.: ${esc(b.min)}`:''}${b.dud?'<br><i>A confirmar</i>':''}</td></tr>`;
+ const L=kind==='fav'||(kind==='cur'&&favMode)?`<p class="pinfo">Recorrido a pie desde la estación Once: ${fmtD(routeLen(items))}, unos ${Math.round(routeLen(items)/75)} minutos sin contar las paradas.</p>`:'';
+ $('print').innerHTML=`<header><h1>${esc(title)}</h1><p>${items.length} negocios · impreso el ${new Date().toLocaleDateString('es-AR')} · datos revisados en diciembre de 2026 · confirmá horarios antes de ir</p></header>${L}${mapsvg}${grouped.map(([h,arr])=>arr.length?`${h?`<h2>${esc(h)}</h2>`:''}<table><thead><tr><th>N.º</th><th>Negocio y dirección</th><th>Horario</th><th>Contacto</th><th>Venta / precio</th></tr></thead><tbody>${arr.map(row).join('')}</tbody></table>`:'').join('')}<footer>Negocios de Once · ${BASE}</footer>`;
+}
+$('extra').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.gid){const id=+t.dataset.gid;favMode=false;q='';$('q').value='';rub='todos';mod='todos';Object.keys(F).forEach(k=>F[k]=false);sel=id;render(true);MAP.focus(B[id]);(innerWidth<960?$('mapbox'):$('card')).scrollIntoView({behavior:'smooth',block:'start'})}
+ if(t.id==='pgo'){const k=($('pbody').querySelector('input[name=pq]:checked')||{}).value||'cur';buildPrint(k,$('pmap').checked);$('pdlg').hidden=true;setTimeout(()=>{try{window.print()}catch(err){toast('Tu navegador no deja imprimir desde acá. Usá «Imprimir» en el menú del navegador.')}},150)}
+ if(t.id==='pno')$('pdlg').hidden=true;
+});
+function openSec(id){const d=$(id);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}
+$('more').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='bgal')openSec('gal');
+ if(t.id==='bguia')openSec('guia');
+ if(t.id==='bprint'){printOpts();$('pdlg').hidden=false;$('pdlg').scrollIntoView({behavior:'smooth',block:'center'})}
+});
+galerias();guia();
+
+// ---------- Calles especializadas ----------
+const CALLES={
+ 'Pasteur':'La calle de los mayoristas de juguetes: entre Rivadavia y Perón hay una juguetería pegada a la otra. Más al norte, bazar, celulares, computación y la Galería Pasteur.',
+ 'Corrientes':'Valijas y marroquinería entre Uriburu y Pasteur, telas y papeleras, importados grandes como Hot Max y varios lugares para comer.',
+ 'Sarmiento':'Bazar e importados grandes, y lencería y medias por mayor entre Larrea y Paso.',
+ 'Paso':'Ropa, lencería y medias por mayor; al norte de Corrientes, botoneras y mercerías.',
+ 'Lavalle':'La calle de las telas, los botones, los hilos y el cotillón.',
+ 'Pueyrredón':'Frente a la estación: calzado y ropa barata, galerías grandes y comida al paso. Mucho movimiento.',
+ 'Perón':'Bazar, juguetes, calzado deportivo y cosmética, con mayoristas en pisos altos.',
+ 'Larrea':'Papeleras y packaging, librerías escolares mayoristas y jugueterías.',
+ 'Azcuénaga':'Librerías mayoristas, telas para decoración y jugueterías.',
+ 'Rivadavia':'Sobre la plaza y la avenida: bazar, electrónica, librerías grandes y comida.',
+ 'Bartolomé Mitre':'Galerías de ropa (Central Once, La Saladita) y mayoristas de cosmética y juguetes.',
+ 'Uriburu':'Insumos para artesanos y bijouterie: mostacillas, piedras, velas y manualidades.',
+ 'Castelli':'Ropa y jeans por mayor, la Galería Castelli y la entrada de Megacompras.',
+ 'Boulogne Sur Mer':'Electrónica mayorista en pocas cuadras.'
+};
+function hlFor(c){const v=B.filter(b=>streetOf(b.a)===c);if(v.length<2)return null;
+ const la=v.map(b=>b.lat),lo=v.map(b=>b.lng),ns=(Math.max(...la)-Math.min(...la))*111>(Math.max(...lo)-Math.min(...lo))*92;
+ const s=v.slice().sort((a,b)=>ns?a.lat-b.lat:a.lng-b.lng),med=k=>{const x=v.map(b=>b[k]).sort((a,b)=>a-b);return x[x.length>>1]};
+ return ns?[[s[0].lat,med('lng')],[s[s.length-1].lat,med('lng')]]:[[med('lat'),s[0].lng],[med('lat'),s[s.length-1].lng]]}
+function calles(){
+ const c={};B.forEach(b=>{const k=streetOf(b.a);if(!k)return;(c[k]=c[k]||{n:0,r:{}});c[k].n++;c[k].r[b.r]=(c[k].r[b.r]||0)+1});
+ const ks=Object.keys(CALLES).filter(k=>c[k]).sort((a,b)=>c[b].n-c[a].n);
+ $('calbody').innerHTML=`<p class="lead">En Once cada calle tiene su especialidad. Tocá una para ver sus negocios en la lista y su tramo marcado en el mapa; podés combinarla con un rubro.</p><div class="galgrid">`+ks.map(k=>{const top=Object.entries(c[k].r).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  return `<article class="gal calle" style="--c:${R[top[0][0]].c}"><h3>${esc(k)}</h3><p class="ga">${c[k].n} negocios en la guía</p><p>${esc(CALLES[k])}</p><ul class="chips">${top.map(([r,n])=>`<li>${ico(r,14,R[r].c)} ${esc(R[r].n)} · ${n}</li>`).join('')}</ul><div class="acts"><button data-calle="${esc(k)}">Ver la calle</button></div></article>`}).join('')+'</div>';
+}
+// ---------- Recorridos armados ----------
+const TOURS=[
+ {t:'Cumpleaños infantil',d:'Cotillón, globos, descartables, juguetes para regalar y la bolsita de sorpresas.',s:['Ciudad Cotillón','Mega Cotillón','Globo Express','Ticoral','La Casa del Descartable','Gran Juguetería Lo de Ale','Pasteur 121','Tiento Balvanera']},
+ {t:'Vuelta al cole',d:'Útiles en librerías mayoristas, mochila y zapatillas, con una parada para almorzar.',s:['Librería Mayorista Malí','Casa Jujuy','LD Distribuidora Larrea','Grande Má','Todo Valijas','Bag Center','Deporfan','Bar Tolomé']},
+ {t:'Arranco mi emprendimiento',d:'Telas, mercería, avíos, envases, bolsas y cajas para armar y empaquetar lo que vendas.',s:['Metro De Tela','Merceril','Botonera Lourdes','Multiart','Micron Packaging','Pol-Pack','Hiperpack - Perchalandia','Casa de las Cajas']},
+ {t:'Encuadernación y papel',d:'Insumos de encuadernación sobre 24 de Noviembre, papeles y artística, y cajas.',s:['Distribuidora Almagro','Encuadernación S.A.','Balvanera Artística','Feylo Artística y Café','Papelera Mark','Casa de las Cajas','Papelera Miramar']},
+ {t:'Juguetes por mayor en Pasteur',d:'La tira de jugueterías mayoristas de Pasteur, de Rivadavia a Corrientes, para comparar precios en pocas cuadras.',s:['Pasteur 29','Gran Juguetería Lo de Ale','Toys Once','Pasteur 121','Casa Ru Juguetería','King of Friends','GianToys','Importador 711']},
+ {t:'Lencería y medias para revender',d:'Las mayoristas de lencería, medias y ropa interior entre Sarmiento, Paso y Castelli.',s:['Marzin Lencería Mayorista','Casa Medhil','Todo Medias','Medilandia Mayorista','Casa Medilen','Lencería Río Mayorista','El Paraíso de Paso']},
+ {t:'Navidad y fiestas',d:'Árboles, adornos, decoración y regalos de fin de año.',s:['Expreso Polar','Yumi Mayorista','La Estrella de Belén','Hot Max','Estrella Deco Flores Artificiales','Ticoral']},
+ {t:'Bijou y manualidades',d:'Mostacillas, piedras, velas e insumos sobre Uriburu, y bijouterie terminada para revender.',s:['Planeta Artesano','Punto Bijou','Todovelas','Eden insumos para bijouterie','Mostacilla','Palais du Bijou','BluMoon Mayorista de Bijouterie']}
+];
+function recos(){
+ $('recbody').innerHTML=`<p class="lead">Recorridos listos para salir de compras, ordenados para caminar lo menos posible. Podés guardarlos en tu lista o mandarlos por WhatsApp.</p><div class="galgrid">`+TOURS.map((T,i)=>{const v=route(T.s.map(n=>BYN[n]).filter(Boolean)),L=routeLen(v);
+  return `<article class="gal"><h3>${esc(T.t)}</h3><p class="ga">${v.length} paradas · ${fmtD(L)} · ~${Math.round(L/75)} min a pie</p><p>${esc(T.d)}</p><ol class="tips">${v.map(b=>`<li>${esc(b.n)}</li>`).join('')}</ol><div class="acts"><button data-tour="${i}">Ver el recorrido</button></div></article>`}).join('')+'</div>';
+}
+$('extra').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.calle){calle=t.dataset.calle;tour=null;favMode=false;q='';$('q').value='';$('qx').style.display='none';sel=null;render(true);(innerWidth<960?$('mapbox'):$('listh')).scrollIntoView({behavior:'smooth',block:'start'})}
+ if(t.dataset.tour!=null){tour=+t.dataset.tour;favMode=false;sel=null;render(true);(innerWidth<960?$('mapbox'):$('listh')).scrollIntoView({behavior:'smooth',block:'start'})}
+});
+$('calbar').addEventListener('click',e=>{if(e.target.closest('#calx')){calle=null;sel=null;render(true);openSec('calles')}});
+$('more').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='bcal')openSec('calles');if(t.id==='brec')openSec('recos')});
+calles();recos();
+
+// abrir un negocio o una lista desde el link
+function fromHash(first){const h=decodeURIComponent(location.hash.slice(1));
+ if(h.startsWith('n=')&&BYS[h.slice(2)]){const b=BYS[h.slice(2)];favMode=false;q='';rub='todos';sel=b.id;render(true);MAP.focus(b);return}
+ if(h.startsWith('lista=')){const s=h.slice(6).split(',').filter(x=>BYS[x]);if(s.length){favs=[...new Set([...favs,...s])];saveFavs();favMode=true;sel=null;render(true);toast('Lista abierta: '+s.length+' negocios');return}}
+ if(first)render(true);
+}
+fromHash(true);
+addEventListener('hashchange',()=>fromHash(false));
+setInterval(()=>{NOW=nowBA();if(document.activeElement!==$('q')){mods();list();card()}},60000);
+}
+</script>
+</body>
+</html>

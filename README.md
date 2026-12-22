@@ -52,3 +52,7 @@ Leaflet 1.9.4 está incluido en `vendor/leaflet` (licencia BSD-2).
 - **Dónde comer:** 25 restaurantes, bares y lugares al paso con precio orientativo ($, $$ o $$$ por persona) y filtro por precio.
 - **Computación y videojuegos:** consolas, juegos, periféricos, insumos y service de consolas, PC e impresoras.
 - **Packaging y Marroquinería:** cajas, bolsas, embalaje y perchas; carteras, mochilas y valijas.
+- **Calles especializadas:** qué se vende en cada calle, con su tramo marcado en el mapa y filtro combinable con los rubros.
+- **Recorridos armados:** ocho listas temáticas (cumpleaños infantil, vuelta al cole, emprendimiento, encuadernación y papel, juguetes por mayor, lencería, Navidad, bijou) con el camino a pie calculado.
+
+La fuente de la app y las instrucciones para rearmarla están en [`fuente/`](fuente/LEEME.md).
