@@ -840,16 +840,6 @@
 "k": 82
 },
 {
-"n": "Lian",
-"r": "jugueteria",
-"a": "Azcuénaga 310",
-"la": -34.60597,
-"lo": -58.400799,
-"w": "http://www.lian.com.ar/",
-"s": "https://www.facebook.com/101341212323045",
-"k": 84
-},
-{
 "n": "Libros del Arbol",
 "r": "libreria",
 "a": "Combate de los Pozos 255",
@@ -858,26 +848,6 @@
 "w": "",
 "s": "https://www.facebook.com/182051682364397",
 "k": 92
-},
-{
-"n": "Overdrive PC",
-"r": "compu",
-"a": "San Luis 2430",
-"la": -34.60023,
-"lo": -58.401437,
-"w": "http://www.overdrivepc.com.ar/",
-"s": "https://www.facebook.com/120452101307393",
-"k": 84
-},
-{
-"n": "Andes bijou",
-"r": "perfumeria",
-"a": "C. Pres. Jose E. Uriburu 415",
-"la": -34.604318,
-"lo": -58.39809,
-"w": "https://cutt.ly/catalogo2024",
-"s": "https://www.facebook.com/1740985306171600",
-"k": 82
 },
 {
 "n": "Punto Urbano",
@@ -940,16 +910,6 @@
 "k": 89
 },
 {
-"n": "Marbeyt",
-"r": "telas",
-"a": "Lavalle 2578",
-"la": -34.603444,
-"lo": -58.403202,
-"w": "http://www.marbeyt.com.ar/",
-"s": "https://www.facebook.com/113581755958593",
-"k": 85
-},
-{
 "n": "CVNT",
 "r": "ropa",
 "a": "Av. Callao 220 6º piso",
@@ -970,46 +930,6 @@
 "k": 87
 },
 {
-"n": "Catalina souvenirs",
-"r": "bazar",
-"a": "Presidente José E. Uriburu 488",
-"la": -34.603528,
-"lo": -58.398476,
-"w": "http://www.catalina-souvenirs.com/",
-"s": "https://www.facebook.com/358842274233614",
-"k": 84
-},
-{
-"n": "Nuevo Contra Punto",
-"r": "telas",
-"a": "Azcuénaga 454",
-"la": -34.604036,
-"lo": -58.400912,
-"w": "http://www.nuevocontrapunto.com.ar/",
-"s": "https://www.facebook.com/473402742762672",
-"k": 84
-},
-{
-"n": "Libreria del Alumno",
-"r": "libreria",
-"a": "B Mitre 2101",
-"la": -34.608204,
-"lo": -58.396631,
-"w": "",
-"s": "https://www.facebook.com/936614956400782",
-"k": 96
-},
-{
-"n": "Distribuidora Pasteur 211",
-"r": "bazar",
-"a": "Pasteur 211",
-"la": -34.606999,
-"lo": -58.399233,
-"w": "https://www.instagram.com/distribuidorapasteur211/",
-"s": "https://www.facebook.com/109621468562347",
-"k": 78
-},
-{
 "n": "L and J Uniforms",
 "r": "ropa",
 "a": "Av. Corrientes 2373",
@@ -1018,26 +938,6 @@
 "w": "http://www.lyjuniformes.com.ar/",
 "s": "https://www.facebook.com/1499156800411807",
 "k": 81
-},
-{
-"n": "Telas Group Diseño - Taller de sublimación de telas",
-"r": "telas",
-"a": "Lavalle 2562, 2do piso",
-"la": -34.603404,
-"lo": -58.403047,
-"w": "https://www.telas-por-metro.com.ar/",
-"s": "",
-"k": 85
-},
-{
-"n": "El Sol de David",
-"r": "artesanos",
-"a": "Pasteur 517",
-"la": -34.603025,
-"lo": -58.399463,
-"w": "",
-"s": "https://www.facebook.com/109072754673815",
-"k": 86
 },
 {
 "n": "Aquelarre Showroom",
