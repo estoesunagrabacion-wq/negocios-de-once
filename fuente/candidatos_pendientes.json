@@ -970,16 +970,6 @@
 "k": 87
 },
 {
-"n": "Penelope Shoes",
-"r": "calzado",
-"a": "Galeria del Siglo, Av. Corrientes 2570 Loc 64",
-"la": -34.604853,
-"lo": -58.402945,
-"w": "",
-"s": "https://www.facebook.com/131548760198978",
-"k": 78
-},
-{
 "n": "Suedy Uniformes",
 "r": "ropa",
 "a": "Paraguay 2092",
@@ -988,16 +978,6 @@
 "w": "http://www.suedyuniformes.com.ar/",
 "s": "https://www.facebook.com/101688854987073",
 "k": 79
-},
-{
-"n": "Casa Santino",
-"r": "importados",
-"a": "C1030AAD, Larrea 152",
-"la": -34.607979,
-"lo": -58.402049,
-"w": "",
-"s": "https://www.facebook.com/737179073093322",
-"k": 87
 },
 {
 "n": "Kaizen Bijoux",
@@ -1020,16 +1000,6 @@
 "k": 93
 },
 {
-"n": "Mayorista Diverthia Ceramica Porcelana Calcos Bazar 2",
-"r": "importados",
-"a": "Avenida Corrientes 2470",
-"la": -34.604782,
-"lo": -58.401711,
-"w": "https://wa.me/541153884311",
-"s": "https://www.facebook.com/134705033261873",
-"k": 79
-},
-{
 "n": "Librería Aquilea",
 "r": "libreria",
 "a": "Av. Corrientes 2008",
@@ -1050,36 +1020,6 @@
 "k": 96
 },
 {
-"n": "Import E.A.C. S.R.L.",
-"r": "jugueteria",
-"a": "C. Pres. Jose E. Uriburu 455",
-"la": -34.603793,
-"lo": -58.39824,
-"w": "http://www.importeac.com/",
-"s": "https://www.facebook.com/1610714429194269",
-"k": 85
-},
-{
-"n": "Jaimitex",
-"r": "telas",
-"a": "Azcuénaga 617",
-"la": -34.601965,
-"lo": -58.40074,
-"w": "",
-"s": "https://www.facebook.com/1454826831484348",
-"k": 84
-},
-{
-"n": "Libreria Todo Srl",
-"r": "jugueteria",
-"a": "Av Corrientes 2277 /79",
-"la": -34.604756,
-"lo": -58.39912,
-"w": "",
-"s": "https://www.facebook.com/1548828275388838",
-"k": 87
-},
-{
 "n": "Varonil Sastreria Hombre Nino",
 "r": "ropa",
 "a": "Av. Corrientes 2238",
@@ -1088,16 +1028,6 @@
 "w": "http://varonilhombres.com.ar/",
 "s": "https://www.facebook.com/385018468629625",
 "k": 83
-},
-{
-"n": "Mar-Plast",
-"r": "jugueteria",
-"a": "Azcuénaga 334",
-"la": -34.60567,
-"lo": -58.40082,
-"w": "http://www.mar-plast.com",
-"s": "https://www.facebook.com/881379295348581",
-"k": 78
 },
 {
 "n": "Meridiano 75",
@@ -1110,16 +1040,6 @@
 "k": 83
 },
 {
-"n": "Tu Textil Tucuman Textil",
-"r": "telas",
-"a": "Tucumán 2307",
-"la": -34.602173,
-"lo": -58.399941,
-"w": "http://tutextil.com.ar/",
-"s": "https://www.facebook.com/325853761199633",
-"k": 87
-},
-{
 "n": "Carestino",
 "r": "ropa",
 "a": "ABN, Av. Belgrano 2322",
@@ -1128,26 +1048,6 @@
 "w": "http://www.carestino.com/",
 "s": "https://www.facebook.com/1171090409610464",
 "k": 84
-},
-{
-"n": "Twill & Denim",
-"r": "telas",
-"a": "Larrea 635",
-"la": -34.601696,
-"lo": -58.402199,
-"w": "http://www.twilldenim.com/",
-"s": "https://www.facebook.com/771878406518693",
-"k": 83
-},
-{
-"n": "Tomytex Mayorista Textil",
-"r": "telas",
-"a": "Azcuénaga 540",
-"la": -34.602958,
-"lo": -58.400944,
-"w": "https://www.instagram.com/tomytexsrl/",
-"s": "https://www.facebook.com/571460970019275",
-"k": 85
 },
 {
 "n": "Wigs CM",
