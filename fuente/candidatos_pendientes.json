@@ -20,26 +20,6 @@
 "k": 80
 },
 {
-"n": "Casa Pablo Mayorista",
-"r": "ropa",
-"a": "Sarmiento 2748",
-"la": -34.606531,
-"lo": -58.405171,
-"w": "http://www.casapablomayorista.com.ar/",
-"s": "https://www.facebook.com/113435206983960",
-"k": 79
-},
-{
-"n": "Bempo",
-"r": "ropa",
-"a": "Paso 673",
-"la": -34.60132,
-"lo": -58.403401,
-"w": "https://bemposrlpaso.fashion.blog/",
-"s": "https://www.facebook.com/288470981785606",
-"k": 87
-},
-{
 "n": "Timberland® -buenos Aires",
 "r": "ropa",
 "a": "3247 Corrientes, Abasto De Buenos Aires",
@@ -68,16 +48,6 @@
 "w": "http://www.fravega.com/",
 "s": "https://www.facebook.com/955709274525144",
 "k": 80
-},
-{
-"n": "Avellaneda ropa",
-"r": "ropa",
-"a": "C. Bartolomé Mitre 2676",
-"la": -34.608791,
-"lo": -58.404356,
-"w": "https://wa.me/c/5491167115952",
-"s": "https://www.facebook.com/103845848094768",
-"k": 84
 },
 {
 "n": "Frávega",
@@ -1050,16 +1020,6 @@
 "k": 84
 },
 {
-"n": "Wigs CM",
-"r": "perfumeria",
-"a": "Tucumán 2125",
-"la": -34.602133,
-"lo": -58.397339,
-"w": "https://maps.app.goo.gl/J5uFUwJ6jAAhX2ms6",
-"s": "https://www.facebook.com/863155390445152",
-"k": 82
-},
-{
 "n": "Videcom",
 "r": "electronica",
 "a": "Riobamba 376",
@@ -1070,16 +1030,6 @@
 "k": 84
 },
 {
-"n": "Cortinar",
-"r": "telas",
-"a": "Azcuénaga 476",
-"la": -34.603749,
-"lo": -58.400933,
-"w": "https://cortinados.com.ar/",
-"s": "https://www.facebook.com/105153354524568",
-"k": 86
-},
-{
 "n": "Suedy uniforms",
 "r": "ropa",
 "a": "Viamonte 2474",
@@ -1088,36 +1038,6 @@
 "w": "http://www.suedyuniformes.com.ar/",
 "s": "https://www.facebook.com/101688854987073",
 "k": 80
-},
-{
-"n": "Bontey S.A.",
-"r": "perfumeria",
-"a": "Pasteur 119",
-"la": -34.608257,
-"lo": -58.399179,
-"w": "http://www.bontey.com.ar/",
-"s": "https://www.facebook.com/103017614882797",
-"k": 79
-},
-{
-"n": "Alma Show Textil",
-"r": "telas",
-"a": "Azcuénaga 525",
-"la": -34.603215,
-"lo": -58.400171,
-"w": "https://almashowtextil.taplink.ws/",
-"s": "https://www.facebook.com/1829585647078743",
-"k": 78
-},
-{
-"n": "Village Bijou",
-"r": "perfumeria",
-"a": "Pasteur 402",
-"la": -34.60438,
-"lo": -58.399554,
-"w": "http://www.villageaccesorios.com/",
-"s": "https://www.facebook.com/309753132782303",
-"k": 86
 },
 {
 "n": "Madreselva Tango Shoes",
@@ -1150,16 +1070,6 @@
 "k": 85
 },
 {
-"n": "Solylunaonline",
-"r": "jugueteria",
-"a": "Pasteur 326",
-"la": -34.605709,
-"lo": -58.39942,
-"w": "http://www.solylunaonline.com.ar/",
-"s": "https://www.facebook.com/105868968819580",
-"k": 86
-},
-{
 "n": "Aires Carolina",
 "r": "ropa",
 "a": "Av. Corrientes 2570, C1046AAQ",
@@ -1168,16 +1078,6 @@
 "w": "",
 "s": "https://www.facebook.com/289985828473175",
 "k": 84
-},
-{
-"n": "Maicell",
-"r": "perfumeria",
-"a": "larrrea",
-"la": -34.60042,
-"lo": -58.40236,
-"w": "",
-"s": "https://www.facebook.com/100635808411093",
-"k": 85
 },
 {
 "n": "Borobo",
