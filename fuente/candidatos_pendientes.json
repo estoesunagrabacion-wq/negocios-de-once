@@ -60,36 +60,6 @@
 "k": 98
 },
 {
-"n": "El Rey de los Pantalones",
-"r": "ropa",
-"a": "Av. Pueyrredon 367",
-"la": -34.605881,
-"lo": -58.405906,
-"w": "",
-"s": "https://www.facebook.com/466105343446572",
-"k": 83
-},
-{
-"n": "Danitex",
-"r": "ropa",
-"a": "Tucumán 2980",
-"la": -34.601285,
-"lo": -58.407564,
-"w": "https://wa.link/9iljyg",
-"s": "https://www.facebook.com/363396754011541",
-"k": 84
-},
-{
-"n": "Leila",
-"r": "ropa",
-"a": "Tte. Gral. Juan Domingo Perón 2765",
-"la": -34.607621,
-"lo": -58.405536,
-"w": "http://www.leilaweb.com.ar",
-"s": "https://www.facebook.com/304049633680021",
-"k": 84
-},
-{
 "n": "Puma",
 "r": "ropa",
 "a": "Avenida Corrientes 3247",
@@ -108,16 +78,6 @@
 "w": "",
 "s": "https://www.facebook.com/384203099114194",
 "k": 85
-},
-{
-"n": "Serlibre vestidos",
-"r": "ropa",
-"a": "Av. Corrientes 2605 Av. Corrientes 2687 Av. Corrientes 2570, Av. Corrientes 2780",
-"la": -34.604654,
-"lo": -58.404039,
-"w": "https://serlibreventas.wixsite.com/serlibre",
-"s": "https://www.facebook.com/295481670530048",
-"k": 82
 },
 {
 "n": "Librería Universitaria Argentina",
@@ -150,16 +110,6 @@
 "k": 94
 },
 {
-"n": "Nocturna Tango Boutique",
-"r": "ropa",
-"a": "Zelaya 3006",
-"la": -34.602018,
-"lo": -58.408368,
-"w": "https://nocturna-bsas.com/",
-"s": "https://www.facebook.com/318403008350222",
-"k": 81
-},
-{
 "n": "Ferretería Rivafer",
 "r": "ferreteria",
 "a": "Av Rivadavia 3178 1148651497",
@@ -168,16 +118,6 @@
 "w": "",
 "s": "https://www.facebook.com/216399921737820",
 "k": 97
-},
-{
-"n": "India Import Export Srl",
-"r": "ropa",
-"a": "Paso 529",
-"la": -34.602901,
-"lo": -58.403481,
-"w": "http://www.indiatown.com.ar/",
-"s": "https://www.facebook.com/1552199978327949",
-"k": 88
 },
 {
 "n": "El Debate",
@@ -210,26 +150,6 @@
 "k": 78
 },
 {
-"n": "Casa Sandrita",
-"r": "ropa",
-"a": "Av. Corrientes 2847",
-"la": -34.604327,
-"lo": -58.406083,
-"w": "",
-"s": "https://www.facebook.com/103100063063355",
-"k": 85
-},
-{
-"n": "Taj Mahal",
-"r": "ropa",
-"a": "Paso 582",
-"la": -34.602142,
-"lo": -58.403637,
-"w": "http://www.tajmahalok.mitiendanube.com/",
-"s": "https://www.facebook.com/1708626702566611",
-"k": 86
-},
-{
 "n": "adidas Store Buenos Aires, Abasto",
 "r": "ropa",
 "a": "3247 Av Corrientes",
@@ -238,16 +158,6 @@
 "w": "https://go.adidas.com/ihha/11c0ab86",
 "s": "",
 "k": 99
-},
-{
-"n": "Tienda Thriller Once",
-"r": "ropa",
-"a": "Av. Corrientes 2762",
-"la": -34.604676,
-"lo": -58.405096,
-"w": "https://wa.me/c/5491162976177",
-"s": "https://www.facebook.com/110587053739",
-"k": 84
 },
 {
 "n": "Nike",
@@ -268,16 +178,6 @@
 "w": "https://www.mundoferreta.com.ar/",
 "s": "https://www.facebook.com/830168460654080",
 "k": 95
-},
-{
-"n": "Rigo Jeans",
-"r": "ropa",
-"a": "Castelli 160",
-"la": -34.608151,
-"lo": -58.404753,
-"w": "",
-"s": "https://www.facebook.com/106106320960873",
-"k": 79
 },
 {
 "n": "Claro",
