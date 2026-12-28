@@ -190,16 +190,6 @@
 "k": 94
 },
 {
-"n": "Marinita Marinita",
-"r": "ropa",
-"a": "Avenida Pueyrredón 239",
-"la": -34.607162,
-"lo": -58.405949,
-"w": "https://www.instagram.com/marinitamarinita239/?hl=es-la",
-"s": "https://www.facebook.com/106566054378212",
-"k": 83
-},
-{
 "n": "Swarovski",
 "r": "perfumeria",
 "a": "Abasto Shopping, Av. Corrientes 3247 Planta Baja. Local 1057",
@@ -208,16 +198,6 @@
 "w": "https://www.swatch.com/es_ar",
 "s": "https://www.facebook.com/253172665625773",
 "k": 90
-},
-{
-"n": "Futbol 11",
-"r": "ropa",
-"a": "Tte Gral J D Perón 2793",
-"la": -34.60774,
-"lo": -58.406019,
-"w": "https://www.ftldeportes.com.ar/",
-"s": "https://www.facebook.com/101754477165920",
-"k": 81
 },
 {
 "n": "Peña Sombra Blanca",
@@ -240,16 +220,6 @@
 "k": 93
 },
 {
-"n": "Terrevi Diseños",
-"r": "ropa",
-"a": "SAN LUIS 2837",
-"la": -34.59962,
-"lo": -58.405665,
-"w": "",
-"s": "https://www.facebook.com/393578774377708",
-"k": 85
-},
-{
 "n": "Espacio Vanguard",
 "r": "ropa",
 "a": "Agüero 463",
@@ -260,36 +230,6 @@
 "k": 79
 },
 {
-"n": "Calzados Miller y Vilma",
-"r": "ropa",
-"a": "Av. Pueyrredón 211",
-"la": -34.607458,
-"lo": -58.406008,
-"w": "https://millerdistribuciones.mitiendanube.com/",
-"s": "https://www.facebook.com/1494169660437589",
-"k": 79
-},
-{
-"n": "Indira",
-"r": "ropa",
-"a": "C. Bartolomé Mitre 2734",
-"la": -34.608853,
-"lo": -58.405139,
-"w": "http://www.indira.com.ar/",
-"s": "https://www.facebook.com/108134308813448",
-"k": 86
-},
-{
-"n": "Lencería El Trébol",
-"r": "ropa",
-"a": "Paso 336",
-"la": -34.605904,
-"lo": -58.403637,
-"w": "https://www.tiktok.com/@lenceria.eltrebol",
-"s": "https://www.facebook.com/634308073254800",
-"k": 83
-},
-{
 "n": "Pautalia herrajes",
 "r": "ferreteria",
 "a": "San Luis 3196",
@@ -298,16 +238,6 @@
 "w": "http://www.pautaliaherrajes.com.ar/",
 "s": "https://www.facebook.com/112412111455311",
 "k": 94
-},
-{
-"n": "Bolivia Bebes",
-"r": "ropa",
-"a": "Jean juares 11",
-"la": -34.610297,
-"lo": -58.410358,
-"w": "https://boliviabebes-historys.negocio.site/",
-"s": "",
-"k": 85
 },
 {
 "n": "Getterson Argentina SAIC",
@@ -440,26 +370,6 @@
 "k": 80
 },
 {
-"n": "Borgia",
-"r": "ropa",
-"a": "Paso 685",
-"la": -34.601241,
-"lo": -58.403352,
-"w": "https://borgiaropa.wixsite.com/misitio",
-"s": "https://www.facebook.com/240320092803065",
-"k": 80
-},
-{
-"n": "Puntapie- Kids",
-"r": "ropa",
-"a": "Castelli 379",
-"la": -34.605215,
-"lo": -58.404468,
-"w": "http://www.puntapie-kids.com.ar/",
-"s": "https://www.facebook.com/183078371729537",
-"k": 83
-},
-{
 "n": "Iluminacion Ronda",
 "r": "ferreteria",
 "a": "Agüero 762",
@@ -468,16 +378,6 @@
 "w": "http://www.iluminacion-ronda.com.ar/",
 "s": "https://www.facebook.com/1798840637018821",
 "k": 93
-},
-{
-"n": "Jiu Vestidos de Fiesta",
-"r": "ropa",
-"a": "Av. Corrientes 2795",
-"la": -34.60446,
-"lo": -58.405139,
-"w": "",
-"s": "https://www.facebook.com/2354227038188416",
-"k": 81
 },
 {
 "n": "Quemoda srl",
