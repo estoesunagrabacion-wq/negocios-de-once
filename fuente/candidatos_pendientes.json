@@ -400,16 +400,6 @@
 "k": 98
 },
 {
-"n": "Nicolita Once",
-"r": "ropa",
-"a": "Valentín Gómez 2782",
-"la": -34.60563,
-"lo": -58.405386,
-"w": "https://nicolitaonce.com.ar/",
-"s": "https://www.facebook.com/100237718459741",
-"k": 87
-},
-{
 "n": "Juleriaque",
 "r": "perfumeria",
 "a": "",
@@ -560,16 +550,6 @@
 "k": 96
 },
 {
-"n": "woh uniforme",
-"r": "ropa",
-"a": "San Luis 2403",
-"la": -34.600137,
-"lo": -58.401239,
-"w": "https://wohuniformes.com/",
-"s": "https://www.facebook.com/101524725502146",
-"k": 79
-},
-{
 "n": "Kirker Libros",
 "r": "libreria",
 "a": "C. Bartolomé Mitre 2102",
@@ -690,26 +670,6 @@
 "k": 80
 },
 {
-"n": "Blue",
-"r": "ropa",
-"a": "Av. Corrientes 2488",
-"la": -34.604756,
-"lo": -58.401867,
-"w": "",
-"s": "https://www.facebook.com/558453297909993",
-"k": 87
-},
-{
-"n": "L and J Uniforms",
-"r": "ropa",
-"a": "Av. Corrientes 2373",
-"la": -34.604535,
-"lo": -58.40044,
-"w": "http://www.lyjuniformes.com.ar/",
-"s": "https://www.facebook.com/1499156800411807",
-"k": 81
-},
-{
 "n": "Aquelarre Showroom",
 "r": "ropa",
 "a": "Avenida Corrientes 1820",
@@ -718,16 +678,6 @@
 "w": "http://www.showroomaquelarre.com/",
 "s": "https://www.facebook.com/376396142859553",
 "k": 92
-},
-{
-"n": "America Bebes SRL",
-"r": "ropa",
-"a": "Avenida Corrientes 2425",
-"la": -34.604539,
-"lo": -58.401196,
-"w": "http://www.americabebes.com.ar/",
-"s": "https://www.facebook.com/304802322896380",
-"k": 84
 },
 {
 "n": "Coronado outdoor wear",
@@ -790,16 +740,6 @@
 "k": 96
 },
 {
-"n": "Varonil Sastreria Hombre Nino",
-"r": "ropa",
-"a": "Av. Corrientes 2238",
-"la": -34.604672,
-"lo": -58.398723,
-"w": "http://varonilhombres.com.ar/",
-"s": "https://www.facebook.com/385018468629625",
-"k": 83
-},
-{
 "n": "Meridiano 75",
 "r": "perfumeria",
 "a": "Av. Callao 188",
@@ -830,16 +770,6 @@
 "k": 84
 },
 {
-"n": "Suedy uniforms",
-"r": "ropa",
-"a": "Viamonte 2474",
-"la": -34.601126,
-"lo": -58.402001,
-"w": "http://www.suedyuniformes.com.ar/",
-"s": "https://www.facebook.com/101688854987073",
-"k": 80
-},
-{
 "n": "Madreselva Tango Shoes",
 "r": "calzado",
 "a": "1, Av. Rivadavia 2031 piso 1",
@@ -858,26 +788,6 @@
 "w": "https://www.dunken.org/",
 "s": "https://www.facebook.com/258427580869715",
 "k": 99
-},
-{
-"n": "lencerianaturalnf",
-"r": "ropa",
-"a": "Av. Corrientes 2478",
-"la": -34.604831,
-"lo": -58.401443,
-"w": "https://wa.me/c/5491124045282",
-"s": "https://www.facebook.com/108166791769591",
-"k": 85
-},
-{
-"n": "Aires Carolina",
-"r": "ropa",
-"a": "Av. Corrientes 2570, C1046AAQ",
-"la": -34.604919,
-"lo": -58.402859,
-"w": "",
-"s": "https://www.facebook.com/289985828473175",
-"k": 84
 },
 {
 "n": "Borobo",
@@ -928,16 +838,6 @@
 "w": "",
 "s": "https://www.facebook.com/148410248553482",
 "k": 83
-},
-{
-"n": "El Gran Quico",
-"r": "ropa",
-"a": "Larrea 377",
-"la": -34.605219,
-"lo": -58.402033,
-"w": "",
-"s": "https://www.facebook.com/151250438417897",
-"k": 87
 },
 {
 "n": "Tapicería Minuto",
