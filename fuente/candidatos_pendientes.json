@@ -150,26 +150,6 @@
 "k": 78
 },
 {
-"n": "adidas Store Buenos Aires, Abasto",
-"r": "ropa",
-"a": "3247 Av Corrientes",
-"la": -34.603881,
-"lo": -58.410986,
-"w": "https://go.adidas.com/ihha/11c0ab86",
-"s": "",
-"k": 99
-},
-{
-"n": "Nike",
-"r": "ropa",
-"a": "Av. Corrientes 3247, CABA Abasto Shopping #ABAS-N00-LO025",
-"la": -34.60389,
-"lo": -58.41046,
-"w": "https://www.nike.com/retail/s/nso-abasto",
-"s": "https://www.facebook.com/734388423243394",
-"k": 99
-},
-{
 "n": "Ferretería FerreTa",
 "r": "ferreteria",
 "a": "Avenida Córdoba 2973",
@@ -420,26 +400,6 @@
 "k": 92
 },
 {
-"n": "MAC Cosmetics",
-"r": "perfumeria",
-"a": "Abasto Shopping, Avenida Corrientes 3247",
-"la": -34.603338,
-"lo": -58.410766,
-"w": "http://www.maccosmetics.com.ar",
-"s": "https://www.facebook.com/253725925337703",
-"k": 99
-},
-{
-"n": "Zara",
-"r": "ropa",
-"a": "Avenida Corrientes, 3247",
-"la": -34.603652,
-"lo": -58.410616,
-"w": "http://www.zara.com",
-"s": "https://www.facebook.com/2220422114914220",
-"k": 99
-},
-{
 "n": "Todomoda",
 "r": "ropa",
 "a": "Av. Corrientes 3247 Local nº 4",
@@ -520,16 +480,6 @@
 "k": 79
 },
 {
-"n": "Librería Saturno",
-"r": "libreria",
-"a": "Av. Callao 427",
-"la": -34.604159,
-"lo": -58.392141,
-"w": "https://www.libreriasaturno.com.ar/",
-"s": "https://www.facebook.com/263431483853493",
-"k": 99
-},
-{
 "n": "Ursino Textos Medicos",
 "r": "libreria",
 "a": "Junín 925",
@@ -568,16 +518,6 @@
 "w": "http://www.editorialakadia.com/",
 "s": "https://www.facebook.com/256844824356870",
 "k": 96
-},
-{
-"n": "Team Celular",
-"r": "electronica",
-"a": "Team Celular, Paraguay 2451",
-"la": -34.597598,
-"lo": -58.402677,
-"w": "https://teamcelular.com/",
-"s": "https://www.facebook.com/2294021240876887",
-"k": 99
 },
 {
 "n": "Tropea",
@@ -870,16 +810,6 @@
 "k": 87
 },
 {
-"n": "Sedería Becky",
-"r": "ropa",
-"a": "Azcuénaga 410",
-"la": -34.604411,
-"lo": -58.400906,
-"w": "http://www.becky.com.ar/",
-"s": "https://www.facebook.com/147133002114341",
-"k": 87
-},
-{
 "n": "Cotishop",
 "r": "cotillon",
 "a": "Lavalle 2248",
@@ -920,16 +850,6 @@
 "k": 83
 },
 {
-"n": "Claudia Rubinsztein",
-"r": "ropa",
-"a": "Paso 528",
-"la": -34.60193,
-"lo": -58.402988,
-"w": "",
-"s": "https://www.facebook.com/369080070100861",
-"k": 92
-},
-{
 "n": "Librería Marista",
 "r": "libreria",
 "a": "Avenida Callao 226",
@@ -960,16 +880,6 @@
 "k": 83
 },
 {
-"n": "MediBev Lenceria Mayorista",
-"r": "ropa",
-"a": "Sarmiento 2569",
-"la": -34.606301,
-"lo": -58.40302,
-"w": "",
-"s": "https://www.facebook.com/343770416861189",
-"k": 86
-},
-{
 "n": "TODOCELUREPUESTOS Once",
 "r": "electronica",
 "a": "Tte. Gral. Juan Domingo Perón 2450 Loc 51BIS",
@@ -987,16 +897,6 @@
 "lo": -58.400906,
 "w": "http://sederiakreal.blogspot.com/",
 "s": "https://www.facebook.com/460913224093362",
-"k": 85
-},
-{
-"n": "Victor Saigua",
-"r": "ropa",
-"a": "Azcuénaga 571",
-"la": -34.602649,
-"lo": -58.400853,
-"w": "",
-"s": "https://www.facebook.com/100600365474040",
 "k": 85
 },
 {
