@@ -50,26 +50,6 @@
 "k": 80
 },
 {
-"n": "Frávega",
-"r": "electronica",
-"a": "Abasto Shopping, Av. Corrientes 3217",
-"la": -34.603912,
-"lo": -58.410552,
-"w": "http://www.fravega.com/",
-"s": "https://www.facebook.com/604208113070695",
-"k": 98
-},
-{
-"n": "Puma",
-"r": "ropa",
-"a": "Avenida Corrientes 3247",
-"la": -34.603881,
-"lo": -58.410991,
-"w": "",
-"s": "",
-"k": 98
-},
-{
 "n": "Librería y Juguetería Reynaga",
 "r": "libreria",
 "a": "Adolfo Alsina 2830",
@@ -240,16 +220,6 @@
 "k": 85
 },
 {
-"n": "Mercado DEL Suplemento",
-"r": "camping",
-"a": "Avenida Pueyrredón 945",
-"la": -34.599214,
-"lo": -58.403857,
-"w": "http://WWW.MERCADODELSUPLEMENTO.COM/",
-"s": "https://www.facebook.com/1695520107345139",
-"k": 98
-},
-{
 "n": "ANDREANI - ESTACION ONCE (BME MITRE)",
 "r": "ropa",
 "a": "2815 Bartolomé Mitre",
@@ -320,16 +290,6 @@
 "k": 80
 },
 {
-"n": "Librería Abasto Arte & Copy",
-"r": "libreria",
-"a": "Dr. Tomás Manuel de Anchorena 535",
-"la": -34.603621,
-"lo": -58.410149,
-"w": "https://store11163788.ecwid.com/",
-"s": "https://www.facebook.com/534761346620329",
-"k": 98
-},
-{
 "n": "Gaming City Abasto",
 "r": "compu",
 "a": "Gaming City, Av. Corrientes 3247 Nivel 1 - Local 2045",
@@ -368,16 +328,6 @@
 "w": "http://www.quemoda.com.ar/",
 "s": "https://www.facebook.com/1985732791677914",
 "k": 80
-},
-{
-"n": "Montagne",
-"r": "ropa",
-"a": "Av. Corrientes 3199",
-"la": -34.603855,
-"lo": -58.410235,
-"w": "http://www.montagne.com.ar/",
-"s": "https://www.facebook.com/1867824923494796",
-"k": 98
 },
 {
 "n": "Juleriaque",
@@ -660,16 +610,6 @@
 "k": 93
 },
 {
-"n": "Librería Aquilea",
-"r": "libreria",
-"a": "Av. Corrientes 2008",
-"la": -34.604663,
-"lo": -58.395553,
-"w": "https://linktr.ee/HernanLucas",
-"s": "https://www.facebook.com/213660938661543",
-"k": 98
-},
-{
 "n": "Librería Bar Restaurante Caras y Caretas",
 "r": "libreria",
 "a": "Junín 365",
@@ -718,16 +658,6 @@
 "w": "http://www.madreselvazapatos.com.ar/",
 "s": "https://www.facebook.com/112314158830947",
 "k": 86
-},
-{
-"n": "Editorial Dunken",
-"r": "libreria",
-"a": "Ayacucho 357",
-"la": -34.605126,
-"lo": -58.395182,
-"w": "https://www.dunken.org/",
-"s": "https://www.facebook.com/258427580869715",
-"k": 99
 },
 {
 "n": "Borobo",
@@ -850,16 +780,6 @@
 "k": 83
 },
 {
-"n": "Librería Marista",
-"r": "libreria",
-"a": "Avenida Callao 226",
-"la": -34.606455,
-"lo": -58.392211,
-"w": "http://www.libreriamarista.com.ar/",
-"s": "https://www.facebook.com/327735960669504",
-"k": 98
-},
-{
 "n": "La Crujia",
 "r": "libreria",
 "a": "Viamonte 1984",
@@ -940,16 +860,6 @@
 "k": 79
 },
 {
-"n": "Zivals",
-"r": "libreria",
-"a": "Esquina Corrientes, Av. Callao 395",
-"la": -34.604605,
-"lo": -58.392136,
-"w": "http://www.zivals.com.ar/",
-"s": "https://www.facebook.com/664438380244967",
-"k": 99
-},
-{
 "n": "Libreria Larrea",
 "r": "libreria",
 "a": "Larrea 59",
@@ -998,16 +908,6 @@
 "w": "https://www.telas-por-metro.com.ar/",
 "s": "",
 "k": 85
-},
-{
-"n": "Hasofrim Judaica Paso",
-"r": "libreria",
-"a": "Paso 757",
-"la": -34.599819,
-"lo": -58.403208,
-"w": "http://www.hasofrim.com",
-"s": "https://www.facebook.com/198861694323772",
-"k": 99
 },
 {
 "n": "Librerias Levalle",
