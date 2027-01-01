@@ -60,16 +60,6 @@
 "k": 85
 },
 {
-"n": "Librería Universitaria Argentina",
-"r": "libreria",
-"a": "Ecuador 871",
-"la": -34.60015,
-"lo": -58.40641,
-"w": "https://lua.cin.edu.ar/",
-"s": "https://www.facebook.com/629633923859592",
-"k": 96
-},
-{
 "n": "Pueyrredon 207",
 "r": "ropa",
 "a": "Av H Pueyrredón 207",
@@ -90,16 +80,6 @@
 "k": 94
 },
 {
-"n": "Ferretería Rivafer",
-"r": "ferreteria",
-"a": "Av Rivadavia 3178 1148651497",
-"la": -34.610593,
-"lo": -58.41127,
-"w": "",
-"s": "https://www.facebook.com/216399921737820",
-"k": 97
-},
-{
 "n": "El Debate",
 "r": "libreria",
 "a": "Av. Pueyrredón 731",
@@ -108,16 +88,6 @@
 "w": "",
 "s": "https://www.facebook.com/279721982094585",
 "k": 95
-},
-{
-"n": "Dexter",
-"r": "camping",
-"a": "Abasto Shopping, Av. Corrientes 3247 Local 1",
-"la": -34.603868,
-"lo": -58.410965,
-"w": "http://www.dexter.com.ar/",
-"s": "https://www.facebook.com/680260482160451",
-"k": 91
 },
 {
 "n": "Tascani",
@@ -410,16 +380,6 @@
 "k": 88
 },
 {
-"n": "Dexter",
-"r": "ropa",
-"a": "Av. Rivadavia 2250",
-"la": -34.609727,
-"lo": -58.398095,
-"w": "http://www.dexter.com.ar/",
-"s": "https://www.facebook.com/1527978383892480",
-"k": 97
-},
-{
 "n": "Libreria El Glyptodon",
 "r": "libreria",
 "a": "Ayacucho 734",
@@ -428,46 +388,6 @@
 "w": "",
 "s": "https://www.facebook.com/451084345083846",
 "k": 79
-},
-{
-"n": "Ursino Textos Medicos",
-"r": "libreria",
-"a": "Junín 925",
-"la": -34.598309,
-"lo": -58.397318,
-"w": "",
-"s": "https://www.facebook.com/664126206978372",
-"k": 97
-},
-{
-"n": "Callao Fix",
-"r": "electronica",
-"a": "Avenida Callao 559",
-"la": -34.602451,
-"lo": -58.392414,
-"w": "https://instagram.com/callaofix.ox?igshid=YmMyMTA2M2Y%3D",
-"s": "https://www.facebook.com/102356315647125",
-"k": 96
-},
-{
-"n": "Kirker Libros",
-"r": "libreria",
-"a": "C. Bartolomé Mitre 2102",
-"la": -34.608372,
-"lo": -58.396524,
-"w": "https://listado.mercadolibre.com.ar/_CustId_49117916",
-"s": "https://www.facebook.com/1691495654487370",
-"k": 96
-},
-{
-"n": "Libreria Akadia Editorial",
-"r": "libreria",
-"a": "Paraguay 2065",
-"la": -34.598583,
-"lo": -58.396835,
-"w": "http://www.editorialakadia.com/",
-"s": "https://www.facebook.com/256844824356870",
-"k": 96
 },
 {
 "n": "Tropea",
@@ -608,16 +528,6 @@
 "w": "",
 "s": "https://www.facebook.com/129733790526153",
 "k": 93
-},
-{
-"n": "Librería Bar Restaurante Caras y Caretas",
-"r": "libreria",
-"a": "Junín 365",
-"la": -34.605144,
-"lo": -58.396658,
-"w": "https://libreriacarasycaretas.com/",
-"s": "https://www.facebook.com/106981804382769",
-"k": 96
 },
 {
 "n": "Meridiano 75",
@@ -840,16 +750,6 @@
 "k": 87
 },
 {
-"n": "Mimi Pinzon",
-"r": "ropa",
-"a": "Av. Rivadavia 2031 1 piso 1",
-"la": -34.609299,
-"lo": -58.395386,
-"w": "http://www.mimipinzon.com.ar/",
-"s": "https://www.facebook.com/124268877628447",
-"k": 97
-},
-{
 "n": "Rising SRL",
 "r": "perfumeria",
 "a": "Larrea 350",
@@ -908,16 +808,6 @@
 "w": "https://www.telas-por-metro.com.ar/",
 "s": "",
 "k": 85
-},
-{
-"n": "Librerias Levalle",
-"r": "libreria",
-"a": "Av. Córdoba 1873",
-"la": -34.599581,
-"lo": -58.393884,
-"w": "http://www.libreriaslevalle.com/",
-"s": "https://www.facebook.com/531549413545206",
-"k": 98
 },
 {
 "n": "Nisha Cell",
