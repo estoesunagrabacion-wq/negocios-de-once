@@ -70,26 +70,6 @@
 "k": 87
 },
 {
-"n": "Guerry",
-"r": "ropa",
-"a": "Misiones 205",
-"la": -34.612553,
-"lo": -58.40442,
-"w": "",
-"s": "https://www.facebook.com/328279954282956",
-"k": 94
-},
-{
-"n": "El Debate",
-"r": "libreria",
-"a": "Av. Pueyrredón 731",
-"la": -34.601493,
-"lo": -58.404549,
-"w": "",
-"s": "https://www.facebook.com/279721982094585",
-"k": 95
-},
-{
 "n": "Tascani",
 "r": "ropa",
 "a": "Abasto de Buenos Aires, Av. Corrientes 3247 Planta Baja Local 1044",
@@ -98,26 +78,6 @@
 "w": "http://www.tascani.com.ar/",
 "s": "https://www.facebook.com/714214891960618",
 "k": 78
-},
-{
-"n": "Ferretería FerreTa",
-"r": "ferreteria",
-"a": "Avenida Córdoba 2973",
-"la": -34.598,
-"lo": -58.408948,
-"w": "https://www.mundoferreta.com.ar/",
-"s": "https://www.facebook.com/830168460654080",
-"k": 95
-},
-{
-"n": "Claro",
-"r": "electronica",
-"a": "Avenida Corrientes 3247 Abasto Shopping, Local 72",
-"la": -34.603948,
-"lo": -58.410997,
-"w": "http://www.claro.com.ar/",
-"s": "https://www.facebook.com/793041020801952",
-"k": 94
 },
 {
 "n": "Swarovski",
@@ -140,16 +100,6 @@
 "k": 82
 },
 {
-"n": "iPoint",
-"r": "electronica",
-"a": "Avenida Corrientes 3247",
-"la": -34.603917,
-"lo": -58.411206,
-"w": "",
-"s": "https://www.facebook.com/1207090326075390",
-"k": 93
-},
-{
 "n": "Espacio Vanguard",
 "r": "ropa",
 "a": "Agüero 463",
@@ -158,16 +108,6 @@
 "w": "https://www.espaciovanguard.com.ar/",
 "s": "https://www.facebook.com/109579355104192",
 "k": 79
-},
-{
-"n": "Pautalia herrajes",
-"r": "ferreteria",
-"a": "San Luis 3196",
-"la": -34.599554,
-"lo": -58.410546,
-"w": "http://www.pautaliaherrajes.com.ar/",
-"s": "https://www.facebook.com/112412111455311",
-"k": 94
 },
 {
 "n": "Getterson Argentina SAIC",
@@ -408,16 +348,6 @@
 "w": "",
 "s": "https://www.facebook.com/182051682364397",
 "k": 92
-},
-{
-"n": "Punto Urbano",
-"r": "perfumeria",
-"a": "C1094AAC, Av. Belgrano 2027 2 B",
-"la": -34.613948,
-"lo": -58.395113,
-"w": "https://puntourbano2.mitiendanube.com/productos/",
-"s": "https://www.facebook.com/240033966501059",
-"k": 94
 },
 {
 "n": "Librería Agropecuaria",
@@ -850,16 +780,6 @@
 "k": 81
 },
 {
-"n": "Libreria Aquilanti",
-"r": "libreria",
-"a": "Rincón 79",
-"la": -34.610261,
-"lo": -58.396304,
-"w": "http://www.aquilanti.com.ar/",
-"s": "https://www.facebook.com/1613016535627153",
-"k": 95
-},
-{
 "n": "La Casa de los Perfumes",
 "r": "perfumeria",
 "a": "C. Bartolomé Mitre 2399",
@@ -880,16 +800,6 @@
 "k": 84
 },
 {
-"n": "Libros del Camino",
-"r": "libreria",
-"a": "Junín 314",
-"la": -34.605749,
-"lo": -58.396663,
-"w": "http://www.librosdelcamino.com",
-"s": "https://www.facebook.com/921253441334158",
-"k": 95
-},
-{
 "n": "Almacén de Armado",
 "r": "perfumeria",
 "a": "Av. Corrientes 2201",
@@ -898,16 +808,6 @@
 "w": "https://www.instagram.com/almacen_de_armado/",
 "s": "https://www.facebook.com/598161936943824",
 "k": 87
-},
-{
-"n": "MundoElectronico - Accesorios - Servicio Técnico de Celulares y Tablets",
-"r": "electronica",
-"a": "Moreno 1878",
-"la": -34.612831,
-"lo": -58.392908,
-"w": "https://wa.me/message/AJH64OLKWWJMP1",
-"s": "https://www.facebook.com/317766874928725",
-"k": 94
 },
 {
 "n": "Textil CCE",
